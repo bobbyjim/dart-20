@@ -1,0 +1,19 @@
+(app "ODT Configuration" add null,null
+
+   (apply ODT_Strategy.jail)
+   
+   (foreach $row (fetch odtprofile)
+   (      
+      (build <ODT Configuration>
+      (   
+         (apply odtstrategy ($row[2]))
+         
+         (build <ODT Profile Name>( "$row[0]" ))
+         
+         (define $strat  (1st (select odrstrategy (0) $row[2])))
+         (define $map    (1st (select dart-map (1) $strat[1])))
+         "$map[0]"
+      ))   
+   ))
+)
+   

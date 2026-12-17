@@ -1,0 +1,714 @@
+<!======================================================================>
+<! Tst1Base_net_1.txt - Network Level Datafill 
+<!   
+<! Author:  Christine Torres (hern) 
+<! Release: CS3K 3.0 (Mgc 2.0/2.1)
+<! Lab:     TST1                   
+<!======================================================================>
+<! Date         | Update Author         | Reason Comments    
+<!======================================================================>
+<! 19 Feb 01    | hern                  | creation     
+<! 21 Mar 01    | taharms               | added Design to User Account
+<! 16 Apr 01    | taharms               | updated Comments, etc. 
+<! 29 Apr 01    | taharms               | updated Tone/Announcement Profile Configuration
+<! 04 May 01    | taharms               | added Nhuhoang Hoang to User Account
+<! 16 May 01	| hern			| added NAPRI dial plan
+<! 22 May 01	| taharms		| updated Dial Plan Data
+<! 30 May 01	| taharms		| updated site/mgc North/Dallas datafill
+<!======================================================================>
+
+<!======================================================================>
+<!
+<! Application Name: Host
+<!						
+<! 1. "IP Address"				
+<! 2. "Hostname"				
+<!						
+<!======================================================================>
+
+  @APP "Host"
+  @OP add
+  @CTX null, null
+  
+  { <Host>
+    "47.104.27.46"
+    "mgt-bpves102"
+  }
+  
+  { <Host>
+    "47.104.27.46"
+    "sig-bpves102"
+  }
+  
+  { <Host>
+    "47.104.27.47"
+    "mgt-bpves103"
+  }
+  
+  { <Host>
+    "47.104.27.47"
+    "sig-bpves103"
+  }
+  
+  { <Host>
+    "47.104.27.48"
+    "mgt-bpves104"
+  }
+  
+  { <Host>
+    "47.104.27.48"
+    "sig-bpves104"
+  }
+  
+  { <Host>
+    "47.104.27.49"
+    "mgt-bpves105"
+  }
+  
+  { <Host>
+    "47.104.27.49"
+    "sig-bpves105"
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: Software Load
+<!						
+<! 1. "Filename"				
+<! 2. "Software Load Name"			
+<! 3. "Version"				
+<!						
+<!======================================================================>
+
+  @APP "Software Load"
+  @OP add
+  @CTX null, null
+  
+  { <Software Load>
+    "am.jar"
+    "am_load"
+    "am.jar"
+  }
+  
+  { <Software Load>
+    "fpm.jar"
+    "fpm_load"
+    "fpm.jar"
+  }
+  
+  { <Software Load>
+    "ss.jar"
+    "ss_load"
+    "ss.jar"
+  }
+
+<!======================================================================>
+<!
+<! Application Name: Site
+<!						
+<! 1. "Site Name"				
+<!						
+<!======================================================================>
+  
+  @APP "Site"
+  @OP add
+  @CTX null, null
+  
+  { <Site>
+    "South"
+  }
+  
+  { <Site>
+    "North"
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: User Administration
+<!						
+<! 1. Allow Spaces				
+<!	true; false							
+<! 2. Max User ID/PWD Length			
+<! 3. Max User ID/PWD Length			
+<! 4. Min User ID/PWD Length			
+<! 5. Min User ID/PWD Length			
+<! 6. User ID/PWD Alpha Numeric		
+<!	true; false				
+<! 7. User ID/PWD Alpha Numeric		
+<!	true; false				
+<!						
+<!======================================================================>
+  
+  @APP "User Administration"
+  @OP update
+  @CTX null, null
+  
+  { <User Administration>
+    true
+    8
+    8
+    4
+    4
+    false
+    false
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: User Account
+<!						
+<! 1. User Account				
+<!	true  = admin				
+<!     false = not admin			
+<! 2. "Password"				
+<! 3. null?					
+<! 4. "User Login"				
+<! 5. "User Name"				
+<!						
+<!======================================================================>
+  
+@APP "User Account"
+@OP add
+@CTX null, null
+  
+{ <User Account>
+  true
+  { <Password> "admin" }
+  null
+  "administrator"
+  "Global Administrator"
+} 
+
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+   null
+   "dthuy"
+   "Thuy Dang"
+}
+   
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+   null
+   "hongwei"
+   "Hongwei Gao"
+}
+  
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+   null
+   "jala"
+   "Ajay Jala"
+}
+  
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+   null
+   "moreno"
+   "Richard Moreno"
+}
+  
+{ <User Account>
+  true
+  { <Password> "b7td4dtkgidk0" }
+    null
+    "hongpham"
+    "Hong Pham"
+}
+
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+      null
+      "cheldman"
+      "Chris Heldman"
+}
+  
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+      null
+      "gboudx"
+      "George Boudreaux"
+}
+
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+      null
+      "lefort"
+      "Jayme Lefort"
+}
+  
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+      null
+      "reaz"
+      "Reaz Ahmed"
+}
+ 
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+      null
+      "joshua"
+      "Robert Clark"
+}
+ 
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+      null
+      "taharms"
+      "Tisha Harms"
+}
+  
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+      null
+      "tienton"
+      "Tien Ton"
+}
+  
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+      null
+      "hern"
+      "Christine Torres"
+}
+  
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+      null
+      "navidk"
+      "Navid Kafaei"
+}
+  
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+      null
+      "gmull"
+      "Gerald Mull"
+}
+
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+      null
+      "lfierro"
+      "Luis Fierro"
+}
+  
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+      null
+      "nhuhoang"
+      "Nhuhoang Hoang"
+}
+  
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+      null
+      "esch"
+      "Tony Esch"
+}
+   
+{ <User Account>
+   true
+   { <Password> "b7td4dtkgidk0" }
+      null
+      "wthomson"
+      "Bill Thomson"
+}
+   
+{ <User Account>
+   false
+   { <Password> "bax4lv9lsbwc0" }
+      null
+      "ttf_user"
+      "Automation Group"
+}
+  
+{ <User Account>
+   false
+   { <Password> "b4kiayiy4wa60" }
+      null
+     "design"
+      "Design Team"
+}
+   
+   
+<!======================================================================>
+<!
+<! Application Name: Timer Profile Configuration
+<!						
+<! 1. "Protocol"				
+<! 2. "Profile Name | Default"			
+<!						
+<!======================================================================>
+
+  @APP "Timer Profile Configuration"
+  @OP add
+  @CTX null, null
+  
+  { <Timer Profile Configuration>
+    { <ANSI Timer Profile Data>
+      4
+      60
+      300
+      12
+      10
+      5
+      60
+      10
+      60
+      240
+      20
+      10
+      10
+      10
+      5
+      60
+      25
+      "ANSI ISUP"
+      5
+      60
+      10
+      60
+      13
+      "ANSI_ISUP_timer_prof"
+      32
+      4
+      60
+    }
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: Dial Plan Data
+<!						
+<! 1. "Dial Plan Name"				
+<! 2. "Dial Plan Parser"			
+<!						
+<!======================================================================>
+
+  @APP "Dial Plan Data"
+  @OP add
+  @CTX null, null
+  
+  { <Dial Plan Data>
+    "ANSI_ISUP_dp"
+    { <Dial Plan Schema Data>
+      "North_American"
+    }
+  }
+  
+  { <Dial Plan Data>
+    "Spanish_ISUP_dp"
+    { <Dial Plan Schema Data>
+      "Spanish"
+    }
+  }
+  
+  { <Dial Plan Data>
+    "ETSI_dp"
+    { <Dial Plan Schema Data>
+      "SimpleETSI"
+    }
+  }
+
+
+  { <Dial Plan Data>
+    "NAPRI_dp"
+    { <Dial Plan Schema Data> "North_American" }
+  }
+
+  
+<!======================================================================>
+<!
+<! Application Name: Inter-Softswitch Configuration
+<!						
+<! Bye to Final Timer (ms)			
+<! Final to Ack Timer (ms)			
+<! High Xaction Threshold			
+<! Info to Final Timer (ms)			
+<! Invite to Final Timer (ms)			
+<! Invite to Provisional Timer (ms)		
+<! 1?						
+<! "ISUP version"				
+<! Low Xaction Threshold [1...90000]		
+<! Overlap Active (true/false)			
+<! Timer (ms)					
+<!						
+<!======================================================================>
+
+  @APP "Inter-Softswitch Configuration"
+  @OP update
+  @CTX null, null
+  
+  { <Inter-Softswitch Configuration>
+    2000
+    4000
+    30000
+    1000
+    240000
+    1500
+    { <ISUP Version>
+      1
+      "GR394.1997"
+    }
+    20000
+    { <Overlap Profile>
+      false
+      0
+    }
+}
+  
+<!======================================================================>
+<!
+<! Application Name: Tone/Announcement Profile Configuration
+<!						
+<! 1. "Gateway Name" (key)				
+<!		[from SS7 Gateway Configuration]	
+<! 2. "Parent Endpoint Group Name"			
+<! 3. "Endpoint Group Type" (DS3/DS1/E3/E1)		
+<!							
+<!======================================================================>
+
+  @APP "Tone/Announcement Profile Configuration"
+  @OP add
+  @CTX null, null
+
+  { <Tone/Announcement Profile Configuration>
+  null
+  "This is the default Tone/Annc profile. It may be edited, but not deleted."
+  "Default"
+  }			
+  
+<!======================================================================>
+<!
+<! Application Name: SS7 Network ID Configuration
+<!						
+<! 1. "Network Name"				
+<! 2. "Network Indicator" 			
+<! 3. "Variant"				
+<!						
+<!======================================================================>
+
+  @APP "SS7 Network ID Configuration"
+  @OP add
+  @CTX null, null
+  
+  { <SS7 Network ID Configuration>
+    "ANSI_NID_3"
+    { <SS7 Network ID IND>
+      "3"
+    }
+    { <SS7 Network ID Variant>
+      "ANSI"
+    }
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: SS7 Network Appearance
+<!						
+<! 1. Network Appearance				
+<! 2. "Network ID" [from SS7 Network ID Configuration]	
+<!							
+<!======================================================================>
+
+  @APP "SS7 Network Appearance"
+  @OP add
+  @CTX null, null
+  
+  { <SS7 Network Appearance>
+    0
+    { <SS7 Network ID Name>
+      "ANSI_NID_3"
+    }
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: SS7 Gateway Config
+<!						
+<! 1. "Gateway Name" | null 	
+<!
+<!======================================================================>
+<!    						
+<! 1. "Gateway Name"				
+<! 2. "Host Address"				
+<! 3. Interface ID				
+<! 4. Port Number				
+<!						
+<!======================================================================>
+
+  @APP "SS7 Gateway Config"
+  @OP add
+  @CTX null, null
+  
+  { <SS7 Gateway Config>
+    { <SS7 Gateway Data>
+      "TST1_USP"
+    }
+    null
+  }
+  
+  { <SS7 Gateway Config>
+    null
+    { <SS7 Gateway Interface Data>
+      "TST1_USP"
+      "47.104.27.14"
+      1
+      2905
+    }
+  }
+  
+  { <SS7 Gateway Config>
+    null
+    { <SS7 Gateway Interface Data>
+      "TST1_USP"
+      "47.104.27.15"
+      2
+      2905
+    }
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: Local SSP
+<!						
+<! 1. "Name"						
+<! 2. "Network ID" [from SS7 Network ID Configuration]	
+<! 3. "Point Code"					
+<!							
+<!======================================================================>
+
+@APP "Local SSP"
+@OP add
+@CTX null, null
+  
+{ <Local SSP>
+  "AUS_LSSP"
+  { <SS7 Network ID Name>
+    "ANSI_NID_3"
+}
+  "27-10-1"
+}
+  
+{ <Local SSP>
+  "HOU_LSSP"
+  { <SS7 Network ID Name>
+    "ANSI_NID_3"
+  }
+  "27-10-2"
+}
+  
+{ <Local SSP>
+  "DAL_LSSP"
+  { <SS7 Network ID Name>
+    "ANSI_NID_3"
+  }
+  "27-10-3"
+}
+
+<!======================================================================>
+<!
+<! Application Name: Remote SSP
+<!						
+<! 1. "Name"						
+<! 2. "Network ID" [from SS7 Network ID Configuration]	
+<! 3. "Point Code"					
+<!							
+<!======================================================================>
+
+@APP "Remote SSP"
+@OP add
+@CTX null, null
+
+{ <Remote SSP>
+  "TTF_AUS_RSSP"
+  { <SS7 Network ID Name>
+    "ANSI_NID_3"
+  }
+  "27-50-1"
+}
+  
+{ <Remote SSP>
+  "TTF_HOU_RSSP"
+  { <SS7 Network ID Name>
+    "ANSI_NID_3"
+  }
+  "27-50-2"
+}
+ 
+{ <Remote SSP>
+  "TTF_DAL_RSSP"
+  { <SS7 Network ID Name>
+    "ANSI_NID_3"
+  }
+  "27-50-3"
+}  
+
+<!======================================================================>
+<!
+<! Application Name: Remote STP		
+<!
+<! 1. "Name"						
+<! 2. "Network ID" [from SS7 Network ID Configuration]
+<! 3. "Point Code"					
+<!							
+<!======================================================================>
+
+  
+ 
+<!======================================================================>
+<!
+<! Application Name: Language Configuration
+<!
+<! Depends On: nothing
+<!
+<! 1. Description:    <String:50>
+<! 2. Langauge Name:  <Varchar:32> 
+<!
+<!======================================================================>
+  
+@APP "Language Configuration"
+@OP add
+@CTX null, null
+  	       
+{ <Language Configuration>
+  "Language description for US English."
+  "E-English"
+}
+  	       
+{ <Language Configuration>
+  "Language description for US Spanish."
+  "A-Spanish"
+}
+  	       
+{ <Language Configuration>
+  "Language description for US German."
+  "B-German"
+}
+  	       
+{ <Language Configuration>
+  "Language description for US Russian."
+  "C-Russian"
+}
+  	       
+{ <Language Configuration>
+  "Language description for US Korean."
+  "D-Korean"
+}

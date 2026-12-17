@@ -1,0 +1,26 @@
+(app "Protocol Configuration" add -
+
+   (foreach $row (fetch def-protocol)
+   (
+      (context $row[30] $row[31])
+      
+      (build <Protocol Configuration>
+      (
+         "$row[0]"
+         $row[1]
+         (
+         (build <GatewayProtocolParameter>( "$row[2]" $row[3]  $row[4]  ))
+         (build <GatewayProtocolParameter>( "$row[5]" $row[6]  $row[7]  ))
+         (build <GatewayProtocolParameter>( "$row[8]" $row[9]  $row[10] ))
+         (build <GatewayProtocolParameter>( "$row[11]" $row[12] $row[13] ))
+         (build <GatewayProtocolParameter>( "$row[14]" $row[15] $row[16] ))
+         (build <GatewayProtocolParameter>( "$row[17]" $row[18] $row[19] ))
+         (build <GatewayProtocolParameter>( "$row[20]" $row[21] $row[22] ))
+         (build <GatewayProtocolParameter>( "$row[23]" $row[24] $row[25] ))
+         (build <GatewayProtocolParameter>( "$row[26]" $row[27] $row[28] ))
+         )
+         (qjoin \ TID_ (fetch def-transport 0 1) _ $row[30] $row[31])
+         "$row[29]"
+      ))
+   ))
+)

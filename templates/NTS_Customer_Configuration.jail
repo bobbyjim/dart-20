@@ -1,0 +1,17 @@
+(app "NTS Customer Configuration" add null,null
+
+   (foreach $i (fetch ntscustomer)
+   (
+      (build <NTS Customer Configuration>
+      (
+         (build <NTS Customer Name>
+         (
+            "$i[0]"
+         ))
+         (build <Service Provider Profile Name>
+         (
+            "$i[1]"
+         ))
+      ))
+   ))
+)

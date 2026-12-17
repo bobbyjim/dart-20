@@ -1,0 +1,21 @@
+(define $variant
+   (fetch def-preferences 0 2))
+   
+(define $NIDname 
+   (qjoin \ 
+      $variant
+      _NID_ 
+      (fetch localssp 0 2)
+   )
+)
+
+(app "SS7 Network ID Configuration" add null,null
+
+   (build <SS7 Network ID Configuration> 
+   (
+         $NIDname
+       (define $lssp (fetch localssp 0 2))
+       (build <SS7 Network ID IND>( "$lssp" ))
+       (build <SS7 Network ID Variant>( "$variant" ))
+   ))
+)

@@ -1,0 +1,20 @@
+(app "ISDN D-Channel Configuration" add -
+   
+   (foreach $trunk (select trunk (1) 24)
+   (
+      (define $oldep (split \. $trunk[3]))
+      (define $gw    (1st (select def-gateway (5 6) (join \ $trunk[4] $trunk[5]))))
+      (define $newep (join \ $gw[0] . $oldep[1] _ 1 . $oldep[2] . $oldep[3] ))
+
+      (context $trunk[4] $trunk[5])
+      (build <ISDN D-Channel Configuration>
+      (
+         (q (join \ DCH $oldep[2]))
+         "$newep"
+         (build <ISDN SG-Ext Data>
+         (
+            (q (1st (1st (select def-gateway (5 6) (join \ $trunk[4] $trunk[5])))))
+         ))
+      ))
+   ))
+)

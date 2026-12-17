@@ -1,0 +1,2260 @@
+<!======================================================================>
+<! 14_Tst1STaRS_vpn_bg.txt - STaRS Virtual Private Network and
+<!                           Business Groups Datafill 
+<!   
+<! Author:  Tish Harms (taharms) 
+<! Release: CS3K 3.0 (Mgc 2.0/2.1)
+<! Lab:     TST1                   
+<!======================================================================>
+<! Date         | Update Author         | Reason Comments    
+<!======================================================================>
+<! 02 Dec 01    | taharms               | creation          
+<! 01 Jul 01    | taharms               | added alpha bucket 3 datafill
+<! 02 Jul 01	| hern			| moved CLLI import to first thing 
+<! 06 Jul 01    | taharms               | updated "National E164 Routing Configuration"
+<! 17 Jul 01    | taharms               | updated "Business Group Configuration"
+<! 23 Jul 01	| hern			| removed base pri reference since now
+<!		|			| incorporated in base files
+<!======================================================================>
+
+
+<!======================================================================>
+<! Route Services - Facility Profiles
+<!======================================================================>
+<!
+<! Application Name: Facility Configuration
+<!
+<! Depends On: Resource Group, Country, and Service Provider Profile 
+<!
+<! EDO: Trunk Facility Profile
+<! 1. Country: <Varchar:16> (from Country table)
+<! 2. Service Provider Profile Name: <Varchar:32> (from Service Provider 
+<!    Profile table)
+<! 3. Facility Profile Name: <Varchar:32> (from Resource Group table)
+<!  
+<!   EDO: Facility Service Provider
+<!   4. Casual Access:           <Varchar: ture|false>
+<!   5. Incoming Facility Type : <Varchar: Normal|Private|Operator>
+<!   6. Service Provider Name:   <Varchar:32> (from Service Provider table)
+<!
+<!======================================================================>
+
+@APP "Facility Configuration"
+@OP add
+@CTX null, null
+
+<!====================================>
+<! Site South MGC Austin
+<!====================================>
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI600@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI602@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI604@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI606@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI900@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI902@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI904@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI906@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+<!====================================>
+<! Site South MGC Houston
+<!====================================>
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI601@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI603@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI605@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI607@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI901@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI903@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI905@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "VPNANSIPRI907@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Private"
+        "ATT"
+      }
+    ]
+  }
+}
+
+<!====================================>
+<! Site North MGC Dallas
+<!====================================>
+
+<!======================================================================>
+<! Virtual Private Network - VPN Configuration
+<!======================================================================>
+
+@APP "VPN Configuration"
+@OP add
+@CTX null, null
+
+<!======================================================================>
+<! Virtual Private Network - Customers
+<!======================================================================>
+<!
+<! Application Name: VPN Configuration
+<!
+<! EDO Name: VPN Customer
+<!
+<! Depends On: Service Provider Profile Configuration
+<!
+<! 1. Called Number Delivery Format: <Varchar: Public|Private|Private with Prefix>
+<!    NOTE: The Called Number Delivery Format applies only to the onnet-directly-served 
+<!          VPN calltype.
+<! 2. VPN Customer Name:             <Varchar: 16>
+<!
+<! EDOs: VPN Prefixed Dial Plan or VPN Non Prefixed Dial Plan
+<!    If VPN dial plan is 'Prefixed':
+<!    3. VPN Dial Plan:              <Varchar: Prefixed>
+<!    4. PSTN Prefix:                <Varchar: 16> or 'null' if not applicable
+<!    5. VPN Prefix:                 <Varchar: 16>  or 'null' if not applicable
+<!    
+<!    If VPN dial plan is 'NonPrefixed':
+<!    3. VPN Dial Plan:              <Varchar: Nonprefixed>
+<!    4. PSTN Start Digits:          <Varchar: 16> (each start digit is listed 
+<!                                                 one after another, with a comma delimiter)
+<!    5. VPN Start Digits :          <Varchar: 16> (each start digit is listed 
+<!                                                 one after another, with a comma delimiter)
+<! EDO: Service Provider Profile Name
+<!    6. SPP Name:                   <Varchar: 32>
+<!
+<! 7. Site Code Length:              <Integer>
+<!
+<!======================================================================>
+{ <VPN Customer>
+  "Public"
+  "Nortel"
+  { <VPN Prefixed Dial Plan>
+    "Prefixed"
+    "9"
+    "6"
+  }
+  { <Service Provider Profile Name> "ATT" }
+  3
+}
+
+{ <VPN Customer>
+  "Public"
+  "CableWire"
+  { <VPN Prefixed Dial Plan>
+    "Prefixed"
+    "9"
+    "6"
+  }
+  { <Service Provider Profile Name> "ATT" }
+  3
+}
+
+{ <VPN Customer>
+  "Private with Prefix"
+  "CompUsa"
+  { <VPN Non Prefixed Dial Plan>
+    "Nonprefixed"
+    "1,8,9"
+    "0,2,6,3,4,5,7"
+  }
+  { <Service Provider Profile Name> "ATT" }
+  3
+}
+
+{ <VPN Customer>
+  "Public"
+  "Circuit City"
+  { <VPN Prefixed Dial Plan>
+    "Prefixed"
+    "9"
+    "6"
+  }
+  { <Service Provider Profile Name> "ATT" }
+  3
+}
+
+<!======================================================================>
+<! Virtual Private Network - Sites
+<!======================================================================>
+<!
+<! Application Name: VPN Configuration
+<!
+<! EDO Name: VPN Site
+<!
+<! Depends On: Service Provider Profile Configuration
+<!
+<! 1. Site Name:                  <Varchar: 32>
+<!
+<! EDO Name: VPN Coordinated Number Map
+<!    NOTE: Number Mapping Strategies supported for MGC Release 1.6&2.0 is 
+<!          "VPN Coordinated." "VPN UNcoordinated" may be supported in 
+<!          future releases.
+<!    NOTE: If a strategy map ID is specified, then the PSTN and VPN 
+<!          prefixes must be specified even in an update they are not changing.
+<!
+<!    2. PSTN Prefix:             <Varchar: 0..9>
+<!    3. Number Mapping Strategy: <Varchar: VPN Coordinated>
+<!    4. VPN Prefix:              <Varchar: 0..9>
+<!
+<! 5. VPN Site Code:              <Varchar: 16>
+<! 6. VPN Customer Name:          <Varchar: 16>
+<!
+<!======================================================================>
+
+{ <VPN Site>
+  "rtp352"
+  { <VPN Coordinated Number Map>
+    "91935"
+    "VPN Coordinated"
+    "35"
+  }
+  "352"
+  "Nortel"
+}
+
+{ <VPN Site>
+  "rtp351"
+  { <VPN Coordinated Number Map>
+    "91999"
+    "VPN Coordinated"
+    "35"
+  }
+  "351"
+  "Nortel"
+}
+
+{ <VPN Site>
+  "rch445"
+  { <VPN Coordinated Number Map>
+    "97268"
+    "VPN Coordinated"
+    "44"
+  }
+  "445"
+  "Nortel"
+}
+
+{ <VPN Site>
+  "rch444"
+  { <VPN Coordinated Number Map>
+    "97268"
+    "VPN Coordinated"
+    "44"
+  }
+  "444"
+  "Nortel"
+}
+
+{ <VPN Site>
+  "aus660"
+  { <VPN Coordinated Number Map>
+    "51266"
+    "VPN Coordinated"
+    "5126"
+  }
+  "660"
+  "CableWire"
+}
+
+{ <VPN Site>
+  "san670"
+  { <VPN Coordinated Number Map>
+    "81267"
+    "VPN Coordinated"
+    "67"
+  }
+  "670"
+  "CableWire"
+}
+
+{ <VPN Site>
+  "ohio680"
+  { <VPN Coordinated Number Map>
+    "41468"
+    "VPN Coordinated"
+    "68"
+  }
+  "680"
+  "CableWire"
+}
+
+{ <VPN Site>
+  "ny690"
+  { <VPN Coordinated Number Map>
+    "21269"
+    "VPN Coordinated"
+    "69"
+  }
+  "690"
+  "CableWire"
+}
+
+{ <VPN Site>
+  "aus616"
+  { <VPN Coordinated Number Map>
+    "51221"
+    "VPN Coordinated"
+    "616"
+  }
+  "616"
+  "CompUsa"
+}
+
+{ <VPN Site>
+  "hou020"
+  { <VPN Coordinated Number Map>
+    "970200"
+    "VPN Coordinated"
+    "020"
+  }
+  "020"
+  "CompUsa"
+}
+
+{ <VPN Site>
+  "dall293"
+  { <VPN Coordinated Number Map>
+    "31429"
+    "VPN Coordinated"
+    "29"
+  }
+  "293"
+  "CompUsa"
+}
+
+{ <VPN Site>
+  "dall292"
+  { <VPN Coordinated Number Map>
+    "31429"
+    "VPN Coordinated"
+    "29"
+  }
+  "292"
+  "CompUsa"
+}
+
+{ <VPN Site>
+  "rch555"
+  { <VPN Coordinated Number Map>
+    "97224"
+    "VPN Coordinated"
+    "55"
+  }
+  "555"
+  "Circuit City"
+}
+
+{ <VPN Site>
+  "plano554"
+  { <VPN Coordinated Number Map>
+    "97224"
+    "VPN Coordinated"
+    "55"
+  }
+  "554"
+  "Circuit City"
+}
+
+<!======================================================================>
+<! Virtual Private Network - Facilities
+<!======================================================================>
+<!
+<! Application Name: VPN Configuration
+<!
+<! EDO Name: VPN Facility
+<!
+<! Depends On: Faclity Profile Configuration, VPN Site
+<!
+<! EDO Name: VPN Coordinated Number Map
+<! 1. Facility Profile Name:      <Varchar: 32> 
+<! 2. VPN Customer Name:          <Varchar: 16>
+<! 3. VPN Site Name:              <Varchar: 16> 
+<!
+<!======================================================================>
+
+{ <VPN Facility>
+  "VPNISUP520@Aus.South"
+  "Nortel"
+  "rch444"
+}
+
+{ <VPN Facility>
+  "VPNISUP522@Aus.South"
+  "Nortel"
+  "rch445"
+}
+
+{ <VPN Facility>
+  "VPNISUP521@Hou.South"
+  "Nortel"
+  "rtp351"
+}
+
+{ <VPN Facility>
+  "VPNISUP523@Hou.South"
+  "Nortel"
+  "rtp352"
+}
+
+{ <VPN Facility>
+  "VPNISUP524@Aus.South"
+  "CableWire"
+  "aus660"
+}
+
+{ <VPN Facility>
+  "VPNISUP526@Aus.South"
+  "CableWire"
+  "san670"
+}
+
+{ <VPN Facility>
+  "VPNISUP525@Hou.South"
+  "CableWire"
+  "ohio680"
+}
+
+{ <VPN Facility>
+  "SIMISUP523@Hou.South"
+  "CompUsa"
+  "hou020"
+}
+
+{ <VPN Facility>
+  "VPNISUP527@Hou.South"
+  "CableWire"
+  "ny690"
+}
+
+{ <VPN Facility>
+  "SIMISUP522@Aus.South"
+  "CompUsa"
+  "dall292"
+}
+
+{ <VPN Facility>
+  "SIMISUP524@Aus.South"
+  "CompUsa"
+  "aus616"
+}
+
+{ <VPN Facility>
+  "SIMISUP525@Hou.South"
+  "CompUsa"
+  "dall293"
+}
+
+<!======================================================================>
+<! Virtual Private Network - User Groups
+<!======================================================================>
+<!
+<! Application Name: VPN Configuration
+<!
+<! EDO Name: VPN User Group
+<!
+<! Depends On: Faclity Profile Configuration, VPN Customer
+<!
+<! 1. VPN User Group Name:             <Varchar: 32> 
+<! 2. VPN Customer Name:               <Varchar: 16>
+<!
+<! EDO: VPN Profile
+<!    3. Account Code:                  <Varchar: 16> 
+<!    4. Billing Aggregate Group (BAG): <Varchar: 128>
+<!       NOTE: Single quotes not allowed in BAG text!
+<!    5. ????????????
+<!    6. Status:                        <Integer:1..2> (1 = Active; 2 = Suspended)
+<!
+<!======================================================================>
+
+{ <VPN User Group>
+  "RchSecurity"
+  "Nortel"
+  { <VPN Profile>
+    "1105"
+    "Security"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "RchTelecommuter"
+  "Nortel"
+  { <VPN Profile>
+    "1104"
+    "Telecommuter"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "RchExecutive"
+  "Nortel"
+  { <VPN Profile>
+    "1103"
+    "Executive"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "RchContractor"
+  "Nortel"
+  { <VPN Profile>
+    "1102"
+    "Contractor"
+    null
+    2
+  }
+}
+
+{ <VPN User Group>
+  "RchGeneral"
+  "Nortel"
+  { <VPN Profile>
+    "1101"
+    "General"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "RtpExecutive"
+  "Nortel"
+  { <VPN Profile>
+    "1203"
+    "Executive"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "RtpContractor"
+  "Nortel"
+  { <VPN Profile>
+    "1202"
+    "Contractor"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "RtpGeneral"
+  "Nortel"
+  { <VPN Profile>
+    "1201"
+    "General"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "SanContractor"
+  "CableWire"
+  { <VPN Profile>
+    "2103"
+    "Contractor"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "SanExecutive"
+  "CableWire"
+  { <VPN Profile>
+    "2102"
+    "Executive"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "SanGeneral"
+  "CableWire"
+  { <VPN Profile>
+    "2101"
+    "General"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "AusSecurity"
+  "CableWire"
+  { <VPN Profile>
+    "2205"
+    "Security"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "AusContractor"
+  "CableWire"
+  { <VPN Profile>
+    "2204"
+    "Contractor"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "AusExecutive"
+  "CableWire"
+  { <VPN Profile>
+    "2203"
+    "Executive"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "AusTelecommuter"
+  "CableWire"
+  { <VPN Profile>
+    "2202"
+    "Telecommuter"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "AusGeneral"
+  "CableWire"
+  { <VPN Profile>
+    "2201"
+    "Telecommuter"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "NYSecurity"
+  "CableWire"
+  { <VPN Profile>
+    "2403"
+    "Security"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "NYTelecommuter"
+  "CableWire"
+  { <VPN Profile>
+    "2302"
+    "Telecommuter"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "NYGeneral"
+  "CableWire"
+  { <VPN Profile>
+    "2301"
+    "General"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "OhioGeneral"
+  "CableWire"
+  { <VPN Profile>
+    "2502"
+    "General"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "OhioPayroll"
+  "CableWire"
+  { <VPN Profile>
+    "2501"
+    "Payroll"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "houExecutive"
+  "CompUsa"
+  { <VPN Profile>
+    "0202"
+    "Executive"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "houRetail"
+  "CompUsa"
+  { <VPN Profile>
+    "0201"
+    "Retail"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "dallRetail"
+  "CompUsa"
+  { <VPN Profile>
+    "2921"
+    "Retail"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "dallExecutive"
+  "CompUsa"
+  { <VPN Profile>
+    "2922"
+    "Executive"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "Retail"
+  "Circuit City"
+  { <VPN Profile>
+    "4501"
+    "Retail"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "ausService"
+  "CompUsa"
+  { <VPN Profile>
+    "6161"
+    "Service"
+    null
+    1
+  }
+}
+
+{ <VPN User Group>
+  "Executive"
+  "Circuit City"
+  { <VPN Profile>
+    "4502"
+    "Executive"
+    null
+    1
+  }
+}
+
+<!======================================================================>
+<! Virtual Private Network - Users
+<!======================================================================>
+<!
+<! Application Name: VPN Configuration
+<!
+<! EDO Name: VPN User 
+<!
+<! Depends On: Faclity Profile Configuration, VPN Customer, VPN Site
+<!
+<! 1. VPN User Name:                  <Varchar: 32> 
+<! 2. VPN Station Code:               <Varchar: 0..9>
+<! 3. VPN Customer Name:              <Varchar: 16>
+<! 4. ??????????
+<! 5. VPN Site Name:                  <Varchar: 16>
+<! 6. Billing Aggregate Group (BAG): <Varchar: 128>
+<!       NOTE: Single quotes not allowed in BAG text!
+<!
+<!======================================================================>
+
+{ <VPN User>
+  "rch2012"
+  "2012"
+  "Nortel"
+  null
+  "rch445"
+  "RchExecutive"
+}
+
+{ <VPN User>
+  "rch1001"
+  "1001"
+  "Nortel"
+  null
+  "rch444"
+  "RchGeneral"
+}
+
+{ <VPN User>
+  "rch1011"
+  "1011"
+  "Nortel"
+  null
+  "rch444"
+  "RchContractor"
+}
+
+{ <VPN User>
+  "rch2011"
+  "2011"
+  "Nortel"
+  null
+  "rch445"
+  "RchExecutive"
+}
+
+{ <VPN User>
+  "rch1012"
+  "1012"
+  "Nortel"
+  null
+  "rch444"
+  "RchTelecommuter"
+}
+
+{ <VPN User>
+  "rch1022"
+  "1022"
+  "Nortel"
+  null
+  "rch444"
+  "RchExecutive"
+}
+
+{ <VPN User>
+  "rch1002"
+  "1002"
+  "Nortel"
+  null
+  "rch444"
+  "RchGeneral"
+}
+
+{ <VPN User>
+  "rch2020"
+  "2020"
+  "Nortel"
+  null
+  "rch445"
+  "RchSecurity"
+}
+
+{ <VPN User>
+  "rch2021"
+  "2021"
+  "Nortel"
+  null
+  "rch445"
+  "RchContractor"
+}
+
+{ <VPN User>
+  "rtp1051"
+  "1051"
+  "Nortel"
+  null
+  "rtp351"
+  "RtpGeneral"
+}
+
+{ <VPN User>
+  "rtp1052"
+  "1052"
+  "Nortel"
+  null
+  "rtp351"
+  "RchGeneral"
+}
+
+{ <VPN User>
+  "rtp1061"
+  "1061"
+  "Nortel"
+  null
+  "rtp351"
+  "RtpContractor"
+}
+
+{ <VPN User>
+  "rtp1062"
+  "1062"
+  "Nortel"
+  null
+  "rtp351"
+  "RtpContractor"
+}
+
+{ <VPN User>
+  "rtp1064"
+  "1064"
+  "Nortel"
+  null
+  "rtp351"
+  "RtpExecutive"
+}
+
+{ <VPN User>
+  "rtp1071"
+  "1071"
+  "Nortel"
+  null
+  "rtp351"
+  "RtpExecutive"
+}
+
+{ <VPN User>
+  "rtp1072"
+  "1072"
+  "Nortel"
+  null
+  "rtp352"
+  "RtpExecutive"
+}
+
+{ <VPN User>
+  "rtp1073"
+  "1073"
+  "Nortel"
+  null
+  "rtp351"
+  "RtpGeneral"
+}
+
+{ <VPN User>
+  "aus6601"
+  "6601"
+  "CableWire"
+  null
+  "aus660"
+  "AusGeneral"
+}
+
+{ <VPN User>
+  "aus6602"
+  "6602"
+  "CableWire"
+  null
+  "aus660"
+  "AusGeneral"
+}
+
+{ <VPN User>
+  "aus6603"
+  "6603"
+  "CableWire"
+  null
+  "aus660"
+  "AusSecurity"
+}
+
+{ <VPN User>
+  "aus6604"
+  "6604"
+  "CableWire"
+  null
+  "aus660"
+  "AusTelecommuter"
+}
+
+{ <VPN User>
+  "san6701"
+  "6701"
+  "CableWire"
+  null
+  "san670"
+  "SanGeneral"
+}
+
+{ <VPN User>
+  "san6702"
+  "6702"
+  "CableWire"
+  null
+  "san670"
+  "SanGeneral"
+}
+
+{ <VPN User>
+  "san6703"
+  "6703"
+  "CableWire"
+  null
+  "san670"
+  "SanExecutive"
+}
+
+{ <VPN User>
+  "san6704"
+  "6704"
+  "CableWire"
+  null
+  "san670"
+  "SanContractor"
+}
+
+{ <VPN User>
+  "ohio6801"
+  "6801"
+  "CableWire"
+  null
+  "ohio680"
+  "OhioGeneral"
+}
+
+{ <VPN User>
+  "ohio6802"
+  "6802"
+  "CableWire"
+  null
+  "ohio680"
+  "OhioGeneral"
+}
+
+{ <VPN User>
+  "ohio6806"
+  "6806"
+  "CableWire"
+  null
+  "ohio680"
+  "OhioPayroll"
+}
+
+{ <VPN User>
+  "ohio6805"
+  "6805"
+  "CableWire"
+  null
+  "ohio680"
+  "OhioPayroll"
+}
+
+{ <VPN User>
+  "ny6901"
+  "6901"
+  "CableWire"
+  null
+  "ny690"
+  "NYGeneral"
+}
+
+{ <VPN User>
+  "ny6902"
+  "6902"
+  "CableWire"
+  null
+  "ny690"
+  "NYGeneral"
+}
+
+{ <VPN User>
+  "ny6906"
+  "6906"
+  "CableWire"
+  null
+  "ny690"
+  "NYSecurity"
+}
+
+{ <VPN User>
+  "ny6905"
+  "6905"
+  "CableWire"
+  null
+  "ny690"
+  "NYTelecommuter"
+}
+
+{ <VPN User>
+  "ny6907"
+  "6907"
+  "CableWire"
+  null
+  "ny690"
+  "NYSecurity"
+}
+
+{ <VPN User>
+  "hou7911"
+  "7911"
+  "CompUsa"
+  null
+  "hou020"
+  "houRetail"
+}
+
+{ <VPN User>
+  "hou7912"
+  "7912"
+  "CompUsa"
+  null
+  "hou020"
+  "houRetail"
+}
+
+{ <VPN User>
+  "hou7921"
+  "7921"
+  "CompUsa"
+  null
+  "hou020"
+  "houExecutive"
+}
+
+{ <VPN User>
+  "dall2921"
+  "2921"
+  "CompUsa"
+  null
+  "dall292"
+  "dallRetail"
+}
+
+{ <VPN User>
+  "dall2922"
+  "2922"
+  "CompUsa"
+  null
+  "dall292"
+  "dallRetail"
+}
+
+{ <VPN User>
+  "dall2923"
+  "2923"
+  "CompUsa"
+  null
+  "dall292"
+  "dallRetail"
+}
+
+{ <VPN User>
+  "dall2931"
+  "2931"
+  "CompUsa"
+  null
+  "dall293"
+  "dallExecutive"
+}
+
+{ <VPN User>
+  "dall2932"
+  "2932"
+  "CompUsa"
+  null
+  "dall293"
+  "dallExecutive"
+}
+
+{ <VPN User>
+  "dall2933"
+  "2933"
+  "CompUsa"
+  null
+  "dall293"
+  "dallExecutive"
+}
+
+{ <VPN User>
+  "aus6161"
+  "6161"
+  "CompUsa"
+  null
+  "aus616"
+  "ausService"
+}
+
+{ <VPN User>
+  "aus6162"
+  "6162"
+  "CompUsa"
+  null
+  "aus616"
+  "ausService"
+}
+
+{ <VPN User>
+  "plano5541"
+  "5541"
+  "Circuit City"
+  null
+  "plano554"
+  "Retail"
+}
+
+{ <VPN User>
+  "plano5542"
+  "5542"
+  "Circuit City"
+  null
+  "plano554"
+  "Retail"
+}
+
+{ <VPN User>
+  "plano5545"
+  "5545"
+  "Circuit City"
+  null
+  "plano554"
+  "Executive"
+}
+
+{ <VPN User>
+  "rch5551"
+  "5551"
+  "Circuit City"
+  null
+  "rch555"
+  "Retail"
+}
+
+{ <VPN User>
+  "rch5552"
+  "5552"
+  "Circuit City"
+  null
+  "rch555"
+  "Retail"
+}
+
+{ <VPN User>
+  "rch5553"
+  "5553"
+  "Circuit City"
+  null
+  "rch555"
+  "Retail"
+}
+
+{ <VPN User>
+  "plano5551"
+  "5551"
+  "Circuit City"
+  null
+  "plano554"
+  "Executive"
+}
+
+<!======================================================================>
+<! Routing Profiles Used Only For Mgc2.0 VPN Test Scenarios
+<!======================================================================>
+<!
+<! Application Name: National E164 Routing Configuration
+<!
+<! Depends On: Service Provider Profile and Route List
+<!
+<! 1. NSN Range:       <Decimal Varchar:16> 
+<! 2. Route List Name: <Varchar:32> (from Route List table)
+<! 3. SSP Name:        <Varchar:16> (from Service Provider Profile table) 
+<!
+<!======================================================================>
+
+@APP "National E164 Routing Configuration"
+@OP add
+@CTX null, null
+
+{ <National E164 Routing Configuration>
+  "972684"
+  { <Route List Name> "RL_TTFTEST721" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "972685"
+  { <Route List Name> "RL_TTFTEST721" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "919992"
+  { <Route List Name> "RL_TTFTEST721" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "970200"
+  { <Route List Name> "RL_TTFTEST721" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+@APP "Business Group Configuration"
+@OP add
+@CTX null, null
+
+{ <Business Group Configuration>
+  { <Business Group>
+    [ <1>
+      { <Parameter>
+        "Dialled Digits"
+        "303"
+      }
+    ]
+    [ <3>
+      { <Flex XLA Action>
+        "Natl CalledNPI"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "Natl CalledNOA"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+      { <Flex XLA Action>
+        "Natl VPNRecalltyping"
+        [ <1>
+          { <Parameter>
+            "Incoming Facility Type"
+            "Normal"
+          }
+        ]
+        "VPNReCallType"
+      }
+    ]
+    "BG_for_Offnet_Natl"
+    0
+    "Nortel"
+    "ATT"
+    false
+    [ <0>
+    ]
+  }
+}
+
+{ <Business Group Configuration>
+  { <Business Group>
+    [ <1>
+      { <Parameter>
+        "Dialled Digits"
+        "972"
+      }
+    ]
+    [ <3>
+      { <Flex XLA Action>
+        "CalledNPI"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "CalledNOA"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+      { <Flex XLA Action>
+        "VPN Recalltyping"
+        [ <1>
+          { <Parameter>
+            "Incoming Facility Type"
+            "Normal"
+          }
+        ]
+        "VPNReCallType"
+      }
+    ]
+    "BG_for_Offnet_972Natl"
+    0
+    "Nortel"
+    "ATT"
+    false
+    [ <0>
+    ]
+  }
+}
+
+{ <Business Group Configuration>
+  { <Business Group>
+    [ <1>
+      { <Parameter>
+        "Dialled Digits"
+        "01"
+      }
+    ]
+    [ <2>
+      { <Flex XLA Action>
+        "called npi"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "called noa"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+    ]
+    "BG_for_cw01"
+    0
+    "CableWire"
+    "ATT"
+    false
+    [ <0>
+    ]
+  }
+}
+
+{ <Business Group Configuration>
+  { <Business Group>
+    [ <1>
+      { <Parameter>
+        "Dialled Digits"
+        "01"
+      }
+    ]
+    [ <3>
+      { <Flex XLA Action>
+        "CalledNPI"
+        [ <1>
+          { <Parameter>
+            "Calling Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Calling Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "CalledNOA"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+      { <Flex XLA Action>
+        "VPN Recalltype"
+        [ <1>
+          { <Parameter>
+            "Incoming Facility Type"
+            "Normal"
+          }
+        ]
+        "VPNReCallType"
+      }
+    ]
+    "BG_for_Offnet_01"
+    0
+    "Nortel"
+    "ATT"
+    false
+    [ <0>
+    ]
+  }
+}
+
+{ <Business Group Configuration>
+  { <Business Group>
+    [ <1>
+      { <Parameter>
+        "Dialled Digits"
+        "411"
+      }
+    ]
+    [ <3>
+      { <Flex XLA Action>
+        "Info_CalledNPI"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "Info_CalledNOA"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+      { <Flex XLA Action>
+        "Info_VPNRecalltype"
+        [ <1>
+          { <Parameter>
+            "Incoming Facility Type"
+            "Normal"
+          }
+        ]
+        "VPNReCallType"
+      }
+    ]
+    "bg_for_info_411"
+    0
+    "CableWire:Aus660"
+    "ATT"
+    false
+    [ <0>
+    ]
+  }
+}
+
+{ <Business Group Configuration>
+  { <Business Group>
+    [ <1>
+      { <Parameter>
+        "Dialled Digits"
+        "911"
+      }
+    ]
+    [ <3>
+      { <Flex XLA Action>
+        "911CalledNPI"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "911CalledNOA"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+      { <Flex XLA Action>
+        "911VPNRecalltyping"
+        [ <1>
+          { <Parameter>
+            "Incoming Facility Type"
+            "Normal"
+          }
+        ]
+        "VPNReCallType"
+      }
+    ]
+    "BG_for_Offnet_911"
+    0
+    "Nortel"
+    "ATT"
+    false
+    [ <0>
+    ]
+  }
+}
+
+{ <Business Group Configuration>
+  { <Business Group>
+    [ <1>
+      { <Parameter>
+        "Dialled Digits"
+        "911"
+      }
+    ]
+    [ <3>
+      { <Flex XLA Action>
+        "CW_911_CalledNPI"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "CW_911_CalledNOA"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+      { <Flex XLA Action>
+        "CW_911_VPNRecalltype"
+        [ <1>
+          { <Parameter>
+            "Incoming Facility Type"
+            "Normal"
+          }
+        ]
+        "VPNReCallType"
+      }
+    ]
+    "CW_BG_for_911"
+    0
+    "CableWire"
+    "ATT"
+    false
+    [ <0>
+    ]
+  }
+}
+
+{ <Business Group Configuration>
+  { <Business Group>
+    [ <1>
+      { <Parameter>
+        "Dialled Digits"
+        "911"
+      }
+    ]
+    [ <3>
+      { <Flex XLA Action>
+        "called npi"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "called noa"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+      { <Flex XLA Action>
+        "vpn recalltype"
+        [ <1>
+          { <Parameter>
+            "Incoming Facility Type"
+            "Normal"
+          }
+        ]
+        "VPNReCallType"
+      }
+    ]
+    "BG_for_cusa911"
+    0
+    "CompUsa"
+    "ATT"
+    false
+    [ <0>
+    ]
+  }
+}
+
+{ <Business Group Configuration>
+  { <Business Group>
+    [ <1>
+      { <Parameter>
+        "Dialled Digits"
+        "972"
+      }
+    ]
+    [ <3>
+      { <Flex XLA Action>
+        "called npi "
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "called noa"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+      { <Flex XLA Action>
+        "vpn recalltype"
+        [ <1>
+          { <Parameter>
+            "Incoming Facility Type"
+            "Normal"
+          }
+        ]
+        "VPNReCallType"
+      }
+    ]
+    "BG_for_cusa972"
+    0
+    "CompUsa"
+    "ATT"
+    false
+    [ <0>
+    ]
+  }
+}
+
+{ <Business Group Configuration>
+  { <Business Group>
+    [ <1>
+      { <Parameter>
+        "Dialled Digits"
+        "01"
+      }
+    ]
+    [ <3>
+      { <Flex XLA Action>
+        "called npi"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "called noa"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+      { <Flex XLA Action>
+        "vpn recalltype"
+        [ <1>
+          { <Parameter>
+            "Incoming Facility Type"
+            "Normal"
+          }
+        ]
+        "VPNReCallType"
+      }
+    ]
+    "BG_for_01"
+    0
+    "CompUsa"
+    "ATT"
+    false
+    [ <0>
+    ]
+  }
+}
+
+{ <Business Group Configuration>
+  { <Business Group>
+    [ <2>
+      { <Parameter>
+        "Carrier Selection Code"
+        "288"
+      }
+      { <Parameter>
+        "Dialled Digits"
+        "888"
+      }
+    ]
+    [ <3>
+      { <Flex XLA Action>
+        "called npi"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "called noa"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+      { <Flex XLA Action>
+        "vpn recall type"
+        [ <1>
+          { <Parameter>
+            "Incoming Facility Type"
+            "Normal"
+          }
+        ]
+        "VPNReCallType"
+      }
+    ]
+    "BG_for_cusa888"
+    0
+    "CompUsa"
+    "ATT"
+    false
+    [ <0>
+    ]
+  }
+}
+
+{ <Business Group Configuration>
+  { <Business Group>
+    [ <1>
+      { <Parameter>
+        "Dialled Digits"
+        "800"
+      }
+    ]
+    [ <3>
+      { <Flex XLA Action>
+        "called npi"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "called noa"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+      { <Flex XLA Action>
+        "vpn recalltype"
+        [ <1>
+          { <Parameter>
+            "Incoming Facility Type"
+            "Normal"
+          }
+        ]
+        "VPNReCallType"
+      }
+    ]
+    "BG_for_ATT"
+    0
+    "ATT"
+    "ATT"
+    false
+    [ <0>
+    ]
+  }
+}
+
+{ <Business Group Configuration>
+  { <Business Group>
+    [ <1>
+      { <Parameter>
+        "Dialled Digits"
+        "800"
+      }
+    ]
+    [ <3>
+      { <Flex XLA Action>
+        "called npi"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "called noa"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+      { <Flex XLA Action>
+        "vpn recalltype"
+        [ <1>
+          { <Parameter>
+            "Incoming Facility Type"
+            "Normal"
+          }
+        ]
+        "VPNReCallType"
+      }
+    ]
+    "BG_for_800SAC"
+    0
+    "CompUsa"
+    "ATT"
+    false
+    [ <0>
+    ]
+  }
+}
+
+{ <Business Group Configuration>
+  { <Business Group>
+    [ <2>
+      { <Parameter>
+        "Carrier Selection Code"
+        "288"
+      }
+      { <Parameter>
+        "Dialled Digits"
+        "888"
+      }
+    ]
+    [ <3>
+      { <Flex XLA Action>
+        "called npi"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "called noa"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+      { <Flex XLA Action>
+        "vpn recalltype"
+        [ <1>
+          { <Parameter>
+            "Incoming Facility Type"
+            "Normal"
+          }
+        ]
+        "VPNReCallType"
+      }
+    ]
+    "BG_for_Onnet888"
+    0
+    "Nortel"
+    "ATT"
+    false
+    [ <0>
+    ]
+  }
+}
+
+{ <Business Group Configuration>
+  { <Business Group>
+    [ <1>
+      { <Parameter>
+        "Dialled Digits"
+        "011"
+      }
+    ]
+    [ <2>
+      { <Flex XLA Action>
+        "called npi"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "called noa"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+    ]
+    "BG_for_cw011"
+    0
+    "CableWire"
+    "ATT"
+    false
+    [ <0>
+    ]
+  }
+}
+
+

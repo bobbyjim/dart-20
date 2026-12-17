@@ -1,0 +1,6 @@
+(app Site add null,null
+
+   (foreach $i (fetch sitetable)
+      ((build <Site> ( "$i[0]" )))
+   )
+)

@@ -1,0 +1,50 @@
+Trace begins Thu Aug 23 15:28:18 CDT 2001
+    Incoming facility is: CVXISUP720@GPSA.GPS
+    Served country is: United States
+    CSC absent
+    Using Default Service Provider Profile: ATT-USA
+    Determining PreTranslatorPolicy...
+    Done
+    Determining CallType...
+        Matched criteria list: <National Crietria>, Score: 3/3
+    Done
+    Call Type is: National@
+    Executing STARS actions...
+        Executing Screening and Translations actions...
+        Executing Routing action...
+            Executing action E164 Routing
+                Routing using National E164 Address Translator...
+                Found Routelist: RL_TTFTEST722
+    
+
+STARS Orig Services Response:
+Call Type    : National@
+Preferred Language : ???
+Supplementary Services : ???
+Instructions :
+	RouteToDestination instruction <Synchronous>
+	Reason: Normal Call
+	DestinationList: 
+Destination Group:
+	RouteServices Dip NOT required
+	ME name ( GPSA.GPS )
+	Routes:
+		RouteName: CVXISUP722@GPSA.GPS
+ 
+	STARS Context: 
+STARSContext:
+	Service Provider Profile Name: ATT-USA
+	RouteList Name: RL_TTFTEST722
+
+
+Updated parameters :
+
+
+Billing Information:
+	12	CARRIER_SEL_METHOD                      0x03	Carrier selection based on originating facility
+	11	CARRIER_ID                              288
+	9	CALL_TYPE                               National
+	66	ROUTE_LIST_NAME                         RL_TTFTEST722
+
+Trace ends Thu Aug 23 15:28:18 CDT 2001
+Executed in 2ms

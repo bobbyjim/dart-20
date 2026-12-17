@@ -1,0 +1,19 @@
+(app "Endpoint Group Configuration" add -
+
+   (foreach $row (fetch endpointgroup)
+   (
+      (context $row[4] $row[5])
+      (define $gw (selectFirst def-gateway (5 6) (join \ $row[4] $row[5])))
+      
+      (build <Endpoint Group Configuration>
+      (
+         "$gw[0]"
+         $row[3]
+         
+         (if (endswith $row[0] DS1)
+             "DS1"
+             "DS3"
+         )
+      ))
+   ))
+)

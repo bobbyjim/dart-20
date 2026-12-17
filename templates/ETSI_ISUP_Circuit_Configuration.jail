@@ -1,0 +1,27 @@
+(app "ISUP Circuit Configuration" add -
+
+   (foreach $ckt (fetch etsiisupcircuit)
+   (
+      (define $trunk (1st (select trunk (1 0) (join \ $ckt[0] $ckt[1]))))
+
+      (define $ep (1st (select endpointgroup (4 5) (join \ $ckt[4] $ckt[5]))))
+      (define $oldep (split \. $trunk[3]))
+      
+      (context $ckt[4] $ckt[5])
+      (define $gw (1st (select def-gateway (5 6) (join \ $ckt[4] $ckt[5]))))
+
+      (define $newep (join \ $gw[0] . $oldep[1] _ 1 . $oldep[2] . $oldep[3] ))
+
+      (build <ISUP Circuit Configuration>
+      (         
+         (build <ETSI ISUP Circuit Data>
+         (
+            $ckt[2]
+            (build <Signaling Group DB Data>( "$ckt[3]" ))
+            "$newep"
+            (build <Trunk Group DB Data>( "$ckt[1]" ))
+            $ckt[0]
+         ))
+      ))
+   ))
+)

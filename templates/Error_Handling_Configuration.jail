@@ -1,0 +1,26 @@
+(app "Error Handling Configuration" add null,null
+
+   (foreach $row (fetch errorhandlerconfig)
+   (
+      (build <Error Handling Configuration>
+      (
+        "$row[1]"
+        (build <Error and Policy>
+        (
+          "$row[2]"
+          "$row[3]"
+        ))
+        (if (equals $row[4] 0) null
+          (
+            (build <Parameter> ( (define $code $row[4])
+             (q (2nd (1st (select parameter (0) $code))))
+             (q (3rd (1st (select parameter (0) $code))))
+            ))
+        ))
+        (build <Service Provider Profile Name>
+        (
+          "$row[0]"
+        ))
+      ))
+   ))
+)

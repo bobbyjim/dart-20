@@ -1,0 +1,13 @@
+(app "Time Zone Configuration" add null,null
+
+(foreach $row (fetch timezone)
+   (
+      (build <Time Zone Configuration>
+   	(
+   	  (q (index $row 2))
+        (div (index $row 1) 60)
+   	  (mod (index $row 1) 60)
+   	  (build <Time Zone Name> ((q (index $row 0))))
+       ))
+   ))
+)

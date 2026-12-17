@@ -1,0 +1,975 @@
+<!======================================================================>
+<! Tst1Base_mes_2.txt - Managed Elements Datafill 
+<!   
+<! Author:  Christine Torres (hern) 
+<! Release: CS3K 3.0 (Mgc 2.0/2.1)
+<! Lab:     TST1                   
+<!======================================================================>
+<! Date         | Update Author         | Reason Comments    
+<!======================================================================>
+<! 19 Feb 01    | hern                  | creation          
+<! 16 Apr 01    | taharms               | updated Comments, etc. 
+<! 10 May 01	| hern			| updated Desired Configuration
+<! 25 May 01	| taharms   		| updated ME names to less than 8 chars
+<! 30 May 01	| taharms   		| updated ME names to less than 6 chars
+<!======================================================================>
+
+<!======================================================================>
+<!
+<! Application Name: Accounting Manager
+<!						
+<! 1. null?					
+<! 2. Management Port Number			
+<! 3. "Managed Element Name"			
+<! 4. "Managed Element Short Name"		
+<! 5. Signalling Port Number			
+<! 6. "??acctmgr - Managed Element Type"	
+<! 						
+<!======================================================================>
+
+<!====================================>
+<! Site South AM
+<!====================================>
+
+@APP "Accounting Manager"
+@OP add
+@CTX "South", null
+
+{ <Managed Element>
+  null
+  31100
+  "AM_S"
+  "AM_S"
+  31125
+  { <NETypes>
+    "acctmgr"
+  }
+}
+
+<!====================================>
+<! Site North AM
+<!====================================>
+
+@OP add
+@CTX "North", null
+
+{ <Managed Element>
+  null
+  32100
+  "AM_N"
+  "AM_N"
+  32125
+  { <NETypes>
+    "acctmgr"
+  }
+}
+
+<!======================================================================>
+<!
+<! Application Name: Fault Performance Manager
+<!						
+<! Fault Perfomance Manager Data		
+<! 1. null?					
+<! 2. Management Port Number			
+<! 3. "Managed Element Name"			
+<! 4. "Managed Element Short Name"		
+<! 5. Signalling Port Number			
+<! 6. "??flt-perfmgr - Managed Element Type"	
+<! 						
+<!======================================================================>
+
+<!====================================>
+<! Site South FPM
+<!====================================>
+
+@APP "Fault Performance Manager"
+@OP add
+@CTX "South", null
+
+{ <Managed Element>
+  null
+  21100
+  "FPM_S"
+  "FPM_S"
+  21125
+  { <NETypes>
+    "flt-perfmgr"
+  }
+}
+
+<!====================================>
+<! Site North FPM
+<!====================================>
+
+@OP add
+@CTX "North", null
+
+{ <Managed Element>
+  null
+  22100
+  "FPM_N"
+  "FPM_N"
+  22125
+  { <NETypes>
+    "flt-perfmgr"
+  }
+}
+
+<!======================================================================>
+<!
+<! Application Name: Softswitch
+<!						
+<! 1. null?					
+<! 2. Management Port Number			
+<! 3. "Managed Element Name"			
+<! 4. "Managed Element Short Name"		
+<! 5. Signalling Port Number			
+<! 6. "??softswitch - Managed Element Type"	
+<! 						
+<!======================================================================>
+
+<!====================================>
+<! Site South Softswitch Austin
+<!====================================>
+
+@APP "Softswitch"
+@OP add
+@CTX "South", null
+
+{ <Managed Element>
+  { <NEAcctMgr>
+    "AM_S"
+  }
+  41100
+  "Aus"
+  "Aus"
+  41125
+  { <NETypes>
+    "softswitch"
+  }
+}
+
+<!====================================>
+<! Site South Softswitch Houstn
+<!====================================>
+
+{ <Managed Element>
+  { <NEAcctMgr>
+    "AM_S"
+  }
+  41200
+  "Hou"
+  "Hou"
+  41225
+  { <NETypes>
+    "softswitch"
+  }
+}
+
+<!====================================>
+<! Site North Softswitch Dallas
+<!====================================>
+
+@OP add
+@CTX "North", null
+
+{ <Managed Element>
+  { <NEAcctMgr>
+    "AM_N"
+  }
+  42100
+  "Dal"
+  "Dal"
+  42125
+  { <NETypes>
+    "softswitch"
+  }
+}
+
+<!======================================================================>
+<!
+<! Application Name: Office Parameter
+<!						
+<! Office Parameter Data			
+<! 1. "Office Parameter Name"			
+<! 2. "Office Parameter Value"			
+<! 3. Specification				
+<! 						
+<!======================================================================>
+
+<!====================================>
+<! Site North AM Office Parms
+<!====================================>
+
+@APP "Office Parameter"
+@OP update
+@CTX "North", "AM_N"
+
+{ <Office Parameter>
+  "Log Rotation"
+  "EVERY 3600&SIZE 100"
+  2
+}
+
+{ <Office Parameter>
+  "OM File Rotation Rule"
+  "EVERY 3600&SIZE 100"
+  2
+}
+
+{ <Office Parameter>
+  "OM Closed File Extension"
+  "closed"
+  1
+}
+
+{ <Office Parameter>
+  "Log Closed File Extension"
+  "closed"
+  1
+}
+
+{ <Office Parameter>
+  "OM Active File Extension"
+  "active"
+  1
+}
+
+{ <Office Parameter>
+  "Base File Path"
+  "/data"
+  3
+}
+
+{ <Office Parameter>
+  "OM Office Transfer Period"
+  "15"
+  0
+}
+
+{ <Office Parameter>
+  "Log Active File Extension"
+  "active"
+  1
+}
+
+{ <Office Parameter>
+  "Billing Primary Rotation"
+  "EVERY 5&SIZE 2000000"
+  2
+}
+
+{ <Office Parameter>
+  "Billing Recovery Rotation"
+  "EVERY 300&SIZE 200"
+  2
+}
+
+{ <Office Parameter>
+  "Billing File Retention"
+  "7"
+  1
+}
+
+<!====================================>
+<! Site North FPM Office Parms
+<!====================================>
+
+@APP "Office Parameter"
+@OP update
+@CTX "North", "FPM_N"
+
+{ <Office Parameter>
+  "Log Rotation"
+  "EVERY 3600&SIZE 100"
+  2
+}
+
+{ <Office Parameter>
+  "OM File Rotation Rule"
+  "EVERY 3600&SIZE 100"
+  2
+}
+
+{ <Office Parameter>
+  "OM Closed File Extension"
+  "closed"
+  1
+}
+
+{ <Office Parameter>
+  "Log Closed File Extension"
+  "closed"
+  1
+}
+
+{ <Office Parameter>
+  "OM Active File Extension"
+  "active"
+  1
+}
+
+{ <Office Parameter>
+  "Base File Path"
+  "/data"
+  3
+}
+
+{ <Office Parameter>
+  "OM Office Transfer Period"
+  "15"
+  0
+}
+
+{ <Office Parameter>
+  "Log Active File Extension"
+  "active"
+  1
+}
+
+{ <Office Parameter>
+  "ECORE Format"
+  "N"
+  1
+}
+
+{ <Office Parameter>
+  "SNMP Trap Port"
+  "162"
+  0
+}
+
+{ <Office Parameter>
+  "OM File Retention Period"
+  "7"
+  1
+}
+
+{ <Office Parameter>
+  "SNMP Port"
+  "161"
+  0
+}
+
+{ <Office Parameter>
+  "Log Format Strategy"
+  "STD"
+  1
+}
+
+{ <Office Parameter>
+  "Log Retention Period"
+  "7"
+  1
+}
+
+<!====================================>
+<! Site North Dallas Office Parms
+<!====================================>
+
+@APP "Office Parameter"
+@OP update
+@CTX "North", "Dal"
+
+{ <Office Parameter>
+  "Log Rotation"
+  "EVERY 3600&SIZE 100"
+  2
+}
+
+{ <Office Parameter>
+  "OM File Rotation Rule"
+  "EVERY 3600&SIZE 100"
+  2
+}
+
+{ <Office Parameter>
+  "OM Closed File Extension"
+  "closed"
+  1
+}
+
+{ <Office Parameter>
+  "Log Closed File Extension"
+  "closed"
+  1
+}
+
+{ <Office Parameter>
+  "OM Active File Extension"
+  "active"
+  1
+}
+
+{ <Office Parameter>
+  "Base File Path"
+  "/data"
+  3
+}
+
+{ <Office Parameter>
+  "OM Office Transfer Period"
+  "15"
+  0
+}
+
+{ <Office Parameter>
+  "Log Active File Extension"
+  "active"
+  1
+}
+
+{ <Office Parameter>
+  "Billing Closed File Extension"
+  "closed"
+  1
+}
+
+{ <Office Parameter>
+  "LCD_AUDIT_TIMER"
+  "1"
+  0
+}
+
+{ <Office Parameter>
+  "Billing Queue Alarm Threshold"
+  "500"
+  0
+}
+
+{ <Office Parameter>
+  "Billing File Rotation Rule"
+  "EVERY 5&SIZE 200"
+  2
+}
+
+{ <Office Parameter>
+  "Billing Active File Extension"
+  "active"
+  1
+}
+
+<!====================================>
+<! Site South AM Office Parms
+<!====================================>
+
+@APP "Office Parameter"
+@OP update
+@CTX "South", "AM_S"
+
+{ <Office Parameter>
+  "Log Rotation"
+  "EVERY 3600&SIZE 100"
+  2
+}
+
+{ <Office Parameter>
+  "OM File Rotation Rule"
+  "EVERY 3600&SIZE 100"
+  2
+}
+
+{ <Office Parameter>
+  "OM Closed File Extension"
+  "closed"
+  1
+}
+
+{ <Office Parameter>
+  "Log Closed File Extension"
+  "closed"
+  1
+}
+
+{ <Office Parameter>
+  "OM Active File Extension"
+  "active"
+  1
+}
+
+{ <Office Parameter>
+  "Base File Path"
+  "/data"
+  3
+}
+
+{ <Office Parameter>
+  "OM Office Transfer Period"
+  "15"
+  0
+}
+
+{ <Office Parameter>
+  "Log Active File Extension"
+  "active"
+  1
+}
+
+{ <Office Parameter>
+  "Billing Primary Rotation"
+  "EVERY 5&SIZE 2000000"
+  2
+}
+
+{ <Office Parameter>
+  "Billing Recovery Rotation"
+  "EVERY 300&SIZE 200"
+  2
+}
+
+{ <Office Parameter>
+  "Billing File Retention"
+  "7"
+  1
+}
+
+<!====================================>
+<! Site South FPM Office Parms
+<!====================================>
+
+@APP "Office Parameter"
+@OP update
+@CTX "South", "FPM_S"
+
+{ <Office Parameter>
+  "Log Rotation"
+  "EVERY 3600&SIZE 100"
+  2
+}
+
+{ <Office Parameter>
+  "OM File Rotation Rule"
+  "EVERY 3600&SIZE 100"
+  2
+}
+
+{ <Office Parameter>
+  "OM Closed File Extension"
+  "closed"
+  1
+}
+
+{ <Office Parameter>
+  "Log Closed File Extension"
+  "closed"
+  1
+}
+
+{ <Office Parameter>
+  "OM Active File Extension"
+  "active"
+  1
+}
+
+{ <Office Parameter>
+  "Base File Path"
+  "/data"
+  3
+}
+
+{ <Office Parameter>
+  "OM Office Transfer Period"
+  "15"
+  0
+}
+
+{ <Office Parameter>
+  "Log Active File Extension"
+  "active"
+  1
+}
+
+{ <Office Parameter>
+  "ECORE Format"
+  "N"
+  1
+}
+
+{ <Office Parameter>
+  "SNMP Trap Port"
+  "162"
+  0
+}
+
+{ <Office Parameter>
+  "OM File Retention Period"
+  "7"
+  1
+}
+
+{ <Office Parameter>
+  "SNMP Port"
+  "161"
+  0
+}
+
+{ <Office Parameter>
+  "Log Format Strategy"
+  "STD"
+  1
+}
+
+{ <Office Parameter>
+  "Log Retention Period"
+  "7"
+  1
+}
+
+<!====================================>
+<! Site South Austin Office Parms
+<!====================================>
+
+@APP "Office Parameter"
+@OP update
+@CTX "South", "Aus"
+
+{ <Office Parameter>
+  "Log Rotation"
+  "EVERY 3600&SIZE 100"
+  2
+}
+
+{ <Office Parameter>
+  "OM File Rotation Rule"
+  "EVERY 3600&SIZE 100"
+  2
+}
+
+{ <Office Parameter>
+  "OM Closed File Extension"
+  "closed"
+  1
+}
+
+{ <Office Parameter>
+  "Log Closed File Extension"
+  "closed"
+  1
+}
+
+{ <Office Parameter>
+  "OM Active File Extension"
+  "active"
+  1
+}
+
+{ <Office Parameter>
+  "Base File Path"
+  "/data"
+  3
+}
+
+{ <Office Parameter>
+  "OM Office Transfer Period"
+  "15"
+  0
+}
+
+{ <Office Parameter>
+  "Log Active File Extension"
+  "active"
+  1
+}
+
+{ <Office Parameter>
+  "Billing Closed File Extension"
+  "closed"
+  1
+}
+
+{ <Office Parameter>
+  "LCD_AUDIT_TIMER"
+  "1"
+  0
+}
+
+{ <Office Parameter>
+  "Billing Queue Alarm Threshold"
+  "500"
+  0
+}
+
+{ <Office Parameter>
+  "Billing File Rotation Rule"
+  "EVERY 5&SIZE 200"
+  2
+}
+
+{ <Office Parameter>
+  "Billing Active File Extension"
+  "active"
+  1
+}
+
+
+<!======================================================================>
+<!
+<! Application Name: Instance
+<!						
+<! 1. Managed Element Instance Number		
+<! 2. "DB Profile Configuration"		
+<! 3. "License Key"				
+<! 4. "Load Name"				
+<! 5. "Management Host"			
+<! 6. ""Signalling Host"			
+<! 						
+<!======================================================================>
+
+<!====================================>
+<! Site South AM Instance
+<!====================================>
+
+@APP "Instance"
+@OP add
+@CTX "South", "AM_S"
+
+{ <Instance>
+    "NOCProfile"
+  { <MEInstanceNo>
+    0
+  }
+  { <LicenseKey>
+    "-800000560080#r#W{x[E9.GhP6MK{iwG!r|lEE~lJ%%oRbq?2Kx7?F}9b62sjBe$O!f#(H|rg`hgy7.@z(QhvawF]H?n1Z%lfafe4q_`ZHzWpPidG*~M7#3j=23Aq&u&Eb%wvUOIVc]mwD82HX7bsjT:*ag?J7.[LvF?|lofp2oo6!!!R!_(PzEuhYY32q8U;@cqf*,AFBU$_36KAt@*Z3ACi4MM9AP}O0#Nm4I:5"
+  }
+  "am_load"
+  "mgt-bpves103"
+  "sig-bpves103"
+}
+
+<!====================================>
+<! Site South FPM Instance
+<!====================================>
+
+@OP add
+@CTX "South", "FPM_S"
+
+{ <Instance>
+    "NOCProfile"
+  { <MEInstanceNo>
+    0
+  }
+  { <LicenseKey>
+    "-800000560080#r#W{x[E9.GhP6MK{iwG!r|lEE~lJ%%oRbq?2Kx7?F}9b62sjBe$O!f#(H|rg`hgy7.@z(QhvawF]H?n1Z%lfafe4q_`ZHzWpPidG*~M7#3j=23Aq&u&Eb%wvUOIVc]mwD82HX7bsjT:*ag?J7.[LvF?|lofp2oo6!!!R!_(PzEuhYY32q8U;@cqf*,AFBU$_36KAt@*Z3ACi4MM9AP}O0#Nm4I:5"
+  }
+  "fpm_load"
+  "mgt-bpves102"
+  "sig-bpves102"
+}
+
+<!====================================>
+<! Site North AM Instance
+<!====================================>
+
+@OP add
+@CTX "North", "AM_N"
+
+{ <Instance>
+    "NOCProfile"
+  { <MEInstanceNo>
+    0
+  }
+  { <LicenseKey>
+    "-800000560080#r#W{x[E9.GhP6MK{iwG!r|lEE~lJ%%oRbq?2Kx7?F}9b62sjBe$O!f#(H|rg`hgy7.@z(QhvawF]H?n1Z%lfafe4q_`ZHzWpPidG*~M7#3j=23Aq&u&Eb%wvUOIVc]mwD82HX7bsjT:*ag?J7.[LvF?|lofp2oo6!!!R!_(PzEuhYY32q8U;@cqf*,AFBU$_36KAt@*Z3ACi4MM9AP}O0#Nm4I:5"
+  }
+  "am_load"
+  "mgt-bpves102"
+  "sig-bpves102"
+}
+
+<!====================================>
+<! Site North FPM Instance
+<!====================================>
+
+@OP add
+@CTX "North", "FPM_N"
+
+{ <Instance>
+    "NOCProfile"
+  { <MEInstanceNo>
+    0
+  }
+  { <LicenseKey>
+    "-800000560080#r#W{x[E9.GhP6MK{iwG!r|lEE~lJ%%oRbq?2Kx7?F}9b62sjBe$O!f#(H|rg`hgy7.@z(QhvawF]H?n1Z%lfafe4q_`ZHzWpPidG*~M7#3j=23Aq&u&Eb%wvUOIVc]mwD82HX7bsjT:*ag?J7.[LvF?|lofp2oo6!!!R!_(PzEuhYY32q8U;@cqf*,AFBU$_36KAt@*Z3ACi4MM9AP}O0#Nm4I:5"
+  }
+  "fpm_load"
+  "mgt-bpves103"
+  "sig-bpves103"
+}
+
+<!====================================>
+<! Site South Houstn Instance 0
+<!====================================>
+
+@OP add
+@CTX "South", "Hou"
+
+{ <Instance>
+    "NOCProfile"
+  { <MEInstanceNo>
+    0
+  }
+  { <LicenseKey>
+    "-800000560080#r&euknt?](RiOGI4(#{@JFU)S|ue1t[v(%~(hM+qrDfX5][RBE[|D?y+}p(U&#cA}I5rznSNB()nP|F[4[To11rx~GA!C:AdTg04uAdQxCAnLseg.({oH1EBx`?GFS;2$6pF}psy5)0y5EMSNq(:pYAQJd,T0cVC!!!U!c%4$q6dNl]ZPfdQ0Bkn5)f]+C!;%,5N0P$?V?}rYd}LL=:z0MBMS}mxUege"
+  }
+  "ss_load"
+  "mgt-bpves105"
+  "sig-bpves105"
+}
+
+<!====================================>
+<! Site South Houstn Instance 1
+<!====================================>
+
+@OP add
+@CTX "South", "Hou"
+
+{ <Instance>
+    "NOCProfile"
+  { <MEInstanceNo>
+    1
+  }
+  { <LicenseKey>
+    "-800000560080#r&euknt?](RiOGI4(#{@JFU)S|ue1t[v(%~(hM+qrDfX5][RBE[|D?y+}p(U&#cA}I5rznSNB()nP|F[4[To11rx~GA!C:AdTg04uAdQxCAnLseg.({oH1EBx`?GFS;2$6pF}psy5)0y5EMSNq(:pYAQJd,T0cVC!!!U!c%4$q6dNl]ZPfdQ0Bkn5)f]+C!;%,5N0P$?V?}rYd}LL=:z0MBMS}mxUege"
+  }
+  "ss_load"
+  "mgt-bpves104"
+  "sig-bpves104"
+}
+
+<!====================================>
+<! Site South Austin Instance 0
+<!====================================>
+
+@OP add
+@CTX "South", "Aus"
+
+{ <Instance>
+    "NOCProfile"
+  { <MEInstanceNo>
+    0
+  }
+  { <LicenseKey>
+    "-800000560080#r&euknt?](RiOGI4(#{@JFU)S|ue1t[v(%~(hM+qrDfX5][RBE[|D?y+}p(U&#cA}I5rznSNB()nP|F[4[To11rx~GA!C:AdTg04uAdQxCAnLseg.({oH1EBx`?GFS;2$6pF}psy5)0y5EMSNq(:pYAQJd,T0cVC!!!U!c%4$q6dNl]ZPfdQ0Bkn5)f]+C!;%,5N0P$?V?}rYd}LL=:z0MBMS}mxUege"
+  }
+  "ss_load"
+  "mgt-bpves104"
+  "sig-bpves104"
+}
+
+<!====================================>
+<! Site South Austin Instance 1
+<!====================================>
+
+@OP add
+@CTX "South", "Aus"
+
+{ <Instance>
+    "NOCProfile"
+  { <MEInstanceNo>
+    1
+  }
+  { <LicenseKey>
+    "-800000560080#r&euknt?](RiOGI4(#{@JFU)S|ue1t[v(%~(hM+qrDfX5][RBE[|D?y+}p(U&#cA}I5rznSNB()nP|F[4[To11rx~GA!C:AdTg04uAdQxCAnLseg.({oH1EBx`?GFS;2$6pF}psy5)0y5EMSNq(:pYAQJd,T0cVC!!!U!c%4$q6dNl]ZPfdQ0Bkn5)f]+C!;%,5N0P$?V?}rYd}LL=:z0MBMS}mxUege"
+  }
+  "ss_load"
+  "mgt-bpves105"
+  "sig-bpves105"
+}
+
+<!====================================>
+<! Site North Dallas Instance 0
+<!====================================>
+
+@OP add
+@CTX "North", "Dal"
+
+{ <Instance>
+    "NOCProfile"
+  { <MEInstanceNo>
+    0
+  }
+  { <LicenseKey>
+    "-800000560080#r&euknt?](RiOGI4(#{@JFU)S|ue1t[v(%~(hM+qrDfX5][RBE[|D?y+}p(U&#cA}I5rznSNB()nP|F[4[To11rx~GA!C:AdTg04uAdQxCAnLseg.({oH1EBx`?GFS;2$6pF}psy5)0y5EMSNq(:pYAQJd,T0cVC!!!U!c%4$q6dNl]ZPfdQ0Bkn5)f]+C!;%,5N0P$?V?}rYd}LL=:z0MBMS}mxUege"
+  }
+  "ss_load"
+  "mgt-bpves105"
+  "sig-bpves105"
+}
+
+<!====================================>
+<! Site North Dallas Instance 1
+<!====================================>
+
+@OP add
+@CTX "North", "Dal"
+
+{ <Instance>
+    "NOCProfile"
+  { <MEInstanceNo>
+    1
+  }
+  { <LicenseKey>
+    "-800000560080#r&euknt?](RiOGI4(#{@JFU)S|ue1t[v(%~(hM+qrDfX5][RBE[|D?y+}p(U&#cA}I5rznSNB()nP|F[4[To11rx~GA!C:AdTg04uAdQxCAnLseg.({oH1EBx`?GFS;2$6pF}psy5)0y5EMSNq(:pYAQJd,T0cVC!!!U!c%4$q6dNl]ZPfdQ0Bkn5)f]+C!;%,5N0P$?V?}rYd}LL=:z0MBMS}mxUege"
+  }
+  "ss_load"
+  "mgt-bpves104"
+  "sig-bpves104"
+}
+
+
+<!======================================================================>
+<!
+<! Application Name: DesiredConfiguration
+<!						
+<! Type: Winner Goes Active
+<! Second Instance state
+<! 	3 - Cold Standby
+<! 	4 - Warm Standby
+<! Type: Instance Specific DC
+<! Instance 0 state
+<!Instance 1 state
+<! 	3 - Cold Standby
+<! 	4 - Warm Standby
+<! 	5 - Active
+<! 						
+<!======================================================================>
+
+<!====================================>
+<! Site South Houstn 
+<!====================================>
+
+@APP "DesiredConfiguration"
+@OP update
+@CTX "South", "Hou"
+
+{ <DesiredConfiguration>
+  { <InstanceSpecificDC>
+    5
+    4
+  }
+}
+<!====================================>
+<! Site South Austin 
+<!====================================>
+
+@OP update
+@CTX "South", "Aus"
+
+{ <DesiredConfiguration>
+  { <InstanceSpecificDC>
+    5
+    4
+  }
+}
+
+<!====================================>
+<! Site North Dallas 
+<!====================================>
+
+@OP update
+@CTX "North", "Dal"
+
+{ <DesiredConfiguration>
+  { <WinnerGoesActiveDC> 4 }
+}
+

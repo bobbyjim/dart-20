@@ -1,0 +1,165 @@
+INFO     Logfile btspain\btspain_converter.log opened on 10/10/01 12:44:42 PM CDT
+INFO     Executing btspain\btspain_converter.txt
+INFO     Bulk Import file btspain\btspain_db_20.txt created.
+INFO     Parsing file: btspain\btspain_db.txt
+INFO     Archived to disk: dart-spp-table (2 rows)
+INFO     Archived to disk: customzonemap (2 rows)
+INFO     Archived to disk: userprofile (7 rows)
+INFO     Archived to disk: facilityprofile (129 rows)
+INFO     Archived to disk: dialplans (1 rows)
+INFO     Archived to disk: usercosprofile (9 rows)
+INFO     Archived to disk: calltype (20 rows)
+INFO     Archived to disk: todrange (1 rows)
+INFO     Archived to disk: useradmindata (1 rows)
+INFO     Archived to disk: routelist (118 rows)
+INFO     Archived to disk: timezone (36 rows)
+INFO     Archived to disk: timerange (1 rows)
+INFO     Archived to disk: treatmentcode (13 rows)
+INFO     Archived to disk: standardcosprofile (6 rows)
+INFO     Archived to disk: lnppolicydef (1 rows)
+INFO     Archived to disk: staction (24 rows)
+INFO     Archived to disk: protocol (5 rows)
+INFO     Archived to disk: serviceprovider (2 rows)
+INFO     Archived to disk: facilityname (130 rows)
+INFO     Archived to disk: ntsprofile (1 rows)
+INFO     Archived to disk: treatmentpolicy (2 rows)
+INFO     Archived to disk: language (1 rows)
+INFO     Archived to disk: criteria (111 rows)
+INFO     Archived to disk: lnptranslationmap (8586 rows)
+INFO     Archived to disk: zonemap (5 rows)
+INFO     Archived to disk: coslist (7 rows)
+INFO     Archived to disk: ntscustomer (1 rows)
+INFO     Archived to disk: starsconfig (1 rows)
+INFO     Archived to disk: routingaction (18 rows)
+INFO     Archived to disk: user (1 rows)
+INFO     Archived to disk: errorhandlerconfig (48 rows)
+INFO     Archived to disk: localssp (2 rows)
+INFO     Archived to disk: criterialist (20 rows)
+INFO     Archived to disk: stdzonemap (3 rows)
+INFO     Archived to disk: parameter (53 rows)
+INFO     Archived to disk: useraccountdata (1 rows)
+INFO     Archived to disk: remotessp (41 rows)
+INFO     Archived to disk: virtualrouter (8 rows)
+INFO     Archived to disk: country (1 rows)
+INFO     Archived to disk: standardtimerange (1 rows)
+INFO     Archived to disk: cosrulespec (5 rows)
+INFO     Archived to disk: route (362 rows)
+INFO     Archived to disk: natle164routing (1089 rows)
+INFO     Archived to disk: snmphost (1 rows)
+INFO     Archived to disk: cosprofile (6 rows)
+INFO     Archived to disk: networklicense (1 rows)
+INFO     Parsing file: btspain\btspain_defaults.txt
+INFO     Parsing file: conversion_util.txt
+INFO     Executing .\templates\User_Administration.jail
+INFO     Read from disk: useradmindata
+INFO     Executing .\templates\User_Account.jail
+INFO     Read from disk: useraccountdata
+INFO     Executing .\templates\SS7_Network_ID_Configuration.jail
+INFO     Read from disk: localssp
+INFO     Executing .\templates\Local_SSP.jail
+INFO     Executing .\templates\Remote_SSP.jail
+INFO     Read from disk: remotessp
+INFO     Executing .\templates\SS7_Gateway_Config.jail
+INFO     Executing .\templates\SS7_Pathset_Configuration.jail
+INFO     Executing .\templates\SS7_Routeset_Configuration.jail
+INFO     Executing .\templates\ISUP_Circuit_Group_Configuration.jail
+INFO     Executing .\templates\ETSI_V1_ISUP_Circuit_Group_Configuration.jail
+INFO     Executing .\templates\Trunk_Group_CLLI_Configuration.jail
+INFO     Executing .\templates\Subsystem_CLLI_Configuration.jail
+INFO     Executing .\templates\Language_Configuration.jail
+INFO     Read from disk: language
+INFO     Executing .\templates\Dial_Plan_Data.jail
+INFO     Executing .\templates\ISUP_Trunk_Group_Configuration.jail
+INFO     Executing .\templates\ETSI_ISUP_Trunk_Group_Configuration.jail
+INFO     Executing .\templates\Tone_Announcement_Profile_Configuration.jail
+INFO     Read from disk: treatmentcode
+INFO     Executing .\templates\Transport_Configuration.jail
+INFO     Executing .\templates\Protocol_Configuration.jail
+INFO     Executing .\templates\Gateway_Configuration.jail
+INFO     Executing .\templates\Endpoint_Group_Configuration.jail
+INFO     Executing .\templates\ISUP_Circuit_Configuration.jail
+INFO     Executing .\templates\ETSI_ISUP_Circuit_Configuration.jail
+INFO     Executing .\templates\Treatment_Code_Configuration.jail
+INFO     Executing .\templates\Service_Group_CLLI_Configuration.jail
+INFO     Executing .\templates\ISDN_Signalling_Gateway_Configuration.jail
+INFO     Executing .\templates\ISDN_D-Channel_Configuration.jail
+INFO     Executing .\templates\Default_Route_Configuration.jail
+INFO     Executing .\templates\SS7_Network_Appearance.jail
+INFO     Executing .\templates\Country_Configuration.jail
+INFO     Read from disk: country
+INFO     Read from disk: dart-spp-table
+INFO     Executing .\templates\Service_Provider_Profile_Configuration.jail
+INFO     Executing .\templates\STARS_Configuration.jail
+INFO     Read from disk: starsconfig
+INFO     Executing .\templates\Time_Zone_Configuration.jail
+INFO     Read from disk: timezone
+INFO     Executing .\templates\Facility_Configuration.jail
+INFO     Read from disk: facilityprofile
+INFO     Executing .\templates\Route_List_Configuration.jail
+INFO     Read from disk: routelist
+INFO     Read from disk: route
+INFO     Executing .\templates\National_E164_Routing_Configuration.jail
+INFO     Read from disk: natle164routing
+INFO     Executing .\templates\International_E164_Routing_Configuration.jail
+INFO     Executing .\templates\Offnet_Routing_Configuration.jail
+INFO     Executing .\templates\Business_Group_Configuration.jail
+INFO     Executing .\templates\Remote_STP_Configuration.jail
+INFO     Executing .\templates\GT_Routeset_Configuration.jail
+INFO     Executing .\templates\SCCP_Address_Configuration.jail
+INFO     Executing .\templates\SCCP_Subsystem_Configuration.jail
+INFO     Executing .\templates\NTS_Customer_Configuration.jail
+INFO     Read from disk: ntscustomer
+INFO     Executing .\templates\NTS_Custom_Time_Range_Configuration.jail
+INFO     Read from disk: standardtimerange
+INFO     Executing .\templates\util_towrange.jail
+INFO     Executing .\templates\util_doyrange.jail
+INFO     Executing .\templates\util_todrange.jail
+INFO     Read from disk: todrange
+INFO     Read from disk: timerange
+INFO     Executing .\templates\util_tdyrange.jail
+INFO     Executing .\templates\NTS_Custom_Zone_Map_Configuration.jail
+INFO     Read from disk: customzonemap
+INFO     Read from disk: zonemap
+INFO     Executing .\templates\Zone_Configuration.jail
+INFO     Read from disk: stdzonemap
+INFO     Executing .\templates\Zone_Spec_Configuration.jail
+INFO     Executing .\templates\Operator_Routing_Configuration.jail
+INFO     Executing .\templates\Operator_Routing_Strategy.jail
+INFO     Executing .\templates\ODT_Configuration.jail
+INFO     Executing .\templates\ODT_Strategy.jail
+INFO     Executing .\templates\ODR_Configuration.jail
+INFO     Executing .\templates\Call_Type_Configuration.jail
+INFO     Executing .\templates\util_criteriaList.jail
+INFO     Executing .\templates\util_routingaction.jail
+INFO     Executing .\templates\util_starsaction.jail
+INFO     Read from disk: calltype
+INFO     Read from disk: criteria
+INFO     Read from disk: criterialist
+INFO     Read from disk: routingaction
+INFO     Read from disk: parameter
+INFO     Read from disk: staction
+INFO     Read from disk: treatmentpolicy
+INFO     Executing .\templates\NTS_Profile_Configuration.jail
+INFO     Executing .\templates\NTS_Logic_Node.jail
+INFO     Executing .\templates\NTS_DestDN.jail
+INFO     Executing .\templates\NTS_Policy.jail
+INFO     Executing .\templates\NTS_XLAStrategy.jail
+INFO     Executing .\templates\NTS_ODRSelector.jail
+INFO     Executing .\templates\NTS_PDRSelector.jail
+INFO     Executing .\templates\NTS_TDRSelector.jail
+INFO     Executing .\templates\NTS_Announcement.jail
+INFO     Read from disk: ntsprofile
+INFO     Executing .\templates\LNP_Policy_Definition_Configuration.jail
+INFO     Executing .\templates\LNP_Home_Configuration.jail
+INFO     Executing .\templates\LNP_Translation_Map_Configuration.jail
+INFO     Read from disk: lnptranslationmap
+INFO     Executing .\templates\Error_Handling_Configuration.jail
+INFO     Read from disk: errorhandlerconfig
+INFO     Executing .\templates\Time_Range_Configuration.jail
+INFO     Executing .\templates\Zone_By_CLI_Range_Configuration.jail
+INFO     Executing .\templates\Zone_By_Facility_Configuration.jail
+INFO     Executing .\templates\Zone_By_NOA_Configuration.jail
+INFO     Executing .\templates\VPN_Configuration.jail
+INFO     Bulk Import file btspain\btspain_db_20.txt closed.
+INFO     Table count: 110 Empty: 0 Row count: 506728
+INFO     Logfile closed on 10/10/01 1:05:58 PM CDT

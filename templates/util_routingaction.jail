@@ -1,0 +1,23 @@
+(define routingaction ($name)
+
+   (build <Routing Action>
+   (
+      (build <Call Type Name>( "$name" ))
+      (define $ra (selectFirst routingaction (0) $name))
+      
+      0
+      
+      (if (gt $ra[2] 0)
+      
+          ((build <Parameter>
+          (
+             (q (2nd (selectFirst parameter (0) $ra[2])))
+             (q (3rd (selectFirst parameter (0) $ra[2])))
+          )))
+          
+          (join \s [ <0> ] )
+      )
+      
+      "$ra[1]"
+   ))
+)

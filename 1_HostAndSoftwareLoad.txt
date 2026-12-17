@@ -1,0 +1,71 @@
+  @APP "Host"
+  @OP add
+  @CTX null, null
+  
+  { <Host>
+    "47.104.27.32"
+    "mgt-cpves076"
+  }
+  
+  { <Host>
+    "47.104.27.32"
+    "sig-cpves076"
+  }
+  
+  { <Host>
+    "47.104.27.34"
+    "mgt-cpves078"
+  }
+  
+  { <Host>
+    "47.104.27.34"
+    "sig-cpves078"
+  }
+  
+  { <Host>
+    "47.104.28.36"
+    "mgt-bpves023"
+  }
+  
+  { <Host>
+    "47.104.28.36"
+    "sig-bpves023"
+  }
+  
+  { <Host>
+    "47.104.28.38"
+    "mgt-bpves025"
+  }
+  
+  { <Host>
+    "47.104.28.38"
+    "sig-bpves025"
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: Software Load
+<!						
+<! 1. "Filename"				
+<! 2. "Software Load Name"			
+<! 3. "Version"				
+<!						
+<!======================================================================>
+  @APP "Software Load"
+  @OP add
+  @CTX null, null
+  
+  { <Software Load>
+    "am.jar"
+    "am_load"
+  }
+  
+  { <Software Load>
+    "fpm.jar"
+    "fpm_load"
+  }
+  
+  { <Software Load>
+    "ss.jar"
+    "ss_load"
+  }

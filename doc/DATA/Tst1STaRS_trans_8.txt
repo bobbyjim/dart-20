@@ -1,0 +1,1235 @@
+<!======================================================================>
+<! Tst1STaRS_trans_8.txt - STaRS Translation Datafill 
+<!   
+<! Author:  Tish Harms (taharms) 
+<! Release: CS3K 3.0 (Mgc 2.0/2.1)
+<! Lab:     TST1                   
+<!======================================================================>
+<! Date         | Update Author         | Reason Comments    
+<!======================================================================>
+<! 02 Dec 01    | taharms               | creation          
+<! 14 Mar 01    | taharms               | added alpha bucket 1 datafill  
+<! 10 Apr 01    | taharms               | added alpha bucket 2 datafill 
+<! 29 Apr 01    | taharms               | updated STARS Configuration
+<! 16 May 01    | taharms               | updated zone by noa comments
+<! 16 May 01    | taharms               | updated ODT
+<! 17 May 01    | taharms               | updated STARS Configuration
+<!======================================================================>
+
+<!======================================================================>
+<! STaRS Framework
+<!======================================================================>
+<! Application Name: Country Configuration
+<!
+<! Depends On: nothing
+<!
+<! 1. Country Code:        <Varchar:4>
+<! 2. Served Country Name: <Varchar:16>
+<! 3. Day Saving Observed: <Boolean: true|false>
+<!
+<!======================================================================>
+
+@APP "Country Configuration"
+@OP add
+@CTX null, null
+
+{ <Country Configuration>
+  { <Country Code> "1" }
+  { <Country Name> "United States" }
+  false
+}
+
+<!======================================================================>
+<! STaRS Framework
+<!======================================================================>
+<!
+<! Application Name: Time Zone Configuration
+<!
+<! Depends On: nothing
+<!
+<! STaRS supports time specifications (for provisioing or display) in any 
+<! locale (time zone).
+<! 
+<! Note: - Time information is internally recorded in corrdinated universal 
+<! time (UTC). STaRS is preconfigured with the following 36 time zones: 
+<!
+<!	Name            Deviation 	Description 
+<!	GMT+0:00	0		London - GreenWich Mean Time
+<!	GMT+10:00	-600		Australia
+<!	GMT+10:30	-630		Australia
+<!	GMT+11:00	-660		Magadan
+<!	GMT+11:30	-690		Norfolk
+<!	GMT+12:00	-720		Fiji
+<!	GMT+13:00	-780		Enderbury
+<!	GMT+14:00	-840		Kiritimati
+<!	GMT+1:00	-60		Madrid - Central European Standard Time
+<!	GMT+2:00	-120		Israel Standard Time, Eastern Europe Standard Time
+<!	GMT+3:00	-180		Africa
+<!	GMT+3:30	-210		Tehran
+<!	GMT+4:00	-240		Baku
+<!	GMT+4:30	-270		Kabul
+<!	GMT+5:00	-300		Karachi
+<!	GMT+5:30	-330		Calcutta
+<!	GMT+6:00	-360		Mawson
+<!	GMT+6:30	-390		Cocos
+<!	GMT+7:00	-420		Saigon
+<!	GMT+8:00	-480		China Standard Time
+<!	GMT+9:00	-540		Japan Standard Time
+<!	GMT+9:30	-570		Darwin
+<!	GMT-10:00	600		US Hawaii Standard Time
+<!	GMT-11:00	660		Pacific/Niue
+<!	GMT-1:00	60		Cape Verde
+<!	GMT-2:00	120		US South Georgia
+<!	GMT-3:00	180		NewFoundLand Standard Time
+<!	GMT-3:30	210		St Johns
+<!	GMT-4:00	240		US Atlantic Standard Time
+<!	GMT-5:00	300		US Eastern Standard Time
+<!	GMT-6:00	360		US Central Standard Time
+<!	GMT-7:00	420		US Mountain Standard Time
+<!	GMT-8:00	480		US Pacific Standard Time
+<!	GMT-8:30	510		Pacific/Pitcairn
+<!	GMT-9:00	540		Alaska Standard Time
+<!	GMT-9:30	570		Pacific/Marquesas
+<!
+<! 1. Description:       <Varchar:128>
+<! 2. Deviation Hour:    <Varchar:[+/-]0..23>
+<! 3. Deviation Minutes: <Varchar:[+/-]0..59>
+<! 4. Time Zone Name:    <Varchar:16>
+<!
+<!======================================================================>
+
+@APP "Time Zone Configuration"
+@OP add
+@CTX null, null
+
+{ <Time Zone Configuration>
+  "Dummy Time Zone Used For Bulk Import Example"
+  6
+  2
+  { <Time Zone Name> "DBIO Time Zone" }
+}
+
+<!======================================================================>
+<! STaRS Framework
+<!======================================================================>
+<!
+<! Application Name: Treatment Code
+<!
+<! Depends On: nothing
+<!
+<! 1. Treatment Name: <Varchar:32>    Note:  Must match CVX datafill!
+<! 2. Description:    <Varchar:128> 
+<!
+<!======================================================================>
+
+@APP "Treatment Code Configuration"
+@OP add
+@CTX null, null
+
+{ <Treatment Code Configuration>
+  "011-US Busy"
+  "Busy Tone for US."
+}
+
+{ <Treatment Code Configuration>
+  "012-US Fast Busy"
+  "Fast Busy Tone for US."
+}
+
+{ <Treatment Code Configuration>
+  "013-US Vacant Treatment"
+  "Tone for vacant treatment."
+}
+
+{ <Treatment Code Configuration>
+  "014-US Announcement Treatment"
+  "Tone for annoucement treatment."
+}
+
+{ <Treatment Code Configuration>
+  "015-US Rtg Error Treatment"
+  "Tone for routing error treatment."
+}
+
+{ <Treatment Code Configuration>
+  "016-US NTS Error Treatment"
+  "Tone for NTS Error treatment."
+}
+
+<!======================================================================>
+<! Service Providers  
+<!======================================================================>
+<!
+<! Application Name: Service Provider Profile Configuration
+<!
+<! Depends On: Country 
+<!
+<! 1. Bearer Capability: <Integer:1..15>
+<!         Valid Values: Obtain from following bit map
+<!
+<! BC              64kbps rdi   64kbps udi   3.1kHz Audio   Speech
+<! bit position          4           3            2           1
+<! i		   2x2x2 = 8     2x2 = 4      2x1 = 2         1
+<!
+<! Examples:
+<! To select all BCs: 8 + 4 + 2 + 1 = 15 
+<! To select Speech: Audio, & Data udi: 4 + 2 + 1 = 7 
+<! To select Speech: 1
+<!
+<! 2. Carrier Selection Code (CSC): <Decimal Varchar:8>
+<! 3. Casual Access:                <Boolean:true|false>
+<! 
+<! Note: If Casual Access is true, a default user profile must be inserted 
+<!       into UserProfile table.  The name of the default user profile 
+<!       must be the same as the Service Provider Profile name.
+<! 
+<! 4. Service Provider Name:         <Varchar:32> 
+<! 5. Service Provider Profile Name: <Varchar:32>
+<!
+<!======================================================================>
+
+@APP "Service Provider Profile Configuration"
+@OP add
+@CTX null, null
+
+{ <Service Provider Profile Configuration>
+  false
+  15
+  "288"
+  true
+  { <Country Name> "United States" }
+  { <User Profile Name> "ATT" }
+  { <Service Provider Name> "ATT" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Service Provider Profile Configuration>
+  false
+  15
+  "22"
+  false
+  { <Country Name> "United States" }
+  null
+  { <Service Provider Name> "MCI" }
+  { <Service Provider Profile Name> "MCI" }
+}
+
+{ <Service Provider Profile Configuration>
+  false
+  4
+  "140"
+  true
+  { <Country Name> "United States" }
+  { <User Profile Name> "SPRINT" }
+  { <Service Provider Name> "SPRINT" }
+  { <Service Provider Profile Name> "SPRINT" }
+}
+
+<!======================================================================>
+<! STaRS Framework
+<!======================================================================>
+<!
+<! Application Name: STARS Configuration
+<!
+<! Depends On: Service Provider
+<!
+<! 1. Attribute Parameter
+<! 2. Attribute Parameter Value: (Depends on Parameter)
+<!
+<! See comment for each tuple.
+<!
+<!======================================================================>
+
+@APP "STARS Configuration"
+@OP add
+@CTX null, null
+
+<!====================================>
+<! Network Configuration Parameter
+<!
+<! Attribute: Network Provider 
+<! Value:     <Varchar:32>
+<!====================================>
+
+{ <STARS Configuration>
+  { <Attribute>
+    "Network Provider"
+    "ATT"
+  }
+}
+
+<!====================================>
+<! Route Services Parameter
+<!
+<! Attribute:        STARS Overlap Timer
+<! Value (Seconds):  <Integer:60..180>
+<!====================================>
+
+{ <STARS Configuration>
+  { <Attribute>
+    "STARS Overlap Timer"
+    "60"
+  }
+}
+
+<!====================================>
+<! NA LNP Parameter
+<!
+<! Attribute:                Offboard Transaction Timer
+<! Value (tenth of second):  <Integer:1..3000>
+<!====================================>
+
+{ <STARS Configuration>
+  { <Attribute>
+    "Offboard Transaction Timer"
+    "300"
+  }
+}
+
+<!======================================================================>
+<! Service Providers - Standard Time Ranges
+<!======================================================================>
+<!
+<! Application Name: Time Range Configuration
+<!
+<! Depends On: Service Provider Profile
+<!
+<! TimeOfDay (TOD) Time Range Type
+<!
+<!  1. SPP Name:        <Varchar:16> (from Service Provider Profile table)
+<!  2. Description:     <Varchar:128>
+<!  3. End Hour:        <Integer:0..23> 
+<!  4. End Minute:      <Integer:0..59> 
+<!  5. Start Hour:      <Integer:0..23> 
+<!  6. Start Minute:    <Integer:0..59> 
+<!  7. Placeholder:     <Integer:0> 
+<!  8. Time Range Name: <Varchar:32> 
+<!  9. Time Range Type: <Varchar:TOWRange> 
+<! 10. Time Zone Name:  <Varchar:16  Format:GMT(+/-)> (from Time Zone table)
+<!             
+<! Note: Start Minute must be less than End Minute.
+<!       Start Hour must be less than or equal End Hour.
+<!
+<! TimeOfWeek (TOW) Time Range Type
+<!
+<!  1. SPP Name:        <Varchar:16> (from Service Provider Profile table)
+<!  2. Daily Range:     <0..1> (0=false or 1=true)
+<!  3. Description:     <Varchar:128>
+<!  6. End Hour:        <Integer:0..23> 
+<!  7. End Minute:      <Integer:0..59> 
+<!  9. Placeholder:     <Integer:0> 
+<! 12. Start Hour:      <Integer:0..23> 
+<! 13. Start Minute:    <Integer:0..59> 
+<! 16. Placeholder:     <Integer:0> 
+<! 17. Time Range Name: <Varchar:32> 
+<! 18. Time Range Type: <Varchar:TOWRange> 
+<! 19. Time Zone Name:  <Varchar:16  Format:GMT(+/-)> (from Time Zone table)
+<!             
+<! Note: Start Minute must be less than End Minute.
+<!       Start Hour must be less than or equal End Hour.
+<!       If Daily Range is false (0), you can only specify continuous days.
+<!       For example, you can specify "Wed,Thu,Fri", but not "Wed,Fri".
+<!
+<! DayOfYear (DOY) Time Range Type
+<!
+<!  1. SPP Name:        <Varchar:16> (from Service Provider Profile table)
+<!  2. Daily Range:     <0..1> (0=false or 1=true)
+<!  3. Description:     <Varchar:128>
+<!  4. End Day:         <Integer:1..31> 
+<!  5. Placeholder:     <Integer:0>
+<!  6. End Hour:        <Integer:0..23> 
+<!  7. End Minute:      <Integer:0..59> 
+<!  8. End Month:       <Integer:1..12> 
+<!  9. Placeholder:     <Integer:0> 
+<! 10. Start Day:       <Integer:1..31>  
+<! 11. Placeholder:     <Integer:0>
+<! 12. Start Hour:      <Integer:0..23> 
+<! 13. Start Minute:    <Integer:0..59> 
+<! 14. Start Month:     <Integer:1..12> 
+<! 15. Placeholder:     <Integer:0> 
+<! 16. Placeholder:     <Integer:0> 
+<! 17. Time Range Name: <Varchar:32> 
+<! 18. Time Range Type: <Varchar:DOYRange> 
+<! 19. Time Zone Name:  <Varchar:16  Format:GMT(+/-)> (from Time Zone table)
+<!             
+<! Note: Start Minute must be less than End Minute.
+<!       Start Hour must be less than or equal End Hour.
+<!       Start Day of Month must be less than or equal End Day of Month.
+<!       Start Month must be less than or equal End Month.
+<!       If Daily Range is false (0), you can only specify continuous days.
+<!       For example, you can specify "Wed,Thu,Fri", but not "Wed,Fri".
+<!
+<! TimeDayYear (TDY) Time Range Type
+<!
+<!  1. SPP Name:        <Varchar:16> (from Service Provider Profile table)
+<!  2. Daily Range:     <0..1> (0=false or 1=true)
+<!  3. Description:     <Varchar:128>
+<!  4. End Day:         <Integer:1..31>      
+<!  5. End Hour:        <Integer:0..23> 
+<!  6. End Minute:      <Integer:0..59> 
+<!  7. End Month:       <Integer:1..12> 
+<!  8. End Year:        <Integer:1999..9999> 
+<!  9. Start Day:       <Integer:1..31>      
+<! 10. Start Hour:      <Integer:0..23> 
+<! 11. Start Minute:    <Integer:0..59> 
+<! 12. Start Month:     <Integer:1..12> 
+<! 13. Start Year:      <Integer:1999..9999> 
+<! 14. Placeholder:     <Integer:0> 
+<! 15. Time Range Name: <Varchar:32> 
+<! 16. Time Range Type: <Varchar:TDYRange> 
+<! 17. Time Zone Name:  <Varchar:16  Format:GMT(+/-)> (from Time Zone table)
+<!             
+<! Note: Start Minute must be less than End Minute.
+<!       Start Hour must be less than or equal End Hour.
+<!       Start Day of Month must be less than or equal End Day of Month.
+<!       Start Month must be less than or equal End Month.
+<!       Start Year must be less than or equal End Year.
+<!       If Daily Range is false (0), you can only specify continuous days.
+<!       For example, you can specify "Wed,Thu,Fri", but not "Wed,Fri".
+<!
+<!======================================================================>
+
+@APP "Time Range Configuration"
+@OP add
+@CTX null, null
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TOD Range>
+    "Standard TOD \"Midnite Time Range\" (TODRange) for ATT GMT-6:00."
+    { <Hour> 6 }
+    { <Minute> 29 }
+    { <Hour> 0 }
+    { <Minute> 0 }
+    { <Time Range Name>
+      0
+      "STD TOD Midnite TR"
+    }
+    "TODRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TOD Range>
+    "Standard TOD \"Evening Time Range\" (TODRange) for ATT GMT-6:00."
+    { <Hour> 23 }
+    { <Minute> 59 }
+    { <Hour> 18 }
+    { <Minute> 31 }
+    { <Time Range Name>
+      0
+      "STD TOD Evening TR"
+    }
+    "TODRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TOD Range>
+    "Standard TOD \"PM Time Range\" (TODRange) for ATT GMT-6:00."
+    { <Hour> 18 }
+    { <Minute> 30 }
+    { <Hour> 12 }
+    { <Minute> 1 }
+    { <Time Range Name>
+      0
+      "STD TOD PM TR"
+    }
+    "TODRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TOD Range>
+    "Standard TOD \"AM Time Range\" (TODRange) for ATT GMT-6:00."
+    { <Hour> 12 }
+    { <Minute> 0 }
+    { <Hour> 6 }
+    { <Minute> 30 }
+    { <Time Range Name>
+      0
+      "STD TOD AM TR"
+    }
+    "TODRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TOW Range>
+    0
+    "Standard TOW \"Midnite All Days DR=F Time Range\" (TOWRange) for ATT GMT-6:00."
+    { <Hour> 6 }
+    { <Minute> 29 }
+    0
+    { <Hour> 0 }
+    { <Minute> 0 }
+    { <Time Range Name>
+      0
+      "STD TOW Mid All Days DR=F TR"
+    }
+    "TOWRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TOW Range>
+    0
+    "Standard TOW \"Evening All Days DR=F Time Range\" (TOWRange) for ATT GMT-6:00."
+    { <Hour> 23 }
+    { <Minute> 59 }
+    0
+    { <Hour> 18 }
+    { <Minute> 31 }
+    { <Time Range Name>
+      0
+      "STD TOW Evening AllDays DR=F TR"
+    }
+    "TOWRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TOW Range>
+    0
+    "Standard TOW \"PM All Days DR=F Time Range\" (TOWRange) for ATT GMT-6:00."
+    { <Hour> 18 }
+    { <Minute> 30 }
+    0
+    { <Hour> 12 }
+    { <Minute> 1 }
+    { <Time Range Name>
+      0
+      "STD TOW PM All Days DR=F TR"
+    }
+    "TOWRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TOW Range>
+    0
+    "Standard TOW \"TWT AM DR=F Time Range\" (TOWRange) for ATT GMT-6:00."
+    { <Hour> 12 }
+    { <Minute> 0 }
+    0
+    { <Hour> 6 }
+    { <Minute> 30 }
+    { <Time Range Name>
+      0
+      "STD TOW TWT AM DR=F TR"
+    }
+    "TOWRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TOW Range>
+    1
+    "Standard TOW \"M-F AM DR=T Time Range\" (TOWRange) for ATT GMT-6:00."
+    { <Hour> 12 }
+    { <Minute> 0 }
+    0
+    { <Hour> 6 }
+    { <Minute> 30 }
+    { <Time Range Name>
+      0
+      "STD TOW M-F AM DR=T TR"
+    }
+    "TOWRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <DOY Range>
+    1
+    "Standard DOY \"Jul-Dec Midnight DR=T Time Range\" (DOYRange) for ATT GMT-6:00."
+    31
+    0
+    6
+    29
+    11
+    0
+    1
+    0
+    0
+    0
+    6
+    0
+    { <Time Range Name>
+      0
+      "STD DOY Jul-Dec Mid DR=T TR"
+    }
+    "DOYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <DOY Range>
+    1
+    "Standard DOY \"Jan-Jun Midnite DR=T Time Range\" (DOYRange) for ATT GMT-6:00."
+    30
+    0
+    6
+    29
+    5
+    0
+    1
+    0
+    0
+    0
+    0
+    0
+    { <Time Range Name>
+      0
+      "STD DOY Jan-Jun Mid DR=T TR"
+    }
+    "DOYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <DOY Range>
+    0
+    "Standard DOY \"Jul-Dec AM DR=F Time Range\" (DOYRange) for ATT GMT-6:00."
+    31
+    0
+    12
+    0
+    11
+    0
+    1
+    0
+    6
+    30
+    6
+    0
+    { <Time Range Name>
+      0
+      "STD DOY Jul-Dec AM DR=F TR"
+    }
+    "DOYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <DOY Range>
+    1
+    "Standard DOY \"Jan-Jun AM DR=T Time Range\" (DOYRange) for ATT GMT-6:00."
+    30
+    0
+    12
+    0
+    5
+    0
+    1
+    0
+    6
+    30
+    0
+    0
+    { <Time Range Name>
+      0
+      "STD DOY Jan-Jun AM DR=T TR"
+    }
+    "DOYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TDY Range>
+    0
+    "Standard TDY \"Jan01-Jun01 PM DR=F TR\" (TDYRange) for ATT GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 18 }
+    { <Minute> 30 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 1 }
+    { <Hour> 12 }
+    { <Minute> 1 }
+    { <Month> 0 }
+    { <Year> 2001 }
+    { <Time Range Name>
+      0
+      "STD TDY Jan01-Jun01 PM DR=F TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TDY Range>
+    0
+    "Standard TDY \"Jan00-Jun00 AM DR=F TR\" (TDYRange) for ATT GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 12 }
+    { <Minute> 0 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 1 }
+    { <Hour> 6 }
+    { <Minute> 30 }
+    { <Month> 0 }
+    { <Year> 2001 }
+    { <Time Range Name>
+      0
+      "STD TDY Jan01-Jun01 AM DR=F TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TDY Range>
+    0
+    "Standard TDY \"Jan01-Jun01 Evening DR=F TR\" (TDYRange) for ATT GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 23 }
+    { <Minute> 59 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 1 }
+    { <Hour> 18 }
+    { <Minute> 31 }
+    { <Month> 0 }
+    { <Year> 2001 }
+    { <Time Range Name>
+      0
+      "STD TDY Jan01-Jun01 Even DR=F TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TDY Range>
+    0
+    "Standard TDY \"Jan01-Jun01 Midnite DR=F TR\" (TDYRange) for ATT GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 6 }
+    { <Minute> 29 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 1 }
+    { <Hour> 0 }
+    { <Minute> 0 }
+    { <Month> 0 }
+    { <Year> 2001 }
+    { <Time Range Name>
+      0
+      "STD TDY Jan01-Jun01 Mid DR=F TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TDY Range>
+    1
+    "Standard TDY \"Dec00-Jun01 PM DR=T TR\" (TDYRange) for ATT GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 18 }
+    { <Minute> 30 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 15 }
+    { <Hour> 12 }
+    { <Minute> 1 }
+    { <Month> 11 }
+    { <Year> 2000 }
+    { <Time Range Name>
+      0
+      "STD TDY Dec00-Jun01 PM DR=T TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TDY Range>
+    1
+    "Standard TDY \"Dec00-Jun01 AM DR=T TR\" (TDYRange) for ATT GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 12 }
+    { <Minute> 0 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 15 }
+    { <Hour> 6 }
+    { <Minute> 30 }
+    { <Month> 11 }
+    { <Year> 2000 }
+    { <Time Range Name>
+      0
+      "STD TDY Dec00-Jun01 AM DR=T TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TDY Range>
+    1
+    "Standard TDY \"Dec00-Jun01 Evening DR=T TR\" (TDYRange) for ATT GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 23 }
+    { <Minute> 59 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 15 }
+    { <Hour> 18 }
+    { <Minute> 31 }
+    { <Month> 11 }
+    { <Year> 2000 }
+    { <Time Range Name>
+      0
+      "STD TDY Dec00-Jun01 Even DR=T TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <Time Range Configuration>
+  { <Service Provider Profile Name> "ATT" }
+  { <TDY Range>
+    1
+    "Standard TDY \"Dec00-Jun01 Midnite DR=T TR\" (TDYRange) for ATT GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 6 }
+    { <Minute> 29 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 15 }
+    { <Hour> 0 }
+    { <Minute> 0 }
+    { <Month> 11 }
+    { <Year> 2000 }
+    { <Time Range Name>
+      0
+      "STD TDY Dec00-Jun01 Mid DR=T TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+<!======================================================================>
+<! Translations - Standard Zone Maps
+<!======================================================================>
+<!
+<! Application Name: Zone Configuration
+<!
+<! Depends On:Country, Service Provider Profile
+<!
+<! 1. Country Name:  <Varchar:16> (from Country table)
+<! 2. SSP Name:      <Varchar:32> (from Service Provider Profile table)
+<! 3. Zone Map Name: <Varchar:16> 
+<!
+<! Note: Standard Zone Maps are defined by service providers and may be 
+<!       used by the service provider and it's customers.
+<!
+<!======================================================================>
+
+@APP "Zone Configuration"
+@OP add
+@CTX null, null
+
+{ <Zone Configuration>
+  "Standard zone map for ATT of the United States."
+  { <Country Name> "United States" }
+  { <Service Provider Profile Name> "ATT" }
+  { <Zone Map Name> "ATT Zone Map" }
+}
+
+<!======================================================================>
+<! Translations - Zone Specs
+<!======================================================================>
+<!
+<! Application Name: Zone Spec Configuration
+<!
+<! Depends On: Country, Zone Configuration
+<!
+<! 1. Served Country Name: <Varchar:16> (from Country table)
+<! 2. Zone Map Name:       <Varchar:16> (from Zone Configuration table)
+<! 3. Description:         <Varchar:128> 
+<! 4. Zone Spec Name:      <Varchar:16>
+<!
+<!======================================================================>
+
+@APP "Zone Spec Configuration"
+@OP add
+@CTX null, null
+
+{ <Zone Spec Configuration>
+  { <Country Name> "United States" }
+  { <Zone Map Name> "ATT Zone Map" }
+  { <Zone Spec Name>
+    "The Southern zone spec for ATT's Standard ATT Zone Map."
+    "South"
+  }
+}
+
+{ <Zone Spec Configuration>
+  { <Country Name> "United States" }
+  { <Zone Map Name> "ATT Zone Map" }
+  { <Zone Spec Name>
+    "The Northern zone spec for ATT's Standard ATT Zone Map."
+    "North"
+  }
+}
+
+{ <Zone Spec Configuration>
+  { <Country Name> "United States" }
+  { <Zone Map Name> "ATT Zone Map" }
+  { <Zone Spec Name>
+    "The Eastern zone spec for ATT's Standard ATT Zone Map."
+    "East"
+  }
+}
+
+{ <Zone Spec Configuration>
+  { <Country Name> "United States" }
+  { <Zone Map Name> "ATT Zone Map" }
+  { <Zone Spec Name>
+    "The Western zone spec for ATT's Standard ATT Zone Map."
+    "West"
+  }
+}
+
+<!======================================================================>
+<! Translations - Zones and Zone Maps
+<!======================================================================>
+<!
+<! Application Name: Zone By CLI Range Configuration
+<!
+<! Depends On: Zone Configuration, Country and Zone Spec Configuration 
+<!
+<! 1. CLI Range:      <Varchar:32>
+<! 2. Country:        <Varchar:16> (from Country table)
+<! 3. Zone Map Name:  <Varchar:16> (from Zone Configuration table)
+<!
+<! EDO: Zone Spec Name
+<! 4. ??
+<! 5. Zone Spec Name: <Varchar:16> (from ZoneSpecData table)
+<!
+<!======================================================================>
+
+@APP "Zone By CLI Range Configuration"
+@OP add
+@CTX null, null
+
+{ <Zone By CLI Range Configuration>
+  "720"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "ATT Zone Map" }
+  { <Zone Spec Name>
+    null
+    "North"
+  }
+}
+
+{ <Zone By CLI Range Configuration>
+  "303"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "ATT Zone Map" }
+  { <Zone Spec Name>
+    null
+    "South"
+  }
+}
+
+{ <Zone By CLI Range Configuration>
+  "617"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "ATT Zone Map" }
+  { <Zone Spec Name>
+    null
+    "West"
+  }
+}
+
+{ <Zone By CLI Range Configuration>
+  "212"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "ATT Zone Map" }
+  { <Zone Spec Name>
+    null
+    "West"
+  }
+}
+
+{ <Zone By CLI Range Configuration>
+  "401"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "ATT Zone Map" }
+  { <Zone Spec Name>
+    null
+    "West"
+  }
+}
+
+{ <Zone By CLI Range Configuration>
+  "413"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "ATT Zone Map" }
+  { <Zone Spec Name>
+    null
+    "West"
+  }
+}
+
+
+<!======================================================================>
+<! Translations - Zones and Zone Maps
+<!======================================================================>
+<!
+<! Application Name: Zone By NOA Configuration
+<!
+<! Depends On: Zone Configuration, Country and Zone Spec Configuration 
+<!
+<! 1. NOA:            <Integer:1..6>
+<!                    1=Unique Subscriber Number
+<!                    2=Unique National Number
+<!                    3=Unique International Number
+<!                    4=Non-unique Subscriber Number
+<!                    5=Non-unique National Number
+<!                    6=Non-unique International Number
+<!
+<! 2. Country:        <Varchar:16> (from Country table)
+<! 3. Zone Map Name:  <Varchar:16> (from Zone Configuration table)
+<!
+<! EDO: Zone Spec Name
+<! 4. ??
+<! 5. Zone Spec Name: <Varchar:16> (from ZoneSpecData table)
+<!
+<!======================================================================>
+
+@APP "Zone By NOA Configuration"
+@OP add
+@CTX null, null
+
+{ <Zone By NOA Configuration>
+  2
+  { <Country Name> "United States" }
+  { <Zone Map Name> "ATT Zone Map" }
+  { <Zone Spec Name>
+    null
+    "East"
+  }
+}
+
+<!======================================================================>
+<! Translation Profiles - Origin Dependent Translation
+<!======================================================================>
+<!
+<! Application Name: ODT Configuration
+<!
+<! Depends On: Country, Zone Configuration, Zone Spec Configuration, and
+<!             Service Provider Profile
+<!
+<! EDO: ODR Strategy
+<! 1. Country: <Varchar:16> (from Country table)
+<! 2. ??
+<! 3. ??
+<!
+<! Zone Spec Name to Address Range Mappings (#4-#11)
+<!
+<! EDO: ODR Selector
+<! 4. ??
+<!
+<!    EDO: ODT Selector
+<!    5. CC:             <Decimal Varchar:4>
+<!    6. NOA:            <Varchar: Unknown
+<!                                 Unique Subscriber Number
+<!                                 Unique National Number
+<!	                           Unique International Number
+<!	                           Ported Number (Spain)>
+<!    7. NPI:            <Varchar: Unknown
+<!	                           ISDN Telephony
+<!	                           Private
+<!    8. NSN:            <Decimal Varchar:15>
+<!    9. Zone Spec Name: <Varchar:16> (from Zone Spec Configuration table)
+<!
+<! 10. ??
+<! 11. ??
+<!
+<! Note: May provision [1..7] Zone Spec Name to Address Range Mappings (#4-#11).
+<!
+<! 12. Zone Map Name:    <Varchar:16> (from Zone Configuration table)
+<! 13. ODT Profile Name: <Varchar:32>
+<! 14. SSP Name:         <Varchar:32> (from Service Provider Profile table)
+<!
+<!======================================================================>
+
+@APP "ODT Configuration"
+@OP add
+@CTX null, null
+
+<!====================================>
+<! ODT Profile 1
+<!====================================>
+
+{ <ODT Configuration>
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    null
+    null
+    [ <4>
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037211111"
+          "South"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037271111"
+          "North"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037231111"
+          "East"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037211111"
+          "West"
+        }
+        null
+        null
+      }
+    ]
+    { <Zone Map Name> "ATT Zone Map" }
+  }
+  { <ODT Profile Name> "ODT Profile 1" }
+  "ATT"
+}
+
+<!====================================>
+<! ODT Police/Emergency Profile
+<!====================================>
+
+{ <ODT Configuration>
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    null
+    null
+    [ <4>
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037291111"
+          "South"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037211111"
+          "North"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037271111"
+          "East"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037231111"
+          "West"
+        }
+        null
+        null
+      }
+    ]
+    { <Zone Map Name> "ATT Zone Map" }
+  }
+  { <ODT Profile Name> "ODT Police/Emergency Profile" }
+  "ATT"
+}

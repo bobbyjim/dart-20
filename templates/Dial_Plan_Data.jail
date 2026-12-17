@@ -1,0 +1,17 @@
+(app "Dial Plan Data" add null,null
+
+   (foreach $row (fetch def-dp)
+   (
+      (build <Dial Plan Data>
+      (
+         "$row[0]"
+         (build <Dial Plan Schema Data> 
+         ( 
+            (if (equals $row[1] SimpleANSI)
+                "North_American"
+                "$row[1]"
+            )
+         ))
+      ))
+   ))
+)

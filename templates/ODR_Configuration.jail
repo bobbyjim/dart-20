@@ -1,0 +1,16 @@
+(app "ODR Configuration" add null,null
+
+   (foreach $row (fetch odrprofile)
+   (
+      (build <ODR Configuration>
+      (
+         (build <ODR Profile Name>( "$row[0]" ))
+         
+         (apply oproutingstrategy ($row[2]))
+         
+         (define $strat  (1st (select odrstrategy (0) $row[2])))
+         (define $map (1st (select dart-map (1) $strat[1])))
+         "$map[0]"
+      ))
+   ))
+)

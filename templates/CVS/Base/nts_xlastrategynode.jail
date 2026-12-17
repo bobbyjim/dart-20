@@ -1,0 +1,10 @@
+(define xlastrategynode ($id $type)
+
+   (build <XLA Strategy Node>
+   (
+      (apply logicnode 
+      (
+         1st (select ntslogicnode (6) $id) 
+      ))
+   ))
+)

@@ -1,0 +1,1001 @@
+<!======================================================================>
+<! Tst1ManCallp_15.txt - Manual Call Datafill 
+<!   
+<! Author:  Christine Torres (hern) 
+<! Release: CS3K 3.0 (Mgc 2.0/2.1)
+<! Lab:     TST1                   
+<!======================================================================>
+<! Date         | Update Author         | Reason Comments    
+<!======================================================================>
+<! 09 Apr 01    | hern                  | creation          
+<! 16 Apr 01    | taharms               | updated Comments, etc.
+<! 11 May 01	| hern			| updated ISUP Circuit Configuration
+<! 15 May 01	| taharms  		| corrected ISUP Circuit Configuration 
+<!              |                       |     brackets and updated Route Config
+<! 25 May 01	| taharms   		| updated ME names to less than 8 chars
+<! 30 May 01	| taharms   		| updated ME names to less than 6 chars
+<!======================================================================>
+
+<!======================================================================>
+<!
+<! Application Name: Remote SSP
+<!
+<! 1. "Name"						
+<! 2. "Network ID" [from SS7 Network ID Configuration]	
+<! 3. "Point Code"					
+<!							
+<!======================================================================>
+
+  @APP "Remote SSP"
+  @OP add
+  @CTX null, null
+  
+  { <Remote SSP>
+    "DMS500_RSSP"
+    { <SS7 Network ID Name> "ANSI_NID_3" }
+    "2-4-8"
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: SS7 Routeset Configuration
+<!
+<! 1. "Local SSP"  [from Local SSP]			
+<! null?						
+<! 2. "Remote SSP" [from Remote SSP]			
+<! null?						
+<! 3. "Routeset Name"  RS_TTFTEST(1/2)			
+<! 4. "SS7 Gateway" [from SS7 Gateway Configuration]	
+<!							
+<!======================================================================>
+
+ @APP "SS7 Routeset Configuration"
+ @OP add
+ @CTX "South", "Aus" 
+ 
+ { <SS7 Routeset Configuration>
+   { <Routeset LSSP>
+     "AUS_LSSP"
+     null
+   }
+   { <Routeset RSSP>
+     "DMS500_RSSP"
+     null
+   }
+   "DMS500_RS"
+   { <SS7 Gateway>
+     "TST1_USP"
+   }
+ }
+ 
+ @OP add
+ @CTX "South", "Hou" 
+ 
+ { <SS7 Routeset Configuration>
+   { <Routeset LSSP>
+     "HOU_LSSP"
+     null
+   }
+   { <Routeset RSSP>
+     "DMS500_RSSP"
+     null
+   }
+   "DMS500_RS"
+   { <SS7 Gateway>
+     "TST1_USP"
+   }
+}
+
+
+<!======================================================================>
+<!
+<! Application Name: ISUP Circuit Group Configuration
+<!
+<! 1. "ISUP Circuit Group Name"				
+<! 2. "Protocol"						
+<! 3. "Routeset" [from SS7 Routeset]				
+<! 4. "Timer Profile"						
+<!		[from Timer Profile Configuration]/Default	
+<!								
+<!======================================================================>
+
+@APP "ISUP Circuit Group Configuration"
+@OP add
+@CTX "South", "Aus"
+
+{ <ISUP Circuit Group Configuration>
+  { <GR394 Circuit Group Data>
+    "DMS500_CG"
+    "ANSI ISUP"
+    { <RouteSet DB Data> "DMS500_RS" }
+    { <Timer Profile DB Data> "ANSI_ISUP_timer_prof" }
+  }
+}
+
+@APP "ISUP Circuit Group Configuration"
+@OP add
+@CTX "South", "Hou"
+
+{ <ISUP Circuit Group Configuration>
+  { <GR394 Circuit Group Data>
+    "DMS500_CG"
+    "ANSI ISUP"
+    { <RouteSet DB Data> "DMS500_RS" }
+    { <Timer Profile DB Data> "ANSI_ISUP_timer_prof" }
+  }
+}
+
+<!======================================================================>
+<!
+<! Application Name: ISUP Trunk Group Configuration
+<!					
+<! Access Transport					 
+<! Bearer Capability List:				
+<!	<Number of defined bearer capabilities		
+<!	"Speech|64kbps UDI|3.1 kHz Audio"		
+<! Calling Party Number				
+<! Carrier ID						
+<! Charge Number And Originating Line Info		
+<! "Circuit Group" 					
+<!		[from ISUP Circuit Group Configuration]	
+<! Confusion Message						
+<! "Default JIP"					
+<! "Dial Plan" [from Dial Plan Data]			
+<! "Direction DB Data" 				
+<!	(TWO WAY|OUTGOING|INCOMING)			
+<! Echo Suppress					
+<! Generic Address					
+<! Generic Name					
+<! Hop Counter						
+<! Jurisdiction Information				
+<! Orig Called Number					
+<! "Preferred Language" (default english)		
+<! Redirect Capable					
+<! Redirect Counter					 
+<! Redirect Info					
+<! Redirect Number					
+<! Satellite						
+<! "Selection Policy DB Data"				
+<!	(ASEQ|DESQ|MIDL|LIDL|INVALID)			
+<! Signal Ported Number				
+<! "Trunkgroup Name"					
+<!							
+<!======================================================================>
+
+@APP "ISUP Trunk Group Configuration"
+@OP add
+@CTX "South", "Aus"
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "DMS500_CG"
+    false
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    false    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      false
+      true
+      true
+      false
+      false
+      true
+      false
+      false
+      false
+      false
+      false
+      false
+    }
+    { <Preferred Language DB Data> "E-English" }
+    false    
+    { <Selection Policy DB Data> "ASEQ" }
+    "DMSISUP620"    
+  }
+}    
+
+@APP "ISUP Trunk Group Configuration"
+@OP add
+@CTX "South", "Hou"
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "DMS500_CG"
+    false
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    false    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      false
+      true
+      true
+      false
+      false
+      true
+      false
+      false
+      false
+      false
+      false
+      false
+    }
+    { <Preferred Language DB Data> "E-English" }
+    false    
+    { <Selection Policy DB Data> "ASEQ" }
+    "DMSISUP621"    
+  }
+}    
+
+<!======================================================================>
+<!
+<! Application Name: ISUP Circuit Configuration
+<!
+<! ISUP Circuit Configuration: MANUAL DATAFILL		
+<!    							
+<! 1. CIC Number					
+<! 2. Circuit Group 					
+<!		[from ISUP Circuit Group Configuration]	
+<! 3. Endpoint						
+<! 4. Trunk Group Name					
+<! 5. Trunk Member	 				
+<!							
+<!======================================================================>
+
+@APP "ISUP Circuit Configuration"
+@OP add
+@CTX "South", "Aus"
+ 
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    1
+    { <Signaling Group DB Data> "DMS500_CG" }
+    "AUS_CVX1.DS3_1.1.1"
+    { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+    1
+  }
+}  
+ 
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data>
+     2
+     { <Signaling Group DB Data> "DMS500_CG" }
+     "AUS_CVX1.DS3_1.1.2"
+     { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+     2
+   }
+}
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      3
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.3"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      3
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      4
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.4"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      4
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      5
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.5"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      5
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      6
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.6"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      6
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      7
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.7"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      7
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      8
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.8"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      8
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      9
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.9"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      9
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      10
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.10"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      10
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      11
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.11"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      11
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      12
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.12"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      12
+    }  
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      13
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.13"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      13
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      14
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.14"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      14
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      15
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.15"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      15
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      16
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.16"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      16
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      17
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.17"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      17
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      18
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.18"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      18
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      19
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.19"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      19
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      20
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.20"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      20
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      21
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.21"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      21
+    } 
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      22
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.22"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      22
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      23
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.23"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      23
+    }
+ }
+ 
+ { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      24
+      { <Signaling Group DB Data> "DMS500_CG" }
+      "AUS_CVX1.DS3_1.1.24"
+      { <Trunk Group DB Data> "DMSISUP620@Aus.South" }
+      24
+    }
+ }
+ 
+ 
+@APP "ISUP Circuit Configuration"
+@OP add
+@CTX "South", "Hou"
+   
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+          25
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.1"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          1
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          26
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.2"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          2
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          27
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.3"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          3
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          28
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.4"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          4
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          29
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.5"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          5
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          30
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.6"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          6
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          31
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.7"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South"}
+          7
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          32
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.8"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          8
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          33
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.9"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          9
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          34
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.10"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          10
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          35
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.11"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          11
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          36
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.12"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          12
+        }  
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          37
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.13"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          13
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          38
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.14"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          14
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          39
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.15"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          15
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          40
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.16"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          16
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          41
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.17"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          17
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          42
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.18"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          18
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          43
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.19"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          19
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          44
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.20"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          20
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          45
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.21"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          21
+        } 
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          46
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.22"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          22
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          47
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.23"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          23
+        }
+     }
+     
+     { <ISUP Circuit Configuration>
+        { <GR394 Circuit Data>
+          48
+          { <Signaling Group DB Data> "DMS500_CG" }
+          "HOU_CVX2.DS3_1.1.24"
+          { <Trunk Group DB Data> "DMSISUP621@Hou.South" }
+          24
+        }
+    }
+
+<!======================================================================>
+<! Facilities and Routes
+<!======================================================================>
+<!
+<! Application Name: Facility Configuration
+<!
+<! Depends On: Resource Group, Country, and Service Provider Profile 
+<!
+<! EDO: Trunk Facility Profile
+<! 1. Country: <Varchar:16> (from Country table)
+<! 2. Service Provider Profile Name: <Varchar:32> (from Service Provider 
+<!    Profile table)
+<! 3. Facility Profile Name: <Varchar:32> (from Resource Group table)
+<!  
+<!   EDO: Facility Service Provider
+<!   4. Casual Access:           <Varchar: ture|false>
+<!   5. Incoming Facility Type : <Varchar: Normal|Private|Operator>
+<!   6. Service Provider Name:   <Varchar:32> (from Service Provider table)
+<!
+<!======================================================================>
+
+@APP "Facility Configuration"
+@OP add
+@CTX null, null
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "DMSISUP620@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "DMSISUP621@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+
+<!======================================================================>
+<! Facilities and Routes
+<!======================================================================>
+<!
+<! Application Name: Route List Configuration
+<!
+<! Depends On: Service Provider Profile
+<!
+<! EDO: Flex XLA Policy - null array
+<! example:
+<!   { <Flex XLA Policy>
+<!     [ <0>
+<!     ]
+<!     0
+<!   }
+<!
+<! EDO: Flex XLA Policy
+<! 1. Policy Array
+<!    1. EDO: FLEX XLA Action
+<!       1. FLEX XLA Action Name: <Varchar:32>
+<!       2. Parameter Array
+<!          1. Number of array elements: <Interger>
+<!          2. EDO Parameter
+<!             1. Action Parameter Attribute: <Varchar>
+<!                for Calling Party NOA Modification:   Calling Nature of Address
+<!                for Calling Party NPI Modification:   Calling Numbering Plan
+<!                for Calling Party Digit Manipulation: Add Country Code To Head
+<!                                                      Add to Head
+<!                                                      Strip from Head
+<!                                                      Remove CLI
+<!                for Called Party NOA Modification:    Called Nature of Address
+<!                for Called Party NPI Modification:    Called Numbering Plan
+<!                for Called Party Digit Manipulation:  Add to Head
+<!                                                      Strip from Head
+<!                for VPNReCallType:                    ???????
+<!                for Originating Facility Type Mod:    Incoming Facility Type
+<!             2. Action Parameter Value: <Varchar|Integer>
+<!                for Calling Nature of Address: Unique Subscriber Number
+<!                                               Unique National Number
+<!                                               Unique International Number
+<!                                               Non-unique Subscriber Number
+<!                                               Non-unique National Number
+<!                                               Non-unique International Number
+<!                for Calling Numbering Plan:    Unknown
+<!                                               ISDN Telephony
+<!                                               Private
+<!                for Add Country Code To Head:  <Integer>
+<!                for Add to Head:               <Integer>
+<!                for Strip from Head:           <Integer>
+<!                for Called Nature of Address:  Unique Subscriber Number
+<!                                               Unique National Number
+<!                                               Unique International Number
+<!                                               Ported Number (Spain)
+<!                for Called Numbering Plan:     Unknown
+<!                                               ISDN Telephony
+<!                                               Private
+<!                for Incoming Facility Type:    Normal
+<!                                               Operator
+<!                                               Private
+<!          3. Flex XLA Action: <Varchar>  Calling Party NOA Modification
+<!                                         Calling Party NPI Modification
+<!                                         Calling Party Digit Manipulation
+<!                                         Called Party NOA Modification
+<!                                         Called Party NPI Modification
+<!                                         Called Party Digit Manipulation
+<!                                         VPNReCallType       
+<!                                         Originating Facility Type Mod 
+<!    2. Flex XLA Action ID: <Integer>
+<! 2. Flex XLA Action ID: <Integer>
+<!
+<!
+<!  =======================  finish  ==================================
+<! 2. Route List Name: <Varchar:32>
+<! 4. ???
+<! 5. SPP Name:        <Varchar:32> (from Service Provider Profile table)
+<! 
+<!======================================================================>
+
+@APP "Route List Configuration"
+@OP add
+@CTX null, null
+
+<!====================================>
+<! RL_DMSISUP620 - Austin DMS Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_DMSISUP620" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "DMSISUP620@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_DMSISUP620" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_DMSISUP621 - Houstn DMS Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_DMSISUP621" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "DMSISUP621@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_DMSISUP621" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!======================================================================>
+<!
+<! Application Name: National E164 Routing Configuration
+<!
+<! Depends On: Service Provider Profile and Route List
+<!
+<! 1. NSN Range:       <Decimal Varchar:16> 
+<! 2. Route List Name: <Varchar:32> (from Route List table)
+<! 3. SSP Name:        <Varchar:16> (from Service Provider Profile table) 
+<!
+<!======================================================================>
+
+@APP "National E164 Routing Configuration"
+@OP add
+@CTX null, null
+
+{ <National E164 Routing Configuration>
+  "904771"
+  { <Route List Name> "RL_DMSISUP621" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!======================================================================>
+<! Routing Profiles - International E164 Routing
+<!======================================================================>
+<!
+<! Application Name: International E164 Routing Configuration
+<!
+<! Depends On: Service Provider Profile and Route List
+<!
+<! 1. NSN Range:       <Decimal Varchar:16> 
+<! 2. Route List Name: <Varchar:32> (from Route List table)
+<! 3. SPP Name:        <Varchar:16> (from Service Provider Profile table) 
+<!
+<!======================================================================>
+
+{ <National E164 Routing Configuration>
+  "904772"
+  { <Route List Name> "RL_DMSISUP621" }
+  { <Service Provider Profile Name> "ATT" }
+}

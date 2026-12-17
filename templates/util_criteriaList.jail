@@ -1,0 +1,29 @@
+(define criterialist ($name $country)
+(
+   (build <Call Type Criteria List>
+   (
+      (build <Call Type Name>( "$name" ))
+      (build <Country Name>( "$country" ))
+      (define $list (1st (select criterialist (2) $name)))
+      (define $crit (select criteria (0) $list[0]))
+            
+      (array $crit
+         (foreach $criterion $crit
+         (
+            (build <Call Type Criteria>
+            (
+               "$criterion[0]"
+               "$criterion[1]"
+               
+               (define $trunk $criterion[2])
+       
+               (if (endswith $trunk Trunk)
+                   (q(1st (split \s $trunk)))
+                   "$trunk"
+               )
+            ))
+         ))
+      )
+      "$list[0]"
+   ))
+))

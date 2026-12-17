@@ -1,0 +1,35 @@
+(app "NTS Profile Configuration" add null,null
+
+   (apply NTS_Logic_Node.jail)
+   (apply NTS_DestDN.jail)
+   (apply NTS_Policy.jail)
+   (apply NTS_XLAStrategy.jail)
+   (apply NTS_ODRSelector.jail)
+   (apply NTS_PDRSelector.jail)
+   (apply NTS_TDRSelector.jail)
+   (apply NTS_Announcement.jail)
+   
+   (foreach $profile (fetch ntsprofile)
+   (
+      (define #profile    $profile[1])
+      (define #customer   $profile[2])
+      (define #country    $profile[3]) 
+      (define $cc         (selectFirst country (0) #country))
+      (define #cc         $cc[1])
+      
+      (build <NTS Profile Configuration>
+      (
+         (build <Country Name>      ( "#country" ))
+         (build <NTS Customer Name> ( "#customer" ))
+         (
+            (build <NSN>            ( "$profile[4]" ))
+         )
+         (build <Language Name>     ( "$profile[5]" ))
+         (build <NTS Profile Name>  ( "#profile" ))
+      ))
+      
+      (apply logicnode
+         (selectFirst ntslogicnode (1 5) (join \ $profile[0] 0))
+      )
+  ))
+)

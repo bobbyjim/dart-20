@@ -1,0 +1,3068 @@
+<!======================================================================>
+<! Tst1STaRS_nts_12.txt - STaRS NTS Datafill 
+<!   
+<! Author:  Tish Harms (taharms) 
+<! Release: CS3K 3.0 (Mgc 2.0/2.1)
+<! Lab:     TST1                   
+<!======================================================================>
+<! Date         | Update Author         | Reason Comments    
+<!======================================================================>
+<! 02 Dec 01    | taharms               | creation          
+<! 10 Apr 01    | taharms               | added alpha bucket 2 datafill 
+<! 16 May 01    | taharms               | updated noa by zone 
+<! 01 Jun 01    | taharms               | updated NTS Profile Configuration
+<!              |                       |    with NSN array
+<!======================================================================>
+
+
+<!======================================================================>
+<! 
+<! Application Name: NTS Customer Configuration
+<!
+<! Depends On: Service Provider Profile 
+<!
+<! 1. NTS Customer Name: <Varchar:16>
+<! 2. SPP Name:          <Varchar:32> (from Service Provider Profile table)
+<!
+<!======================================================================>
+
+@APP "NTS Customer Configuration"
+@OP add
+@CTX null, null
+
+{ <NTS Customer Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <NTS Customer Configuration>
+  { <NTS Customer Name> "Sams Club" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!======================================================================>
+<!
+<! Application Name: NTS Custom Time Range Configuration
+<!
+<! Depends On: NTS Customer
+<!
+<! TimeOfDay (TOD) Time Range Type
+<!
+<!  1. NTS Customer Name:  <Varchar:16> (from NTS Customer table)
+<!  2. Description:        <Varchar:128>
+<!  3. End Hour:           <Integer:0..23> 
+<!  4. End Minute:         <Integer:0..59> 
+<!  5. Start Hour:         <Integer:0..23> 
+<!  6. Start Minute:       <Integer:0..59> 
+<!  7. Placeholder:        <Integer:0> 
+<!  8. Time Range Name:    <Varchar:32> 
+<!  9. Time Range Type:    <Varchar:TOWRange> 
+<! 10. Time Zone Name:     <Varchar:16  Format:GMT(+/-)> (from Time Zone table)
+<!             
+<! Note: Start Minute must be less than End Minute.
+<!       Start Hour must be less than or equal End Hour.
+<!
+<! TimeOfWeek (TOW) Time Range Type
+<!
+<!  1. NTS Customer Name:  <Varchar:16> (from NTS Customer table)
+<!  2. Daily Range:        <0..1> (0=false or 1=true)
+<!  3. Description:        <Varchar:128>
+<!  6. End Hour:           <Integer:0..23> 
+<!  7. End Minute:         <Integer:0..59> 
+<!  9. Placeholder:        <Integer:0> 
+<! 12. Start Hour:         <Integer:0..23> 
+<! 13. Start Minute:       <Integer:0..59> 
+<! 16. Placeholder:        <Integer:0> 
+<! 17. Time Range Name:    <Varchar:32> 
+<! 18. Time Range Type:    <Varchar:TOWRange> 
+<! 19. Time Zone Name:     <Varchar:16  Format:GMT(+/-)> (from Time Zone table)
+<!             
+<! Note: Start Minute must be less than End Minute.
+<!       Start Hour must be less than or equal End Hour.
+<!       If Daily Range is false (0), you can only specify continuous days.
+<!       For example, you can specify "Wed,Thu,Fri", but not "Wed,Fri".
+<!
+<! DayOfYear (DOY) Time Range Type
+<!
+<!  1. NTS Customer Name:  <Varchar:16> (from NTS Customer table)
+<!  2. Daily Range:        <0..1> (0=false or 1=true)
+<!  3. Description:        <Varchar:128>
+<!  4. End Day:            <Integer:1..31> 
+<!  5. Placeholder:        <Integer:0>
+<!  6. End Hour:           <Integer:0..23> 
+<!  7. End Minute:         <Integer:0..59> 
+<!  8. End Month:          <Integer:1..12> 
+<!  9. Placeholder:        <Integer:0> 
+<! 10. Start Day:          <Integer:1..31>  
+<! 11. Placeholder:        <Integer:0>
+<! 12. Start Hour:         <Integer:0..23> 
+<! 13. Start Minute:       <Integer:0..59> 
+<! 14. Start Month:        <Integer:1..12> 
+<! 15. Placeholder:        <Integer:0> 
+<! 16. Placeholder:        <Integer:0> 
+<! 17. Time Range Name:    <Varchar:32> 
+<! 18. Time Range Type:    <Varchar:DOYRange> 
+<! 19. Time Zone Name:     <Varchar:16  Format:GMT(+/-)> (from Time Zone table)
+<!             
+<! Note: Start Minute must be less than End Minute.
+<!       Start Hour must be less than or equal End Hour.
+<!       Start Day of Month must be less than or equal End Day of Month.
+<!       Start Month must be less than or equal End Month.
+<!       If Daily Range is false (0), you can only specify continuous days.
+<!       For example, you can specify "Wed,Thu,Fri", but not "Wed,Fri".
+<!
+<! TimeDayYear (TDY) Time Range Type
+<!
+<!  1. NTS Customer Name:  <Varchar:16> (from NTS Customer table)
+<!  2. Daily Range:        <0..1> (0=false or 1=true)
+<!  3. Description:        <Varchar:128>
+<!  4. End Day:            <Integer:1..31>      
+<!  5. End Hour:           <Integer:0..23> 
+<!  6. End Minute:         <Integer:0..59> 
+<!  7. End Month:          <Integer:1..12> 
+<!  8. End Year:           <Integer:1999..9999> 
+<!  9. Start Day:          <Integer:1..31>      
+<! 10. Start Hour:         <Integer:0..23> 
+<! 11. Start Minute:       <Integer:0..59> 
+<! 12. Start Month:        <Integer:1..12> 
+<! 13. Start Year:         <Integer:1999..9999> 
+<! 14. Placeholder:        <Integer:0> 
+<! 15. Time Range Name:    <Varchar:32> 
+<! 16. Time Range Type:    <Varchar:TDYRange> 
+<! 17. Time Zone Name:     <Varchar:16  Format:GMT(+/-)> (from Time Zone table)
+<!             
+<! Note: Start Minute must be less than End Minute.
+<!       Start Hour must be less than or equal End Hour.
+<!       Start Day of Month must be less than or equal End Day of Month.
+<!       Start Month must be less than or equal End Month.
+<!       Start Year must be less than or equal End Year.
+<!       If Daily Range is false (0), you can only specify continuous days.
+<!       For example, you can specify "Wed,Thu,Fri", but not "Wed,Fri".
+<!
+<!======================================================================>
+
+@APP "NTS Custom Time Range Configuration"
+@OP add
+@CTX null, null
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TOD Range>
+    "Custom TOD \"Mid Time Range\" (TODRange) for Best Buy GMT-6:00.."
+    { <Hour> 6 }
+    { <Minute> 29 }
+    { <Hour> 0 }
+    { <Minute> 0 }
+    { <Time Range Name>
+      0
+      "BB TOD Midnite TR"
+    }
+    "TODRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TOD Range>
+    "Custom TOD \"Evening Time Range\" (TODRange) for Best Buy GMT-6:00."
+    { <Hour> 23 }
+    { <Minute> 59 }
+    { <Hour> 18 }
+    { <Minute> 31 }
+    { <Time Range Name>
+      0
+      "BB TOD Evening TR"
+    }
+    "TODRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TOD Range>
+    "Custom TOD \"PM Time Range\" (TODRange) for Best Buy GMT-6:00."
+    { <Hour> 18 }
+    { <Minute> 30 }
+    { <Hour> 12 }
+    { <Minute> 1 }
+    { <Time Range Name>
+      0
+      "BB TOD PM TR"
+    }
+    "TODRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TOD Range>
+    "Custom TOD \"AM Time Range\" (TODRange) for Best Buy GMT-6:00."
+    { <Hour> 12 }
+    { <Minute> 0 }
+    { <Hour> 6 }
+    { <Minute> 30 }
+    { <Time Range Name>
+      0
+      "BB TOD AM TR"
+    }
+    "TODRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TOW Range>
+    0
+    "Custom TOW \"Midnite All Days DR=F Time Range\" (TOWRange) for Best Buy GMT-6:00."
+    { <Hour> 6 }
+    { <Minute> 29 }
+    0
+    { <Hour> 0 }
+    { <Minute> 0 }
+    { <Time Range Name>
+      0
+      "BB TOW Mid All Days DR=F TR"
+    }
+    "TOWRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TOW Range>
+    0
+    "Custom TOW \"Evening All Days DR=F Time Range\" (TOWRange) for Best Buy GMT-6:00."
+    { <Hour> 23 }
+    { <Minute> 59 }
+    0
+    { <Hour> 18 }
+    { <Minute> 31 }
+    { <Time Range Name>
+      0
+      "BB TOW Evening AllDays DR=F TR"
+    }
+    "TOWRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TOW Range>
+    0
+    "Custom TOW \"PM All Days DR=F Time Range\" (TOWRange) for Best Buy GMT-6:00."
+    { <Hour> 18 }
+    { <Minute> 30 }
+    0
+    { <Hour> 12 }
+    { <Minute> 1 }
+    { <Time Range Name>
+      0
+      "BB TOW PM All Days DR=F TR"
+    }
+    "TOWRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TOW Range>
+    0
+    "Custom TOW \"TWT AM DR=F Time Range\" (TOWRange) for Best Buy GMT-6:00."
+    { <Hour> 12 }
+    { <Minute> 0 }
+    0
+    { <Hour> 6 }
+    { <Minute> 30 }
+    { <Time Range Name>
+      0
+      "BB TOW TWT AM DR=F TR"
+    }
+    "TOWRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TOW Range>
+    1
+    "Custom TOW \"M-F AM DR=T Time Range\" (TOWRange) for Best Buy GMT-6:00."
+    { <Hour> 12 }
+    { <Minute> 0 }
+    0
+    { <Hour> 6 }
+    { <Minute> 30 }
+    { <Time Range Name>
+      0
+      "BB TOW M-F AM DR=T TR"
+    }
+    "TOWRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <DOY Range>
+    1
+    "Custom DOY \"Jul-Dec Midnight DR=T Time Range\" (DOYRange) for Best Buy GMT-6:00."
+    31
+    0
+    6
+    29
+    11
+    0
+    1
+    0
+    0
+    0
+    6
+    0
+    { <Time Range Name>
+      0
+      "BB DOY Jul-Dec Mid DR=T TR"
+    }
+    "DOYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <DOY Range>
+    1
+    "Custom DOY \"Jan-Jun Midnite DR=T Time Range\" (DOYRange) for Best Buy GMT-6:00."
+    30
+    0
+    6
+    29
+    5
+    0
+    1
+    0
+    0
+    0
+    0
+    0
+    { <Time Range Name>
+      0
+      "BB DOY Jan-Jun Mid DR=T TR"
+    }
+    "DOYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <DOY Range>
+    0
+    "Custom DOY \"Jul-Dec AM DR=F Time Range\" (DOYRange) for Best Buy GMT-6:00."
+    31
+    0
+    12
+    0
+    11
+    0
+    1
+    0
+    6
+    30
+    6
+    0
+    { <Time Range Name>
+      0
+      "BB DOY Jul-Dec AM DR=F TR"
+    }
+    "DOYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <DOY Range>
+    1
+    "Custom DOY \"Jan-Jun AM DR=T Time Range\" (DOYRange) for Best Buy GMT-6:00."
+    30
+    0
+    12
+    0
+    5
+    0
+    1
+    0
+    6
+    30
+    0
+    0
+    { <Time Range Name>
+      0
+      "BB DOY Jan-Jun AM DR=T TR"
+    }
+    "DOYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TDY Range>
+    0
+    "Custom TDY \"Jan01-Jun01 PM DR=F TR\" (TDYRange) for Best Buy GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 18 }
+    { <Minute> 30 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 1 }
+    { <Hour> 12 }
+    { <Minute> 1 }
+    { <Month> 0 }
+    { <Year> 2001 }
+    { <Time Range Name>
+      0
+      "BB TDY Jan01-Jun01 PM DR=F TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TDY Range>
+    0
+    "Custom TDY \"Jan00-Jun00 AM DR=F TR\" (TDYRange) for Best Buy GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 12 }
+    { <Minute> 0 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 1 }
+    { <Hour> 6 }
+    { <Minute> 30 }
+    { <Month> 0 }
+    { <Year> 2001 }
+    { <Time Range Name>
+      0
+      "BB TDY Jan01-Jun01 AM DR=F TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TDY Range>
+    0
+    "Custom TDY \"Jan01-Jun01 Evening DR=F TR\" (TDYRange) for Best Buy GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 23 }
+    { <Minute> 59 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 1 }
+    { <Hour> 18 }
+    { <Minute> 31 }
+    { <Month> 0 }
+    { <Year> 2001 }
+    { <Time Range Name>
+      0
+      "BB TDY Jan01-Jun01 Even DR=F TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TDY Range>
+    0
+    "Custom TDY \"Jan01-Jun01 Midnite DR=F TR\" (TDYRange) for Best Buy GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 6 }
+    { <Minute> 29 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 1 }
+    { <Hour> 0 }
+    { <Minute> 0 }
+    { <Month> 0 }
+    { <Year> 2001 }
+    { <Time Range Name>
+      0
+      "BB TDY Jan01-Jun01 Mid DR=F TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TDY Range>
+    1
+    "Custom TDY \"Dec00-Jun01 PM DR=T TR\" (TDYRange) for Best Buy GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 18 }
+    { <Minute> 30 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 15 }
+    { <Hour> 12 }
+    { <Minute> 1 }
+    { <Month> 11 }
+    { <Year> 2000 }
+    { <Time Range Name>
+      0
+      "BB TDY Dec00-Jun01 PM DR=T TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TDY Range>
+    1
+    "Custom TDY \"Dec00-Jun01 AM DR=T TR\" (TDYRange) for Best Buy GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 12 }
+    { <Minute> 0 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 15 }
+    { <Hour> 6 }
+    { <Minute> 30 }
+    { <Month> 11 }
+    { <Year> 2000 }
+    { <Time Range Name>
+      0
+      "BB TDY Dec00-Jun01 AM DR=T TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TDY Range>
+    1
+    "Custom TDY \"Dec00-Jun01 Evening DR=T TR\" (TDYRange) for Best Buy GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 23 }
+    { <Minute> 59 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 15 }
+    { <Hour> 18 }
+    { <Minute> 31 }
+    { <Month> 11 }
+    { <Year> 2000 }
+    { <Time Range Name>
+      0
+      "BB TDY Dec00-Jun01 Even DR=T TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+{ <NTS Custom Time Range Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  { <TDY Range>
+    1
+    "Custom TDY \"Dec00-Jun01 Midnite DR=T TR\" (TDYRange) for Best Buy GMT-6:00."
+    { <Day> 30 }
+    { <Hour> 6 }
+    { <Minute> 29 }
+    { <Month> 5 }
+    { <Year> 2001 }
+    { <Day> 15 }
+    { <Hour> 0 }
+    { <Minute> 0 }
+    { <Month> 11 }
+    { <Year> 2000 }
+    { <Time Range Name>
+      0
+      "BB TDY Dec00-Jun01 Mid DR=T TR"
+    }
+    "TDYRange"
+    "GMT-6:00"
+  }
+}
+
+<!======================================================================>
+<!
+<! Application Name: NTS Custom Zone Map Configuration
+<!
+<! Depends On: Country, NTS Customer
+<!
+<! 1. Customer Name: <Varchar:16> (from NTS Customer table)
+<! 4. Description: <Varchar:128>
+<! 3. Served Country Name: <Varchar:16> (from Country table)
+<! 2. Zone Map Name: <Varchar:16> 
+<!
+<! Note: - Custom Zone Maps defined by customers can only be used by the 
+<!         respective customer.
+<!       - For MGC 1.6 & 2.0, only NTS customers can define zone maps.
+<!
+<!======================================================================>
+
+@APP "NTS Custom Zone Map Configuration"
+@OP add
+@CTX null, null
+
+{ <NTS Custom Zone Map Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  "Custom zone map 1 for Best Buy of the United States."
+  { <Country Name> "United States" }
+  { <Zone Map Name> "BB Zone Map1" }
+}
+
+{ <NTS Custom Zone Map Configuration>
+  { <NTS Customer Name> "Best Buy" }
+  "Custom zone map 2 for Best Buy of the United States."
+  { <Country Name> "United States" }
+  { <Zone Map Name> "BB Zone Map2" }
+}
+
+{ <NTS Custom Zone Map Configuration>
+  { <NTS Customer Name> "Sams Club" }
+  "Custom zone map 1 for Sams Club of the United States."
+  { <Country Name> "United States" }
+  { <Zone Map Name> "Sams Zone Map1" }
+}
+
+
+<!======================================================================>
+<!
+<! Application Name: Zone Spec Configuration
+<!
+<! Depends On: Country, Zone Configuration
+<!
+<! 1. Served Country Name: <Varchar:16> (from Country table)
+<! 2. Zone Map Name:       <Varchar:16> (from NTS Custom Zone Maps table)
+<! 3. Description:         <Varchar:128> 
+<! 4. Zone Spec Name:      <Varchar:16>
+<!
+<!======================================================================>
+
+@APP "Zone Spec Configuration"
+@OP add
+@CTX null, null
+
+{ <Zone Spec Configuration>
+  { <Country Name> "United States" }
+  { <Zone Map Name> "BB Zone Map1" }
+  { <Zone Spec Name>
+    "The Region A zone spec for Best Buys Custom Zone Map 1."
+    "Region A"
+  }
+}
+
+{ <Zone Spec Configuration>
+  { <Country Name> "United States" }
+  { <Zone Map Name> "BB Zone Map1" }
+  { <Zone Spec Name>
+    "The Region B zone spec for Best Buys Custom Zone Map 1."
+    "Region B"
+  }
+}
+
+{ <Zone Spec Configuration>
+  { <Country Name> "United States" }
+  { <Zone Map Name> "BB Zone Map1" }
+  { <Zone Spec Name>
+    "The Region C zone spec for Best Buys Custom Zone Map 1."
+    "Region C"
+  }
+}
+
+{ <Zone Spec Configuration>
+  { <Country Name> "United States" }
+  { <Zone Map Name> "BB Zone Map2" }
+  { <Zone Spec Name>
+    "The Area One zone spec for Best Buys Custom Zone Map 2."
+    "Area One"
+  }
+}
+
+{ <Zone Spec Configuration>
+  { <Country Name> "United States" }
+  { <Zone Map Name> "BB Zone Map2" }
+  { <Zone Spec Name>
+    "The Area Two zone spec for Best Buys Custom Zone Map 2."
+    "Area Two"
+  }
+}
+
+{ <Zone Spec Configuration>
+  { <Country Name> "United States" }
+  { <Zone Map Name> "Sams Zone Map1" }
+  { <Zone Spec Name>
+    "The Province 1 zone spec for Sams Club Custom Zone Map 1."
+    "Province 1"
+  }
+}
+
+{ <Zone Spec Configuration>
+  { <Country Name> "United States" }
+  { <Zone Map Name> "Sams Zone Map1" }
+  { <Zone Spec Name>
+    "The Province 2 zone spec for Sams Club Custom Zone Map 1."
+    "Province 2"
+  }
+}
+
+{ <Zone Spec Configuration>
+  { <Country Name> "United States" }
+  { <Zone Map Name> "Sams Zone Map1" }
+  { <Zone Spec Name>
+    "The Province 3 zone spec for Sams Club Custom Zone Map 1."
+    "Province 3"
+  }
+}
+
+{ <Zone Spec Configuration>
+  { <Country Name> "United States" }
+  { <Zone Map Name> "Sams Zone Map1" }
+  { <Zone Spec Name>
+    "The Province 4 zone spec for Sams Club Custom Zone Map 1."
+    "Province 4"
+  }
+}
+
+<!======================================================================>
+<!
+<! Application Name: Zone By CLI Range Configuration
+<!
+<! Depends On: NTS Custom Zone Maps, Country and Zone Spec Configuration 
+<!
+<! 1. CLI Range:             <Varchar:32>
+<! 2. Country:               <Varchar:16> (from Country table)
+<! 3. NTS Custom Zone Maps:  <Varchar:16> (from NTS Custom Zone Map table)
+<!
+<! EDO: Zone Spec Name
+<! 4. ??
+<! 5. Zone Spec Name:        <Varchar:16> (from Zone Spec Configuration table)
+<!
+<!======================================================================>
+
+@APP "Zone By CLI Range Configuration"
+@OP add
+@CTX null, null
+
+{ <Zone By CLI Range Configuration>
+  "617"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "BB Zone Map1" }
+  { <Zone Spec Name>
+    null
+    "Region A"
+  }
+}
+
+{ <Zone By CLI Range Configuration>
+  "413"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "BB Zone Map1" }
+  { <Zone Spec Name>
+    null
+    "Region B"
+  }
+}
+
+{ <Zone By CLI Range Configuration>
+  "212"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "BB Zone Map1" }
+  { <Zone Spec Name>
+    null
+    "Region C"
+  }
+}
+
+{ <Zone By CLI Range Configuration>
+  "970"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "BB Zone Map2" }
+  { <Zone Spec Name>
+    null
+    "Area One"
+  }
+}
+
+{ <Zone By CLI Range Configuration>
+  "303"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "BB Zone Map2" }
+  { <Zone Spec Name>
+    null
+    "Area Two"
+  }
+}
+
+{ <Zone By CLI Range Configuration>
+  "617"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "BB Zone Map2" }
+  { <Zone Spec Name>
+    null
+    "Area Two"
+  }
+}
+
+{ <Zone By CLI Range Configuration>
+  "512"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "BB Zone Map2" }
+  { <Zone Spec Name>
+    null
+    "Area Two"
+  }
+}
+
+{ <Zone By CLI Range Configuration>
+  "720"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "BB Zone Map2" }
+  { <Zone Spec Name>
+    null
+    "Area Two"
+  }
+}
+
+{ <Zone By CLI Range Configuration>
+  "617"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "Sams Zone Map1" }
+  { <Zone Spec Name>
+    null
+    "Province 1"
+  }
+}
+
+{ <Zone By CLI Range Configuration>
+  "212"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "Sams Zone Map1" }
+  { <Zone Spec Name>
+    null
+    "Province 2"
+  }
+}
+
+{ <Zone By CLI Range Configuration>
+  "401"
+  { <Country Name> "United States" }
+  { <Zone Map Name> "Sams Zone Map1" }
+  { <Zone Spec Name>
+    null
+    "Province 4"
+  }
+}
+
+<!======================================================================>
+<!
+<! Application Name: Zone By NOA Configuration
+<!
+<! Depends On: NTS Custom Zone Maps, Country and Zone Spec Configuration 
+<!
+<! 1. NOA:            <Integer:1..6>
+<!                    1=Unique Subscriber Number
+<!                    2=Unique National Number
+<!                    3=Unique International Number
+<!                    4=Non-unique Subscriber Number
+<!                    5=Non-unique National Number
+<!                    6=Non-unique International Number
+<!
+<! 2. Country:        <Varchar:16> (from Country table)
+<! 3. Zone Map Name:  <Varchar:16> (from NTS Custom Zone Maps table)
+<!
+<! EDO: Zone Spec Name
+<! 4. ??
+<! 5. Zone Spec Name: <Varchar:16> (from Zone Spec Configuration table)
+<!
+<!======================================================================>
+
+@APP "Zone By NOA Configuration"
+@OP add
+@CTX null, null
+
+{ <Zone By NOA Configuration>
+  2
+  { <Country Name> "United States" }
+  { <Zone Map Name> "Sams Zone Map1" }
+  { <Zone Spec Name>
+    null
+    "Province 3"
+  }
+}
+
+{ <Zone By NOA Configuration>
+  3
+  { <Country Name> "United States" }
+  { <Zone Map Name> "Sams Zone Map1" }
+  { <Zone Spec Name>
+    null
+    "Province 4"
+  }
+}
+
+{ <Zone By NOA Configuration>
+  1
+  { <Country Name> "United States" }
+  { <Zone Map Name> "Sams Zone Map1" }
+  { <Zone Spec Name>
+    null
+    "Province 1"
+  }
+}
+
+<!======================================================================>
+<!
+<! Application Name: Zone By Facility Configuration
+<!
+<! Depends On: NTS Custom Zone Maps, Country and Zone Spec Configuration 
+<!
+<! 1. Facility        <Varchar:32> (from Resource Group table)
+<! 2. Country:        <Varchar:16> (from Country table)
+<! 3. Zone Map Name:  <Varchar:16> (from NTS Custom Zone Maps table)
+<!
+<! EDO: Zone Spec Name
+<! 4. ??
+<! 5. Zone Spec Name: <Varchar:16> (from Zone Spec Configuration table)
+<!
+<!======================================================================>
+
+@APP "Zone By Facility Configuration"
+@OP add
+@CTX null, null
+
+{ <Zone By Facility Configuration>
+  { <Facility Profile Name> "CVXISUP721@Aus_South.South" }
+  { <Country Name> "United States" }
+  { <Zone Map Name> "Sams Zone Map1" }
+  { <Zone Spec Name>
+    null
+    "Province 4"
+  }
+}
+
+
+<!======================================================================>
+<!
+<! Application Name: NTS Profile Configuration
+<!
+<! Depends On: NTS Custom Zone Map Configuration, Country, Zone Spec Configuration 
+<!             NTS Customer Configuration, and Language Configuration
+<!
+<! See MGC Rel 2.0 Dial Plan for diagrams of Standard datafill NTS Trees.
+<!======================================================================>
+
+
+@APP "NTS Profile Configuration"
+@OP add
+@CTX null, null
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8005551111" }
+  ]
+  { <Language Name> "A-Spanish" }
+  { <NTS Profile Name> "BB Profile 1" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Best Buy" }
+  " odr1"
+  "Policy"
+  " odr1"
+  "ODR Policy"
+  { <NTS Profile Name> "BB Profile 1" }
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    { <NTS Announcement>
+      "020-ODR Annc"
+      { <NTS Customer Name> "Best Buy" }
+      "ann1"
+      "Announcement"
+      " odr1"
+      { <NTS Profile Name> "BB Profile 1" }
+      2
+    }
+    null
+    [ <4>
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Policy>
+          { <NTS Customer Name> "Best Buy" }
+          " tdr1"
+          "Policy"
+          " odr1"
+          "TDR Policy"
+          { <NTS Profile Name> "BB Profile 1" }
+          { <TDR Strategy>
+            { <NTS Announcement>
+              "030-TDR Annc"
+              { <NTS Customer Name> "Best Buy" }
+              "ann2"
+              "Announcement"
+              " tdr1"
+              { <NTS Profile Name> "BB Profile 1" }
+              1
+            }
+            null
+            [ <3>
+              { <TDR Selector>
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn5"
+                  "Destination"
+                  { <NSN> "3037214444" }
+                  " tdr1"
+                  { <NTS Profile Name> "BB Profile 1" }
+                }
+                { <Time Range Name>
+                  0
+                  "STD TOD Midnite TR"
+                }
+              }
+              { <TDR Selector>
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn3"
+                  "Destination"
+                  { <NSN> "3037212222" }
+                  " tdr1"
+                  { <NTS Profile Name> "BB Profile 1" }
+                }
+                { <Time Range Name>
+                  0
+                  "STD TOD AM TR"
+                }
+              }
+              { <TDR Selector>
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn4"
+                  "Destination"
+                  { <NSN> "3037213333" }
+                  " tdr1"
+                  { <NTS Profile Name> "BB Profile 1" }
+                }
+                { <Time Range Name>
+                  0
+                  "BB TOD PM TR"
+                }
+              }
+            ]
+          }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "South"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          " dn1"
+          "Destination"
+          { <NSN> "3037210000" }
+          " odr1"
+          { <NTS Profile Name> "BB Profile 1" }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "North"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn2"
+          "Destination"
+          { <NSN> "3037241111" }
+          " odr1"
+          { <NTS Profile Name> "BB Profile 1" }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "East"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Policy>
+          { <NTS Customer Name> "Best Buy" }
+          " odr2"
+          "Policy"
+          " odr1"
+          "ODR Policy"
+          { <NTS Profile Name> "BB Profile 1" }
+          { <ODR Strategy>
+            { <Country Name> "United States" }
+            { <NTS Announcement>
+              "020-ODR Annc"
+              { <NTS Customer Name> "Best Buy" }
+              "annc3"
+              "Announcement"
+              " odr2"
+              { <NTS Profile Name> "BB Profile 1" }
+              1
+            }
+            null
+            [ <3>
+              { <ODR Selector>
+                { <Country Name> "United States" }
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn6"
+                  "Destination"
+                  { <NSN> "3037215555" }
+                  " odr2"
+                  { <NTS Profile Name> "BB Profile 1" }
+                }
+                { <Zone Map Name> "BB Zone Map1" }
+                { <Zone Spec Name>
+                  null
+                  "Region A"
+                }
+              }
+              { <ODR Selector>
+                { <Country Name> "United States" }
+                { <NTS Policy>
+                  { <NTS Customer Name> "Best Buy" }
+                  "%cd1"
+                  "Policy"
+                  " odr2"
+                  "PDR Policy"
+                  { <NTS Profile Name> "BB Profile 1" }
+                  { <PDR Strategy>
+                    null
+                    null
+                    [ <3>
+                      { <PDR Selector>
+                        { <NTS Destination>
+                          { <Country Code> "1" }
+                          { <NTS Customer Name> "Best Buy" }
+                          "dn8"
+                          "Destination"
+                          { <NSN> "3037217777" }
+                          "%cd1"
+                          { <NTS Profile Name> "BB Profile 1" }
+                        }
+                        15
+                      }
+                      { <PDR Selector>
+                        { <NTS Destination>
+                          { <Country Code> "1" }
+                          { <NTS Customer Name> "Best Buy" }
+                          "dn9"
+                          "Destination"
+                          { <NSN> "3037218888" }
+                          "%cd1"
+                          { <NTS Profile Name> "BB Profile 1" }
+                        }
+                        30
+                      }
+                      { <PDR Selector>
+                        { <NTS Destination>
+                          { <Country Code> "1" }
+                          { <NTS Customer Name> "Best Buy" }
+                          "dn10"
+                          "Destination"
+                          { <NSN> "3037219999" }
+                          "%cd1"
+                          { <NTS Profile Name> "BB Profile 1" }
+                        }
+                        55
+                      }
+                    ]
+                  }
+                }
+                { <Zone Map Name> "BB Zone Map1" }
+                { <Zone Spec Name>
+                  null
+                  "Region B"
+                }
+              }
+              { <ODR Selector>
+                { <Country Name> "United States" }
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn7"
+                  "Destination"
+                  { <NSN> "3037216666" }
+                  " odr2"
+                  { <NTS Profile Name> "BB Profile 1" }
+                }
+                { <Zone Map Name> "BB Zone Map1" }
+                { <Zone Spec Name>
+                  null
+                  "Region C"
+                }
+              }
+            ]
+            { <Zone Map Name> "BB Zone Map1" }
+          }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "West"
+        }
+      }
+    ]
+    { <Zone Map Name> "ATT Zone Map" }
+  }
+}
+
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8883501111" }
+  ]
+  { <Language Name> "C-Russian" }
+  { <NTS Profile Name> "BB Profile 2" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Best Buy" }
+  " odr3"
+  "Policy"
+  " odr3"
+  "ODR Policy"
+  { <NTS Profile Name> "BB Profile 2" }
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    { <NTS Announcement>
+      "020-ODR Annc"
+      { <NTS Customer Name> "Best Buy" }
+      " ann4"
+      "Announcement"
+      " odr3"
+      { <NTS Profile Name> "BB Profile 2" }
+      1
+    }
+    null
+    [ <4>
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Policy>
+          { <NTS Customer Name> "Best Buy" }
+          " %cd2"
+          "Policy"
+          " odr3"
+          "PDR Policy"
+          { <NTS Profile Name> "BB Profile 2" }
+          { <PDR Strategy>
+            null
+            null
+            [ <3>
+              { <PDR Selector>
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn12"
+                  "Destination"
+                  { <NSN> "3027241111" }
+                  " %cd2"
+                  { <NTS Profile Name> "BB Profile 2" }
+                }
+                33
+              }
+              { <PDR Selector>
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  " dn13"
+                  "Destination"
+                  { <NSN> "3027242222" }
+                  " %cd2"
+                  { <NTS Profile Name> "BB Profile 2" }
+                }
+                33
+              }
+              { <PDR Selector>
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn14"
+                  "Destination"
+                  { <NSN> "3027243333" }
+                  " %cd2"
+                  { <NTS Profile Name> "BB Profile 2" }
+                }
+                34
+              }
+            ]
+          }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "South"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn11"
+          "Destination"
+          { <NSN> "8302140000" }
+          " odr3"
+          { <NTS Profile Name> "BB Profile 2" }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "North"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn19"
+          "Destination"
+          { <NSN> "3037218888" }
+          " odr3"
+          { <NTS Profile Name> "BB Profile 2" }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "East"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Policy>
+          { <NTS Customer Name> "Best Buy" }
+          " tdr2"
+          "Policy"
+          " odr3"
+          "TDR Policy"
+          { <NTS Profile Name> "BB Profile 2" }
+          { <TDR Strategy>
+            { <NTS Announcement>
+              "030-TDR Annc"
+              { <NTS Customer Name> "Best Buy" }
+              "ann5"
+              "Announcement"
+              " tdr2"
+              { <NTS Profile Name> "BB Profile 2" }
+              1
+            }
+            null
+            [ <4>
+              { <TDR Selector>
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn17"
+                  "Destination"
+                  { <NSN> "3037216666" }
+                  " tdr2"
+                  { <NTS Profile Name> "BB Profile 2" }
+                }
+                { <Time Range Name>
+                  0
+                  "STD TOW PM All Days DR=F TR"
+                }
+              }
+              { <TDR Selector>
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn18"
+                  "Destination"
+                  { <NSN> "3037217777" }
+                  " tdr2"
+                  { <NTS Profile Name> "BB Profile 2" }
+                }
+                { <Time Range Name>
+                  0
+                  "STD TDY Dec00-Jun01 Mid DR=T TR"
+                }
+              }
+              { <TDR Selector>
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn16"
+                  "Destination"
+                  { <NSN> "3037215555" }
+                  " tdr2"
+                  { <NTS Profile Name> "BB Profile 2" }
+                }
+                { <Time Range Name>
+                  0
+                  "BB TOD Evening TR"
+                }
+              }
+              { <TDR Selector>
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn15"
+                  "Destination"
+                  { <NSN> "3037214444" }
+                  " tdr2"
+                  { <NTS Profile Name> "BB Profile 2" }
+                }
+                { <Time Range Name>
+                  0
+                  "BB DOY Jul-Dec Mid DR=T TR"
+                }
+              }
+            ]
+          }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "West"
+        }
+      }
+    ]
+    { <Zone Map Name> "ATT Zone Map" }
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8002221234" }
+  ]
+  { <Language Name> "D-Korean" }
+  { <NTS Profile Name> "BB Profile 3" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Best Buy" }
+  "odr4"
+  "Policy"
+  "odr4"
+  "ODR Policy"
+  { <NTS Profile Name> "BB Profile 3" }
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    { <NTS Announcement>
+      "020-ODR Annc"
+      { <NTS Customer Name> "Best Buy" }
+      "ann6"
+      "Announcement"
+      "odr4"
+      { <NTS Profile Name> "BB Profile 3" }
+      1
+    }
+    null
+    [ <2>
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn21"
+          "Destination"
+          { <NSN> "3037211111" }
+          "odr4"
+          { <NTS Profile Name> "BB Profile 3" }
+        }
+        { <Zone Map Name> "BB Zone Map2" }
+        { <Zone Spec Name>
+          null
+          "Area One"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Policy>
+          { <NTS Customer Name> "Best Buy" }
+          "odr5"
+          "Policy"
+          "odr4"
+          "ODR Policy"
+          { <NTS Profile Name> "BB Profile 3" }
+          { <ODR Strategy>
+            { <Country Name> "United States" }
+            { <NTS Announcement>
+              "020-ODR Annc"
+              { <NTS Customer Name> "Best Buy" }
+              "ann7"
+              "Announcement"
+              "odr5"
+              { <NTS Profile Name> "BB Profile 3" }
+              1
+            }
+            null
+            [ <4>
+              { <ODR Selector>
+                { <Country Name> "United States" }
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn23"
+                  "Destination"
+                  { <NSN> "8302141111" }
+                  "odr5"
+                  { <NTS Profile Name> "BB Profile 3" }
+                }
+                { <Zone Map Name> "ATT Zone Map" }
+                { <Zone Spec Name>
+                  null
+                  "South"
+                }
+              }
+              { <ODR Selector>
+                { <Country Name> "United States" }
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn22"
+                  "Destination"
+                  { <NSN> "3037212222" }
+                  "odr5"
+                  { <NTS Profile Name> "BB Profile 3" }
+                }
+                { <Zone Map Name> "ATT Zone Map" }
+                { <Zone Spec Name>
+                  null
+                  "North"
+                }
+              }
+              { <ODR Selector>
+                { <Country Name> "United States" }
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn24"
+                  "Destination"
+                  { <NSN> "3027241111" }
+                  "odr5"
+                  { <NTS Profile Name> "BB Profile 3" }
+                }
+                { <Zone Map Name> "ATT Zone Map" }
+                { <Zone Spec Name>
+                  null
+                  "East"
+                }
+              }
+              { <ODR Selector>
+                { <Country Name> "United States" }
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn25"
+                  "Destination"
+                  { <NSN> "3027242222" }
+                  "odr5"
+                  { <NTS Profile Name> "BB Profile 3" }
+                }
+                { <Zone Map Name> "ATT Zone Map" }
+                { <Zone Spec Name>
+                  null
+                  "West"
+                }
+              }
+            ]
+            { <Zone Map Name> "ATT Zone Map" }
+          }
+        }
+        { <Zone Map Name> "BB Zone Map2" }
+        { <Zone Spec Name>
+          null
+          "Area Two"
+        }
+      }
+    ]
+    { <Zone Map Name> "BB Zone Map2" }
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "7137201111" }
+  ]
+  { <Language Name> "A-Spanish" }
+  { <NTS Profile Name> "BB Profile 4" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Best Buy" }
+  "odr6"
+  "Policy"
+  "odr6"
+  "ODR Policy"
+  { <NTS Profile Name> "BB Profile 4" }
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    { <NTS Announcement>
+      "020-ODR Annc"
+      { <NTS Customer Name> "Best Buy" }
+      "ann8"
+      "Announcement"
+      "odr6"
+      { <NTS Profile Name> "BB Profile 4" }
+      1
+    }
+    null
+    [ <4>
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn27"
+          "Destination"
+          { <NSN> "8332140000" }
+          "odr6"
+          { <NTS Profile Name> "BB Profile 4" }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "South"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn26"
+          "Destination"
+          { <NSN> "3037210000" }
+          "odr6"
+          { <NTS Profile Name> "BB Profile 4" }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "North"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn28"
+          "Destination"
+          { <NSN> "3027241111" }
+          "odr6"
+          { <NTS Profile Name> "BB Profile 4" }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "East"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Policy>
+          { <NTS Customer Name> "Best Buy" }
+          " odr7"
+          "Policy"
+          "odr6"
+          "ODR Policy"
+          { <NTS Profile Name> "BB Profile 4" }
+          { <ODR Strategy>
+            { <Country Name> "United States" }
+            { <NTS Announcement>
+              "020-ODR Annc"
+              { <NTS Customer Name> "Best Buy" }
+              "ann9"
+              "Announcement"
+              " odr7"
+              { <NTS Profile Name> "BB Profile 4" }
+              1
+            }
+            null
+            [ <3>
+              { <ODR Selector>
+                { <Country Name> "United States" }
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn29"
+                  "Destination"
+                  { <NSN> "3037215555" }
+                  " odr7"
+                  { <NTS Profile Name> "BB Profile 4" }
+                }
+                { <Zone Map Name> "BB Zone Map1" }
+                { <Zone Spec Name>
+                  null
+                  "Region A"
+                }
+              }
+              { <ODR Selector>
+                { <Country Name> "United States" }
+                { <NTS Policy>
+                  { <NTS Customer Name> "Best Buy" }
+                  "%cd3"
+                  "Policy"
+                  " odr7"
+                  "PDR Policy"
+                  { <NTS Profile Name> "BB Profile 4" }
+                  { <PDR Strategy>
+                    null
+                    null
+                    [ <3>
+                      { <PDR Selector>
+                        { <NTS Destination>
+                          { <Country Code> "1" }
+                          { <NTS Customer Name> "Best Buy" }
+                          "dn31"
+                          "Destination"
+                          { <NSN> "3037217777" }
+                          "%cd3"
+                          { <NTS Profile Name> "BB Profile 4" }
+                        }
+                        15
+                      }
+                      { <PDR Selector>
+                        { <NTS Destination>
+                          { <Country Code> "1" }
+                          { <NTS Customer Name> "Best Buy" }
+                          "dn32"
+                          "Destination"
+                          { <NSN> "3037218888" }
+                          "%cd3"
+                          { <NTS Profile Name> "BB Profile 4" }
+                        }
+                        30
+                      }
+                      { <PDR Selector>
+                        { <NTS Destination>
+                          { <Country Code> "1" }
+                          { <NTS Customer Name> "Best Buy" }
+                          "dn33"
+                          "Destination"
+                          { <NSN> "3037219999" }
+                          "%cd3"
+                          { <NTS Profile Name> "BB Profile 4" }
+                        }
+                        55
+                      }
+                    ]
+                  }
+                }
+                { <Zone Map Name> "BB Zone Map1" }
+                { <Zone Spec Name>
+                  null
+                  "Region B"
+                }
+              }
+              { <ODR Selector>
+                { <Country Name> "United States" }
+                { <NTS Destination>
+                  { <Country Code> "1" }
+                  { <NTS Customer Name> "Best Buy" }
+                  "dn30"
+                  "Destination"
+                  { <NSN> "3027246666" }
+                  " odr7"
+                  { <NTS Profile Name> "BB Profile 4" }
+                }
+                { <Zone Map Name> "BB Zone Map1" }
+                { <Zone Spec Name>
+                  null
+                  "Region C"
+                }
+              }
+            ]
+            { <Zone Map Name> "BB Zone Map1" }
+          }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "West"
+        }
+      }
+    ]
+    { <Zone Map Name> "ATT Zone Map" }
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8009721111" }
+  ]
+  { <Language Name> "E-English" }
+  { <NTS Profile Name> "BB Profile 5" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Best Buy" }
+  " tdr3"
+  "Policy"
+  " tdr3"
+  "TDR Policy"
+  { <NTS Profile Name> "BB Profile 5" }
+  { <TDR Strategy>
+    { <NTS Announcement>
+      "030-TDR Annc"
+      { <NTS Customer Name> "Best Buy" }
+      "ann10"
+      "Announcement"
+      " tdr3"
+      { <NTS Profile Name> "BB Profile 5" }
+      1
+    }
+    null
+    [ <2>
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn34"
+          "Destination"
+          { <NSN> "3037210000" }
+          " tdr3"
+          { <NTS Profile Name> "BB Profile 5" }
+        }
+        { <Time Range Name>
+          0
+          "STD TOW M-F AM DR=T TR"
+        }
+      }
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn35"
+          "Destination"
+          { <NSN> "3037211111" }
+          " tdr3"
+          { <NTS Profile Name> "BB Profile 5" }
+        }
+        { <Time Range Name>
+          0
+          "BB TOW TWT AM DR=F TR"
+        }
+      }
+    ]
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8009722222" }
+  ]
+  { <Language Name> "E-English" }
+  { <NTS Profile Name> "BB Profile 6" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Best Buy" }
+  "tdr4"
+  "Policy"
+  "tdr4"
+  "TDR Policy"
+  { <NTS Profile Name> "BB Profile 6" }
+  { <TDR Strategy>
+    { <NTS Announcement>
+      "030-TDR Annc"
+      { <NTS Customer Name> "Best Buy" }
+      "ann11"
+      "Announcement"
+      "tdr4"
+      { <NTS Profile Name> "BB Profile 6" }
+      1
+    }
+    null
+    [ <3>
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn38"
+          "Destination"
+          { <NSN> "3037214444" }
+          "tdr4"
+          { <NTS Profile Name> "BB Profile 6" }
+        }
+        { <Time Range Name>
+          0
+          "STD DOY Jul-Dec Mid DR=T TR"
+        }
+      }
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn36"
+          "Destination"
+          { <NSN> "3037212222" }
+          "tdr4"
+          { <NTS Profile Name> "BB Profile 6" }
+        }
+        { <Time Range Name>
+          0
+          "BB TOW Evening AllDays DR=F TR"
+        }
+      }
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn37"
+          "Destination"
+          { <NSN> "3037213333" }
+          "tdr4"
+          { <NTS Profile Name> "BB Profile 6" }
+        }
+        { <Time Range Name>
+          0
+          "BB DOY Jan-Jun Mid DR=T TR"
+        }
+      }
+    ]
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8009723333" }
+  ]
+  { <Language Name> "B-German" }
+  { <NTS Profile Name> "BB Profile 7" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Best Buy" }
+  "tdr5"
+  "Policy"
+  "tdr5"
+  "TDR Policy"
+  { <NTS Profile Name> "BB Profile 7" }
+  { <TDR Strategy>
+    { <NTS Announcement>
+      "030-TDR Annc"
+      { <NTS Customer Name> "Best Buy" }
+      "ann12"
+      "Announcement"
+      "tdr5"
+      { <NTS Profile Name> "BB Profile 7" }
+      1
+    }
+    null
+    [ <3>
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn39"
+          "Destination"
+          { <NSN> "3037215555" }
+          "tdr5"
+          { <NTS Profile Name> "BB Profile 7" }
+        }
+        { <Time Range Name>
+          0
+          "STD TOW Mid All Days DR=F TR"
+        }
+      }
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn41"
+          "Destination"
+          { <NSN> "3037217777" }
+          "tdr5"
+          { <NTS Profile Name> "BB Profile 7" }
+        }
+        { <Time Range Name>
+          0
+          "BB TDY Dec00-Jun01 PM DR=T TR"
+        }
+      }
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn40"
+          "Destination"
+          { <NSN> "3037216666" }
+          "tdr5"
+          { <NTS Profile Name> "BB Profile 7" }
+        }
+        { <Time Range Name>
+          0
+          "BB TDY Dec00-Jun01 AM DR=T TR"
+        }
+      }
+    ]
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8009724444" }
+  ]
+  { <Language Name> "E-English" }
+  { <NTS Profile Name> "BB Profile 8" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Best Buy" }
+  "tdr6"
+  "Policy"
+  "tdr6"
+  "TDR Policy"
+  { <NTS Profile Name> "BB Profile 8" }
+  { <TDR Strategy>
+    { <NTS Announcement>
+      "030-TDR Annc"
+      { <NTS Customer Name> "Best Buy" }
+      "ann13"
+      "Announcement"
+      "tdr6"
+      { <NTS Profile Name> "BB Profile 8" }
+      1
+    }
+    null
+    [ <2>
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn42"
+          "Destination"
+          { <NSN> "3027240000" }
+          "tdr6"
+          { <NTS Profile Name> "BB Profile 8" }
+        }
+        { <Time Range Name>
+          0
+          "STD TOW M-F AM DR=T TR"
+        }
+      }
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn43"
+          "Destination"
+          { <NSN> "3027241111" }
+          "tdr6"
+          { <NTS Profile Name> "BB Profile 8" }
+        }
+        { <Time Range Name>
+          0
+          "BB TOW TWT AM DR=F TR"
+        }
+      }
+    ]
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8009725555" }
+  ]
+  { <Language Name> "E-English" }
+  { <NTS Profile Name> "BB Profile 9" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Best Buy" }
+  "tdr7"
+  "Policy"
+  "tdr7"
+  "TDR Policy"
+  { <NTS Profile Name> "BB Profile 9" }
+  { <TDR Strategy>
+    { <NTS Announcement>
+      "030-TDR Annc"
+      { <NTS Customer Name> "Best Buy" }
+      "ann14"
+      "Announcement"
+      "tdr7"
+      { <NTS Profile Name> "BB Profile 9" }
+      1
+    }
+    null
+    [ <3>
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn46"
+          "Destination"
+          { <NSN> "3027244444" }
+          "tdr7"
+          { <NTS Profile Name> "BB Profile 9" }
+        }
+        { <Time Range Name>
+          0
+          "STD DOY Jul-Dec Mid DR=T TR"
+        }
+      }
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn44"
+          "Destination"
+          { <NSN> "3027242222" }
+          "tdr7"
+          { <NTS Profile Name> "BB Profile 9" }
+        }
+        { <Time Range Name>
+          0
+          "BB TOW Evening AllDays DR=F TR"
+        }
+      }
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn45"
+          "Destination"
+          { <NSN> "3027243333" }
+          "tdr7"
+          { <NTS Profile Name> "BB Profile 9" }
+        }
+        { <Time Range Name>
+          0
+          "BB DOY Jan-Jun Mid DR=T TR"
+        }
+      }
+    ]
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8009726666" }
+  ]
+  { <Language Name> "B-German" }
+  { <NTS Profile Name> "BB Profile 10" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Best Buy" }
+  "tdr8"
+  "Policy"
+  "tdr8"
+  "TDR Policy"
+  { <NTS Profile Name> "BB Profile 10" }
+  { <TDR Strategy>
+    { <NTS Announcement>
+      "030-TDR Annc"
+      { <NTS Customer Name> "Best Buy" }
+      "ann15"
+      "Announcement"
+      "tdr8"
+      { <NTS Profile Name> "BB Profile 10" }
+      1
+    }
+    null
+    [ <3>
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn47"
+          "Destination"
+          { <NSN> "3027245555" }
+          "tdr8"
+          { <NTS Profile Name> "BB Profile 10" }
+        }
+        { <Time Range Name>
+          0
+          "STD TOW Mid All Days DR=F TR"
+        }
+      }
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn48"
+          "Destination"
+          { <NSN> "3027246666" }
+          "tdr8"
+          { <NTS Profile Name> "BB Profile 10" }
+        }
+        { <Time Range Name>
+          0
+          "STD TDY Dec00-Jun01 AM DR=T TR"
+        }
+      }
+      { <TDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn49"
+          "Destination"
+          { <NSN> "3027247777" }
+          "tdr8"
+          { <NTS Profile Name> "BB Profile 10" }
+        }
+        { <Time Range Name>
+          0
+          "BB TDY Dec00-Jun01 PM DR=T TR"
+        }
+      }
+    ]
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8007261111" }
+  ]
+  { <Language Name> "E-English" }
+  { <NTS Profile Name> "BB Profile 11" }
+}
+
+{ <NTS Announcement>
+  "040-Node Annc"
+  { <NTS Customer Name> "Best Buy" }
+  "ann16"
+  "Announcement"
+  "ann16"
+  { <NTS Profile Name> "BB Profile 11" }
+  1
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8007271111" }
+  ]
+  { <Language Name> "E-English" }
+  { <NTS Profile Name> "BB Profile 12" }
+}
+
+{ <NTS Destination>
+  { <Country Code> "1" }
+  { <NTS Customer Name> "Best Buy" }
+  "dn50"
+  "Destination"
+  { <NSN> "3037211111" }
+  "dn50"
+  { <NTS Profile Name> "BB Profile 12" }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8007281111" }
+  ]
+  { <Language Name> "E-English" }
+  { <NTS Profile Name> "BB Profile 13" }
+}
+
+{ <NTS Announcement>
+  "040-Node Annc"
+  { <NTS Customer Name> "Best Buy" }
+  "ann17"
+  "Announcement"
+  "ann17"
+  { <NTS Profile Name> "BB Profile 13" }
+  1
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8007291111" }
+  ]
+  { <Language Name> "E-English" }
+  { <NTS Profile Name> "BB Profile 14" }
+}
+
+{ <NTS Destination>
+  { <Country Code> "1" }
+  { <NTS Customer Name> "Best Buy" }
+  "dn51"
+  "Destination"
+  { <NSN> "3027241111" }
+  "dn51"
+  { <NTS Profile Name> "BB Profile 14" }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8006671111" }
+  ]
+  { <Language Name> "A-Spanish" }
+  { <NTS Profile Name> "BB Profile 16" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Best Buy" }
+  "tdr9"
+  "Policy"
+  "tdr9"
+  "TDR Policy"
+  { <NTS Profile Name> "BB Profile 16" }
+  { <TDR Strategy>
+    { <NTS Announcement>
+      "030-TDR Annc"
+      { <NTS Customer Name> "Best Buy" }
+      "ann25"
+      "Announcement"
+      "tdr9"
+      { <NTS Profile Name> "BB Profile 16" }
+      1
+    }
+    null
+    [ <1>
+      { <TDR Selector>
+        { <NTS Policy>
+          { <NTS Customer Name> "Best Buy" }
+          "tdr10"
+          "Policy"
+          "tdr9"
+          "TDR Policy"
+          { <NTS Profile Name> "BB Profile 16" }
+          { <TDR Strategy>
+            { <NTS Announcement>
+              "030-TDR Annc"
+              { <NTS Customer Name> "Best Buy" }
+              "ann26"
+              "Announcement"
+              "tdr10"
+              { <NTS Profile Name> "BB Profile 16" }
+              1
+            }
+            null
+            [ <1>
+              { <TDR Selector>
+                { <NTS Policy>
+                  { <NTS Customer Name> "Best Buy" }
+                  "tdr11"
+                  "Policy"
+                  "tdr10"
+                  "TDR Policy"
+                  { <NTS Profile Name> "BB Profile 16" }
+                  { <TDR Strategy>
+                    { <NTS Announcement>
+                      "030-TDR Annc"
+                      { <NTS Customer Name> "Best Buy" }
+                      "ann27"
+                      "Announcement"
+                      "tdr11"
+                      { <NTS Profile Name> "BB Profile 16" }
+                      1
+                    }
+                    null
+                    [ <1>
+                      { <TDR Selector>
+                        { <NTS Destination>
+                          { <Country Code> "1" }
+                          { <NTS Customer Name> "Best Buy" }
+                          "dn60"
+                          "Destination"
+                          { <NSN> "3037210000" }
+                          "tdr11"
+                          { <NTS Profile Name> "BB Profile 16" }
+                        }
+                        { <Time Range Name>
+                          0
+                          "STD TOD AM TR"
+                        }
+                      }
+                    ]
+                  }
+                }
+                { <Time Range Name>
+                  0
+                  "STD TOD AM TR"
+                }
+              }
+            ]
+          }
+        }
+        { <Time Range Name>
+          0
+          "STD TOD AM TR"
+        }
+      }
+    ]
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8008151111" }
+  ]
+  { <Language Name> "E-English" }
+  { <NTS Profile Name> "BB Profile 17" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Best Buy" }
+  "%cd4"
+  "Policy"
+  "%cd4"
+  "PDR Policy"
+  { <NTS Profile Name> "BB Profile 17" }
+  { <PDR Strategy>
+    null
+    null
+    [ <1>
+      { <PDR Selector>
+        { <NTS Policy>
+          { <NTS Customer Name> "Best Buy" }
+          "%cd5"
+          "Policy"
+          "%cd4"
+          "PDR Policy"
+          { <NTS Profile Name> "BB Profile 17" }
+          { <PDR Strategy>
+            null
+            null
+            [ <1>
+              { <PDR Selector>
+                { <NTS Policy>
+                  { <NTS Customer Name> "Best Buy" }
+                  "%cd6"
+                  "Policy"
+                  "%cd5"
+                  "PDR Policy"
+                  { <NTS Profile Name> "BB Profile 17" }
+                  { <PDR Strategy>
+                    null
+                    null
+                    [ <1>
+                      { <PDR Selector>
+                        { <NTS Destination>
+                          { <Country Code> "1" }
+                          { <NTS Customer Name> "Best Buy" }
+                          "dn61"
+                          "Destination"
+                          { <NSN> "3037210000" }
+                          "%cd6"
+                          { <NTS Profile Name> "BB Profile 17" }
+                        }
+                        100
+                      }
+                    ]
+                  }
+                }
+                100
+              }
+            ]
+          }
+        }
+        100
+      }
+    ]
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Best Buy" }
+  [ <1>
+    { <NSN> "8004091234" }
+  ]
+  { <Language Name> "C-Russian" }
+  { <NTS Profile Name> "BB Profile 18" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Best Buy" }
+  "odr22"
+  "Policy"
+  "odr22"
+  "ODR Policy"
+  { <NTS Profile Name> "BB Profile 18" }
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    { <NTS Announcement>
+      "020-ODR Annc"
+      { <NTS Customer Name> "Best Buy" }
+      "ann28"
+      "Announcement"
+      "odr22"
+      { <NTS Profile Name> "BB Profile 18" }
+      1
+    }
+    null
+    [ <2>
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn62"
+          "Destination"
+          { <NSN> "8342141234" }
+          "odr22"
+          { <NTS Profile Name> "BB Profile 18" }
+        }
+        { <Zone Map Name> "BB Zone Map2" }
+        { <Zone Spec Name>
+          null
+          "Area One"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Best Buy" }
+          "dn63"
+          "Destination"
+          { <NSN> "3027241111" }
+          "odr22"
+          { <NTS Profile Name> "BB Profile 18" }
+        }
+        { <Zone Map Name> "BB Zone Map2" }
+        { <Zone Spec Name>
+          null
+          "Area Two"
+        }
+      }
+    ]
+    { <Zone Map Name> "BB Zone Map2" }
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Sams Club" }
+  [ <1>
+    { <NSN> "8883505555" }
+  ]
+  { <Language Name> "D-Korean" }
+  { <NTS Profile Name> "Sams Profile 1" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Sams Club" }
+  "odr23"
+  "Policy"
+  "odr23"
+  "ODR Policy"
+  { <NTS Profile Name> "Sams Profile 1" }
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    { <NTS Announcement>
+      "020-ODR Annc"
+      { <NTS Customer Name> "Sams Club" }
+      "ann29"
+      "Announcement"
+      "odr23"
+      { <NTS Profile Name> "Sams Profile 1" }
+      1
+    }
+    null
+    [ <4>
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn65"
+          "Destination"
+          { <NSN> "3027241111" }
+          "odr23"
+          { <NTS Profile Name> "Sams Profile 1" }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "South"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn64"
+          "Destination"
+          { <NSN> "8322141111" }
+          "odr23"
+          { <NTS Profile Name> "Sams Profile 1" }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "North"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn66"
+          "Destination"
+          { <NSN> "30377212222" }
+          "odr23"
+          { <NTS Profile Name> "Sams Profile 1" }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "East"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn67"
+          "Destination"
+          { <NSN> "3037213333" }
+          "odr23"
+          { <NTS Profile Name> "Sams Profile 1" }
+        }
+        { <Zone Map Name> "ATT Zone Map" }
+        { <Zone Spec Name>
+          null
+          "West"
+        }
+      }
+    ]
+    { <Zone Map Name> "ATT Zone Map" }
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Sams Club" }
+  [ <1>
+    { <NSN> "8006821111" }
+  ]
+  { <Language Name> "B-German" }
+  { <NTS Profile Name> "Sams Profile 2" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Sams Club" }
+  "%cd7"
+  "Policy"
+  "%cd7"
+  "PDR Policy"
+  { <NTS Profile Name> "Sams Profile 2" }
+  { <PDR Strategy>
+    null
+    null
+    [ <5>
+      { <PDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn68"
+          "Destination"
+          { <NSN> "3037210000" }
+          "%cd7"
+          { <NTS Profile Name> "Sams Profile 2" }
+        }
+        10
+      }
+      { <PDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn69"
+          "Destination"
+          { <NSN> "3037211111" }
+          "%cd7"
+          { <NTS Profile Name> "Sams Profile 2" }
+        }
+        13
+      }
+      { <PDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn70"
+          "Destination"
+          { <NSN> "3037212222" }
+          "%cd7"
+          { <NTS Profile Name> "Sams Profile 2" }
+        }
+        15
+      }
+      { <PDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn71"
+          "Destination"
+          { <NSN> "3037213333" }
+          "%cd7"
+          { <NTS Profile Name> "Sams Profile 2" }
+        }
+        27
+      }
+      { <PDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn72"
+          "Destination"
+          { <NSN> "3037214444" }
+          "%cd7"
+          { <NTS Profile Name> "Sams Profile 2" }
+        }
+        35
+      }
+    ]
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Sams Club" }
+  [ <1>
+    { <NSN> "8006822222" }
+  ]
+  { <Language Name> "B-German" }
+  { <NTS Profile Name> "Sams Profile 3" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Sams Club" }
+  "%cd8"
+  "Policy"
+  "%cd8"
+  "PDR Policy"
+  { <NTS Profile Name> "Sams Profile 3" }
+  { <PDR Strategy>
+    null
+    null
+    [ <5>
+      { <PDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn73"
+          "Destination"
+          { <NSN> "3027240000" }
+          "%cd8"
+          { <NTS Profile Name> "Sams Profile 3" }
+        }
+        10
+      }
+      { <PDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn74"
+          "Destination"
+          { <NSN> "3027241111" }
+          "%cd8"
+          { <NTS Profile Name> "Sams Profile 3" }
+        }
+        13
+      }
+      { <PDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn75"
+          "Destination"
+          { <NSN> "3027242222" }
+          "%cd8"
+          { <NTS Profile Name> "Sams Profile 3" }
+        }
+        15
+      }
+      { <PDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn76"
+          "Destination"
+          { <NSN> "3027243333" }
+          "%cd8"
+          { <NTS Profile Name> "Sams Profile 3" }
+        }
+        27
+      }
+      { <PDR Selector>
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn77"
+          "Destination"
+          { <NSN> "3027244444" }
+          "%cd8"
+          { <NTS Profile Name> "Sams Profile 3" }
+        }
+        35
+      }
+    ]
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Sams Club" }
+  [ <1>
+    { <NSN> "8009990000" }
+  ]
+  { <Language Name> "C-Russian" }
+  { <NTS Profile Name> "Sams Profile 4" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Sams Club" }
+  "odr24"
+  "Policy"
+  "odr24"
+  "ODR Policy"
+  { <NTS Profile Name> "Sams Profile 4" }
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    { <NTS Announcement>
+      "020-ODR Annc"
+      { <NTS Customer Name> "Sams Club" }
+      "ann30"
+      "Announcement"
+      "odr24"
+      { <NTS Profile Name> "Sams Profile 4" }
+      1
+    }
+    null
+    [ <4>
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn78"
+          "Destination"
+          { <NSN> "3037210000" }
+          "odr24"
+          { <NTS Profile Name> "Sams Profile 4" }
+        }
+        { <Zone Map Name> "Sams Zone Map1" }
+        { <Zone Spec Name>
+          null
+          "Province 1"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn79"
+          "Destination"
+          { <NSN> "3027241111" }
+          "odr24"
+          { <NTS Profile Name> "Sams Profile 4" }
+        }
+        { <Zone Map Name> "Sams Zone Map1" }
+        { <Zone Spec Name>
+          null
+          "Province 2"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn80"
+          "Destination"
+          { <NSN> "3037232222" }
+          "odr24"
+          { <NTS Profile Name> "Sams Profile 4" }
+        }
+        { <Zone Map Name> "Sams Zone Map1" }
+        { <Zone Spec Name>
+          null
+          "Province 3"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn81"
+          "Destination"
+          { <NSN> "3027263333" }
+          "odr24"
+          { <NTS Profile Name> "Sams Profile 4" }
+        }
+        { <Zone Map Name> "Sams Zone Map1" }
+        { <Zone Spec Name>
+          null
+          "Province 4"
+        }
+      }
+    ]
+    { <Zone Map Name> "Sams Zone Map1" }
+  }
+}
+
+{ <NTS Profile Configuration>
+  { <Country Name> "United States" }
+  { <NTS Customer Name> "Sams Club" }
+  [ <1>
+    { <NSN> "8007221234" }
+  ]
+  { <Language Name> "C-Russian" }
+  { <NTS Profile Name> "Sams Profile 5" }
+}
+
+{ <NTS Policy>
+  { <NTS Customer Name> "Sams Club" }
+  "odr25"
+  "Policy"
+  "odr25"
+  "ODR Policy"
+  { <NTS Profile Name> "Sams Profile 5" }
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    { <NTS Announcement>
+      "020-ODR Annc"
+      { <NTS Customer Name> "Sams Club" }
+      "ann31"
+      "Announcement"
+      "odr25"
+      { <NTS Profile Name> "Sams Profile 5" }
+      1
+    }
+    null
+    [ <4>
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn82"
+          "Destination"
+          { <NSN> "3038210000" }
+          "odr25"
+          { <NTS Profile Name> "Sams Profile 5" }
+        }
+        { <Zone Map Name> "Sams Zone Map1" }
+        { <Zone Spec Name>
+          null
+          "Province 1"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn83"
+          "Destination"
+          { <NSN> "3028241111" }
+          "odr25"
+          { <NTS Profile Name> "Sams Profile 5" }
+        }
+        { <Zone Map Name> "Sams Zone Map1" }
+        { <Zone Spec Name>
+          null
+          "Province 2"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn84"
+          "Destination"
+          { <NSN> "3039232222" }
+          "odr25"
+          { <NTS Profile Name> "Sams Profile 5" }
+        }
+        { <Zone Map Name> "Sams Zone Map1" }
+        { <Zone Spec Name>
+          null
+          "Province 3"
+        }
+      }
+      { <ODR Selector>
+        { <Country Name> "United States" }
+        { <NTS Destination>
+          { <Country Code> "1" }
+          { <NTS Customer Name> "Sams Club" }
+          "dn85"
+          "Destination"
+          { <NSN> "3029263333" }
+          "odr25"
+          { <NTS Profile Name> "Sams Profile 5" }
+        }
+        { <Zone Map Name> "Sams Zone Map1" }
+        { <Zone Spec Name>
+          null
+          "Province 4"
+        }
+      }
+    ]
+    { <Zone Map Name> "Sams Zone Map1" }
+  }
+}

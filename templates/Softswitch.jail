@@ -1,0 +1,24 @@
+(foreach $i (fetch def-metable)
+(
+   (app "$i[0]" add (join , "$i[1]" null)
+      
+      (build <Managed Element>
+      ( 
+         (if (equals null $i[2])  
+            null
+            (build <NEAcctMgr> 
+            ( 
+               "$i[2]"
+            ))
+         )
+         $i[3]
+         "$i[4]"
+         "$i[5]"
+         $i[6]
+         (build <NETypes> 
+         (
+            "$i[7]"
+         ))
+      ))
+   )
+))

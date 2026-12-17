@@ -1,0 +1,39 @@
+(define xlastrategy ($id $default $stype)
+
+   (if (equals $stype ODRStrategy)
+       (build <ODR Strategy>
+       (
+          (build <Country Name>( "#country" ))
+          (if (equals "$default" "")
+              null
+              (apply logicnode (1st (select ntslogicnode (6) $default)))
+          )
+          null
+          (apply odrselector ($id) )
+       ))
+
+       (if (equals $stype TDRStrategy)
+           (build <TDR Strategy>
+           (
+              (if (equals "$default" "")
+                  null
+                  (apply logicnode (1st (select ntslogicnode (6) $default)))
+              )
+              null
+              (apply tdrselector ($id))
+           ))
+        
+           (if (equals $stype PDRStrategy)
+               (build <PDR Strategy>
+               (
+                  (if (equals "$default" "")
+                      null
+                      (apply logicnode (1st (select ntslogicnode (6) $default)))
+                  )
+                  null
+                  (apply pdrselector ($id))
+               ))
+           )
+       )
+   )
+)

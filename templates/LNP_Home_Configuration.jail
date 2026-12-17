@@ -1,0 +1,15 @@
+(app "LNP Home Configuration" add null,null
+
+   (foreach $row (fetch lnphome)
+   (
+      (build <LNP Home Configuration>
+      (
+        "$row[0]"
+        (build <Routing Number>
+        (
+          "$row[1]"
+         ))
+      ))
+   ))
+)
+

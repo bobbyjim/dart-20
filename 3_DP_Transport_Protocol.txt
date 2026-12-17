@@ -1,0 +1,74 @@
+
+@APP "Dial Plan Data"
+@OP  add
+@CTX null,null
+
+{ <Dial Plan Data> "ANSI_ISUP_dp"
+   { <Dial Plan Schema Data> "North_American" } }
+{ <Dial Plan Data> "Spanish_ISUP_dp"
+   { <Dial Plan Schema Data> "Spanish" } }
+{ <Dial Plan Data> "ETSI_dp"
+   { <Dial Plan Schema Data> "SimpleETSI" } }
+   
+
+
+@APP "Transport Configuration"
+@OP  add
+
+@CTX "GPS","GPSA"
+{ <Transport Configuration> 10000  "TID_UDP_GPSGPSA" 
+   { <TransportLayerType> "UDP" } }
+
+@CTX "GPS","GPSB"
+{ <Transport Configuration> 10000  "TID_UDP_GPSGPSB" 
+   { <TransportLayerType> "UDP" } }
+
+
+ 
+@APP "Protocol Configuration"
+@OP  add
+
+@CTX "GPS","GPSA"
+{ <Protocol Configuration> "GPSA_Protocol" 5203
+   [ <9>
+    { <GatewayProtocolParameter> "beat" 2 5 }
+
+    { <GatewayProtocolParameter> "crcx" 2 5 }
+
+    { <GatewayProtocolParameter> "dlcx" 2 5 }
+
+    { <GatewayProtocolParameter> "mdcx" 2 5 }
+
+    { <GatewayProtocolParameter> "ninf" 2 5 }
+
+    { <GatewayProtocolParameter> "ntfy" 2 5 }
+
+    { <GatewayProtocolParameter> "rinf" 2 5 }
+
+    { <GatewayProtocolParameter> "rqnt" 2 5 }
+
+    { <GatewayProtocolParameter> "strt" null 5 }
+  ]   "TID_UDP_GPSGPSA"  "ASPEN v2.07" }
+
+@CTX "GPS","GPSB"
+{ <Protocol Configuration> "GPSB_Protocol" 8400
+   [ <9>
+    { <GatewayProtocolParameter> "beat" 2 5 }
+
+    { <GatewayProtocolParameter> "crcx" 2 5 }
+
+    { <GatewayProtocolParameter> "dlcx" 2 5 }
+
+    { <GatewayProtocolParameter> "mdcx" 2 5 }
+
+    { <GatewayProtocolParameter> "ninf" 2 5 }
+
+    { <GatewayProtocolParameter> "ntfy" 2 5 }
+
+    { <GatewayProtocolParameter> "rinf" 2 5 }
+
+    { <GatewayProtocolParameter> "rqnt" 2 5 }
+
+    { <GatewayProtocolParameter> "strt" null 5 }
+  ]   "TID_UDP_GPSGPSB"  "ASPEN v2.07" }
+

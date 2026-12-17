@@ -1,0 +1,7 @@
+(app Host add null,null
+
+   (foreach $i (fetch def-hosts)
+   (
+      (build <Host>( "$i[0]" "$i[1]" ))
+   ))
+)

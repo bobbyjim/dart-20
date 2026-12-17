@@ -1,0 +1,25 @@
+TABLE doc-iss
+t1|t2|t3|t4|t5|t6|Protocol Name|t7|bool|num|
+TABLE def-iss
+2000|4000|30000|1000|240000|1500|ISUP.ANSI.GR394|20000|false|0|
+TABLE doc-ss7pathset
+SS7 Gateway|?|Port|Site|MGC|
+TABLE def-ss7pathset
+GPS_SS7GW|-1|15042|GPS|GPSA|
+GPS_SS7GW|-1|15043|GPS|GPSB|
+TABLE doc-ss7gateway
+SS7 Gateway|Address|Instance?|Port|
+TABLE def-ss7gateway
+GPS_SS7GW|47.104.27.16|1|2905|
+GPS_SS7GW|47.104.27.17|2|2905|
+TABLE doc-gateway
+Media Gateway|IP Address|Port A|Port B|Variant|Site|MGC|Another Port?|
+TABLE def-gateway
+GPSA_MGW|47.104.27.70|9900|9901|G711|GPS|GPSA|8840|
+GPSB_MGW|47.104.28.70|9901|9900|G711|GPS|GPSB|8840|
+TABLE doc-preferences
+Language|Country|Variant|Dial plan|
+TABLE def-preferences
+E-English|United States|ANSI|ANSI_ISUP_dp|
+TABLE def-selection-policy
+ASEQ|DSEQ|MIDL|LIDL|

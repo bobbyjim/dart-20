@@ -1,0 +1,14 @@
+(app "Zone By Facility Configuration" add null,null
+
+   (foreach $row (select zonebyfacility 1 0 zonespec 2 0 zonemap)
+   (
+      (build <Zone By Facility Configuration>
+      (
+         (build <Facility Profile Name>( "$row[0]" ))
+         (build <Country Name>( "$row[9]" ))
+         (build <Zone Map Name>( "$row[8]" ))
+         
+         "$row[4]"
+      ))
+   ))
+)

@@ -1,0 +1,14 @@
+(app (q (ISDN Signalling Gateway Configuration)) add -
+
+  (foreach $row (fetch def-gateway)
+   (
+      (context (index $row 5) (index $row 6))
+      (build <ISDN Signalling Gateway Configuration> 
+      (
+        (index $row 2)
+        (q (index $row 1))
+        (index $row 3)
+        (q (index $row 0))
+      ))  
+   ))
+)

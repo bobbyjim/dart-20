@@ -1,0 +1,22 @@
+(define ntspolicy ($logicnode $policy $xlastrat)
+
+   (build <NTS Policy>
+   (
+      (build <NTS Customer Name>( "#customer" ))
+      
+      (define $node   (1st (select ntslogicnode (0) $logicnode)))
+      (define $parent (1st (select ntslogicnode (0) $node[4])))
+      
+      "$node[2]"
+      "Policy"
+      "$parent[2]"
+      "$policy"
+      
+      (build <NTS Profile Name>( "#profile" ))
+      
+      (apply xlastrategy 
+      (
+         1st (select xlastrategy (0) $xlastrat)
+      ))
+   ))
+)

@@ -1,0 +1,12 @@
+(app "Tone/Announcement Profile Configuration" add null,null
+
+   (foreach $row (fetch treatmentcode)
+   (
+      (build <Tone/Announcement Profile Configuration>
+      (
+         null
+         "$row[1]"
+         "$row[0]"
+      ))
+   ))
+)

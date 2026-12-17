@@ -1,0 +1,22 @@
+(app "GT Routeset Configuration" add -
+
+   (foreach $row (fetch ss7pathset)
+   (
+      (context $row[3] $row[4])
+      (build <GT Routeset Configuration>
+      (
+         (qjoin \ $row[4] _SCP )
+         (build <GT Routeset Local SSP>
+         (
+            (qjoin \ $row[4] _LSSP )
+            null
+         ))
+         (build <GT Routeset Remote STP>
+         (
+            "INET_SCP"
+            null
+         ))
+         (build <SS7 Gateway>( "$row[0]" ))
+      ))
+   ))
+)        

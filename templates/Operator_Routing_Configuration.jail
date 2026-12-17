@@ -1,0 +1,28 @@
+(app "Operator Routing Configuration" add null,null
+    
+   (apply Operator_Routing_Strategy.jail)
+   
+   (build dart-map (fetch stdzonemap))
+   (build dart-map (fetch customzonemap))
+   
+   (foreach $row (fetch oproutingprofile)
+   (
+      (build <Operator Routing Configuration>
+      (
+         "$row[2]"
+         (build <BaseSPP Name EDO>( "$row[1]" ))
+         "$row[0]"
+      
+         (apply oproutingstrategy ($row[4]))
+                  
+         (build <E164Address EDO>
+         (
+            (define $addr (1st (select e164address (0) $row[3])))
+            (build <Country Code>( "$addr[1]" ))
+            $addr[3]
+            $addr[4]
+            (build <NSN>( "$addr[2]" ))
+         ))
+      ))
+   ))
+)

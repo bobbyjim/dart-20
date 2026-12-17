@@ -1,0 +1,17 @@
+(app "Zone By CLI Range Configuration" add null,null
+
+   (foreach $row (select zonebyclirange 1 0 zonespec 2 0 zonemap)
+   (
+   
+      (build <Zone By CLI Range Configuration>
+      (
+         "$row[0]"
+          
+         (build <Country Name> ( "$row[8]" ))
+         (build <Zone Map Name>( "$row[7]" ))
+            
+         "$row[3]"
+      ))
+
+   ))
+)

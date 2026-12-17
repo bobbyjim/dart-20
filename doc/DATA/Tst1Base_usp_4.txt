@@ -1,0 +1,231 @@
+<!======================================================================>
+<! Tst1Base_usp_4.txt - Universal Signaling Point (USP) Datafill 
+<!   
+<! Author:  Christine Torres (hern) 
+<! Release: CS3K 3.0 (Mgc 2.0/2.1)
+<! Lab:     TST1                   
+<!======================================================================>
+<! Date         | Update Author         | Reason Comments    
+<!======================================================================>
+<! 19 Feb 01    | hern                  | creation          
+<! 16 Apr 01    | taharms               | updated Comments, etc. 
+<! 23 Apr 01    | taharms               | addded Subsystem CLLI datafill
+<! 25 May 01	| taharms   		| updated ME names to less than 8 chars
+<! 30 May 01	| taharms   		| updated ME names to less than 6 chars
+<! 30 May 01	| taharms		| updated site/mgc North/Dallas datafill
+<!======================================================================>
+
+<!======================================================================>
+<!
+<! Application Name: SS7 Pathset Configuration
+<!
+<! null | pathset info				
+<! 1. Local Port 				
+<! 2. "Pathset to Gateway"			
+<! 3. "Protocol ID"				
+<! 4. "Protocol Version"			
+<! 5. "Transport" (SCTP)			
+<!======================================================================>
+<! 1. Interface ID 				
+<! 2. "Pathset to Gateway"			
+<! 3. Path ID					
+<!======================================================================>
+
+<!====================================>
+<! Tst1 USP Pathset TST1_USP - Austin
+<!====================================>
+
+ @APP "SS7 Pathset Configuration"
+ @OP add
+ @CTX "South", "Aus" 
+ 
+ { <SS7 Pathset Configuration>
+   null
+   { <SS7 Pathset EDO Data>
+     15044
+     { <SS7 Pathset ADO Data> "TST1_USP" }
+     "M3UA"
+     "Version1"
+     "SCTP"
+   }
+ }
+ 
+ { <SS7 Pathset Configuration>
+   { <SS7 Path EDO Data>
+     { <SS7 Path Interface ID ADO Data>
+       1
+       "TST1_USP"
+     }
+     0
+   }
+   null
+ }
+ 
+ { <SS7 Pathset Configuration>
+   { <SS7 Path EDO Data>
+     { <SS7 Path Interface ID ADO Data>
+       2
+       "TST1_USP"
+     }
+     1
+   }
+   null
+ }
+ 
+ <!====================================>
+ <! Tst1 USP Pathset TST1_USP - Houstn
+ <!====================================>
+ 
+ @APP "SS7 Pathset Configuration"
+ @OP add
+ @CTX "South", "Hou" 
+ 
+ { <SS7 Pathset Configuration>
+   null
+   { <SS7 Pathset EDO Data>
+     15045
+     { <SS7 Pathset ADO Data> "TST1_USP" }
+     "M3UA"
+     "Version1"
+     "SCTP"
+   }
+ }
+ 
+ { <SS7 Pathset Configuration>
+   { <SS7 Path EDO Data>
+     { <SS7 Path Interface ID ADO Data>
+       1
+       "TST1_USP"
+     }
+     0
+   }
+   null
+ }
+ 
+ { <SS7 Pathset Configuration>
+   { <SS7 Path EDO Data>
+     { <SS7 Path Interface ID ADO Data>
+       2
+       "TST1_USP"
+     }
+     1
+   }
+   null
+ }
+ 
+<!====================================>
+<! Tst1 USP Pathset TST1_USP - Dallas
+<!====================================>
+
+@APP "SS7 Pathset Configuration"
+@OP add
+@CTX "North", "Dal" 
+
+{ <SS7 Pathset Configuration>
+  null
+  { <SS7 Pathset EDO Data>
+    15046
+    { <SS7 Pathset ADO Data> "TST1_USP" }
+    "M3UA"
+    "Version1"
+    "SCTP"
+  }
+}
+   
+{ <SS7 Pathset Configuration>
+  { <SS7 Path EDO Data>
+    { <SS7 Path Interface ID ADO Data>
+      1
+      "TST1_USP"
+    }
+    0
+  }
+  null
+}
+   
+{ <SS7 Pathset Configuration>
+  { <SS7 Path EDO Data>
+    { <SS7 Path Interface ID ADO Data>
+      2
+      "TST1_USP"
+    }
+    1
+  }
+  null
+} 
+
+<!======================================================================>
+<!
+<! Application Name: SS7 Routeset Configuration
+<!
+<! 1. "Local SSP"  [from Local SSP]			
+<! null?						
+<! 2. "Remote SSP" [from Remote SSP]			
+<! null?						
+<! 3. "Routeset Name"  RS_TTFTEST(1/2)			
+<! 4. "SS7 Gateway" [from SS7 Gateway Configuration]	
+<!							
+<!======================================================================>
+
+<!====================================>
+<! South Austin Routeset TTF_AUS_RS
+<!====================================>
+ 
+@APP "SS7 Routeset Configuration"
+@OP add
+@CTX "South", "Aus" 
+ 
+{ <SS7 Routeset Configuration>
+  { <Routeset LSSP>
+    "AUS_LSSP"
+    null
+  }
+  { <Routeset RSSP>
+    "TTF_AUS_RSSP"
+    null
+  }
+  "TTF_AUS_RS"
+  { <SS7 Gateway> "TST1_USP" }
+}
+ 
+<!====================================>
+<! South Houstn Routeset TTF_HOU_RS
+<!====================================>
+
+@APP "SS7 Routeset Configuration"
+@OP add
+@CTX "South", "Hou" 
+ 
+{ <SS7 Routeset Configuration>
+  { <Routeset LSSP>
+    "HOU_LSSP"
+    null
+  }
+  { <Routeset RSSP>
+    "TTF_HOU_RSSP"
+    null
+  }
+  "TTF_HOU_RS"
+  { <SS7 Gateway> "TST1_USP" }
+}
+
+<!====================================>
+<! North Dallas Routeset TTF_DAL_RS
+<!====================================>
+
+@APP "SS7 Routeset Configuration"
+@OP add
+@CTX "North", "Dal" 
+  
+{ <SS7 Routeset Configuration>
+  { <Routeset LSSP>
+    "DAL_LSSP"
+    null
+  }
+  { <Routeset RSSP>
+    "TTF_DAL_RSSP"
+    null
+  }
+  "TTF_DAL_RS"
+  { <SS7 Gateway> "TST1_USP" }
+}

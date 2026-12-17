@@ -1,0 +1,42 @@
+(foreach $row (fetch todrange)
+(
+   (define $i (dec(index $row 0)))
+   (define $customer (q(2nd (index $darttr $i))))
+   (define $desc (index $tr $i))
+      
+   (define $type (index (index $darttr $i) 2))
+      
+   (define $body
+   (
+      (q(index $tr $i 3))
+      (converttime $row[2])
+      (converttime $row[1])
+      (build <Time Range Name>
+      (
+         0
+         (q(index $tr $i 1))               
+      ))
+      "TODRange"
+      (q(index $tr $i 2))
+   ))  
+   
+   (if (equals $type standard)
+       (app "Time Range Configuration" add null,null
+       
+          (build <Time Range Configuration>
+          (
+             (build <Service Provider Profile Name>( $customer ))
+             (build <TOD Range> $body )
+          ))   
+       )
+       
+       (app "NTS Custom Time Range Configuration" add null,null
+       
+          (build <NTS Custom Time Range Configuration>
+          (
+             (build <NTS Customer Name>( $customer ))
+             (build <TOD Range> $body )
+          ))
+       )
+   )
+))

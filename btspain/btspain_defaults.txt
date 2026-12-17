@@ -1,0 +1,104 @@
+TABLE doc-hosts
+IP Address|Host Name|Tst4|
+TABLE def-hosts
+47.104.27.32|mgt-cpves076|
+47.104.27.32|sig-cpves076|
+47.104.27.34|mgt-cpves078|
+47.104.27.34|sig-cpves078|
+47.104.28.36|mgt-bpves023|
+47.104.28.36|sig-bpves023|
+47.104.28.38|mgt-bpves025|
+47.104.28.38|sig-bpves025|
+TABLE def-tst1
+47.104.27.46|mgt-bpves102|
+47.104.27.46|sig-bpves102|
+47.104.27.47|mgt-bpves103|
+47.104.27.47|sig-bpves103|
+47.104.27.48|mgt-bpves104|
+47.104.27.48|sig-bpves104|
+47.104.27.49|mgt-bpves105|
+47.104.27.49|sig-bpves105|
+TABLE doc-loads
+ME File Name|ME Load Name|ME JAR file name|
+TABLE def-loads
+am.jar|am_load|am.jar|
+fpm.jar|fpm_load|fpm.jar|
+ss.jar|ss_load|ss.jar|
+TABLE doc-dp
+Dial Plan Name|Dial Plan Description|
+TABLE def-dp
+ANSI_ISUP_dp|North_American|
+Spanish_ISUP_dp|Spanish|
+ETSI_dp|SimpleETSI|
+TABLE doc-iss
+t1|t2|t3|t4|t5|t6|Protocol Name|t7|bool|num|
+TABLE def-iss
+2000|4000|30000|1000|240000|1500|ISUP.ETSI.V1|20000|false|0|
+TABLE doc-metable
+ME Type|Site|AM|Mgt Port|ME Name|Short Name|Sig Port|type|
+TABLE def-metable
+Fault Performance Manager|RM1|null|29100|FPM_RM1|FPRM1|29125|flt-perfmgr|
+Fault Performance Manager|BA2|null|29100|FPM_BA2|FPBA2|29125|flt-perfmgr|
+Accounting Manager|RM1|null|39100|AM_RM1|AMRM1|39125|acctmgr|
+Accounting Manager|BA2|null|39100|AM_BA2|AMBA2|39125|acctmgr|
+Softswitch|RM1|AM_RM1|49100|RM1001|RM1001|49125|softswitch|
+Softswitch|RM1|AM_RM1|49200|RM1002|RM1002|49225|softswitch|
+Softswitch|BA2|AM_BA2|49100|BA2001|BA2001|49125|softswitch|
+Softswitch|BA2|AM_BA2|49200|BA2002|BA2002|49225|softswitch|
+TABLE doc-instance
+Site|Name|Number|ME Load name|Management host|Signalling host|
+TABLE def-instance
+RM1|AM_RM1|0|am_load|mgt-cpves078|sig-cpves078|
+BA2|AM_BA2|0|am_load|mgt-cpves078|sig-cpves078|
+RM1|FPM_RM1|0|fpm_load|mgt-cpves076|sig-cpves076|
+BA2|FPM_BA2|0|fpm_load|mgt-cpves076|sig-cpves076|
+RM1|RM1001|0|ss_load|mgt-bpves025|sig-bpves025|
+RM1|RM1001|1|ss_load|mgt-bpves025|sig-bpves025|
+RM1|RM1002|0|ss_load|mgt-bpves025|sig-bpves025|
+RM1|RM1002|1|ss_load|mgt-bpves025|sig-bpves025|
+BA2|BA2001|0|ss_load|mgt-bpves025|sig-bpves025|
+BA2|BA2001|1|ss_load|mgt-bpves025|sig-bpves025|
+BA2|BA2002|0|ss_load|mgt-bpves025|sig-bpves025|
+BA2|BA2002|1|ss_load|mgt-bpves025|sig-bpves025|
+TABLE doc-ss7pathset
+SS7 Gateway|?|Port|Site|MGC|
+TABLE def-ss7pathset
+GPS_SS7GW|-1|15042|RM1|RM1001|
+GPS_SS7GW|-1|15043|RM1|RM1002|
+GPS_SS7GW|-1|15044|BA2|BA2001|
+GPS_SS7GW|-1|15045|BA2|BA2002|
+TABLE doc-ss7gateway
+SS7 Gateway|Address|Instance?|Port|
+TABLE def-ss7gateway
+GPS_SS7GW|47.104.27.16|1|2905|
+GPS_SS7GW|47.104.27.17|2|2905|
+TABLE doc-transport
+Buffer Size|Protocol|
+TABLE def-transport
+10000|UDP|
+TABLE doc-protocol
+Name|Port?|beat|x|y|crcx|x|y|dlcx|x|y|mdcx|x|y|ninf|x|y|ntfy|x|y|rinf|x|y|rqnt|x|y|strt|null|x|Protocol|Site|MGC|
+TABLE def-protocol
+RM1_Protocol|5203|beat|2|5|crcx|2|5|dlcx|2|5|mdcx|2|5|ninf|2|5|ntfy|2|5|rinf|2|5|rqnt|2|5|strt|null|5|ASPEN v2.07|RM1|RM1001|
+RM1_Protocol|5203|beat|2|5|crcx|2|5|dlcx|2|5|mdcx|2|5|ninf|2|5|ntfy|2|5|rinf|2|5|rqnt|2|5|strt|null|5|ASPEN v2.07|RM1|RM1002|
+BA2_Protocol|8400|beat|2|5|crcx|2|5|dlcx|2|5|mdcx|2|5|ninf|2|5|ntfy|2|5|rinf|2|5|rqnt|2|5|strt|null|5|ASPEN v2.07|BA1|BA2001|
+BA2_Protocol|8400|beat|2|5|crcx|2|5|dlcx|2|5|mdcx|2|5|ninf|2|5|ntfy|2|5|rinf|2|5|rqnt|2|5|strt|null|5|ASPEN v2.07|BA1|BA2002|
+TABLE doc-gateway
+Media Gateway|IP Address|Port A|Port B|Variant|Site|MGC|Another Port?|
+TABLE def-gateway
+RM1A_MGW|47.104.27.70|9900|9901|G711|RM1|RM1001|8840|
+RM1B_MGW|47.104.28.70|9901|9900|G711|RM1|RM1002|8840|
+BA1A_MGW|47.104.27.70|9900|9901|G711|BA2|BA2001|8840|
+BA1B_MGW|47.104.28.70|9901|9900|G711|BA2|BA2002|8840|
+TABLE doc-preferences
+Language|Country|Variant|Dial plan|
+TABLE def-preferences
+E-English|United States|ISUP.ETSI.V1|ETSI_dp|
+TABLE def-selection-policy
+ASEQ|DSEQ|MIDL|LIDL|
+TABLE doc-network-service-provider
+Svc Provider Table Name|Svc Provider Column Number|
+TABLE def-network-service-provider
+dart-spp-table|0|
+TABLE default
+RemoteSTPPointCode|27-30-21|

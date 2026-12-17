@@ -1,0 +1,2084 @@
+<!======================================================================>
+<! Tst1Base_napri_trks_6.txt - PRI  
+<!   
+<! Author:  Christine Torres (hern) 
+<! Release: CS3K 3.0 (Mgc 2.0/2.1)
+<! Lab:     TST1                   
+<!======================================================================>
+<! Date         | Update Author         | Reason Comments    
+<!======================================================================>
+<! 02 May 01    | hern                  | creation
+<! 10 May 01	| hern			| Updates to B-Channel Configuration
+<! 20 May 01	| hern			| Updated Trunk Group Configuration
+<!					| CNIS data to include boolean for Redirecting #
+<! 25 May 01	| hern			| Updated ME names
+<! 30 May 01	| taharms   		| updated ME names to less than 6 chars
+<! 01 Jun 01	| hern			| added CVXPRI842 B-Channel
+<! 04 Jun 01	| hern			| Updated Timer Profile
+<! 04 Jun 01	| hern			| Moved Timer Profile to net1 file
+<!		|			| moved CLLI to netclli5 file
+<!		|			| and updated D-Channel datafill
+<!======================================================================>
+
+@APP "Timer Profile Configuration"
+  @OP add
+  @CTX null, null
+  
+
+  { <Timer Profile Configuration>
+    { <NI2 Timer Profile Data>
+      300
+      300
+      30
+      10
+      10
+      60
+      "ANSI PRI"
+      3600
+      4
+      100
+      120
+      4
+      3
+      4
+      "ANSI_PRI_timer_prof"
+    }
+}
+
+<!~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~>
+<! Austin PRI CVX definitions
+<!~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~>
+
+@APP "Trunk Group CLLI Configuration"
+@OP add
+@CTX null, null
+<!====================================>
+<! Site South MGC Austin CVXPRI820
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI820"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI822
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI822"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI824
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI824"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI826
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI826"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI828
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI828"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI830
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI830"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI832
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI832"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI834
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI834"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI836
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI836"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI838
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI838"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI840
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI840"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI842
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI842"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+  <!=============================================>
+  <!						>
+  <! ISDN Signalling Gateway Configuration	>
+  <! 1.  Local Port				>
+  <! 2.  "Remote Host"				>
+  <! 3.  Remote Port				>
+  <! 4.  "SG Name"				>
+  <!						>
+  <!=============================================>
+ 
+ @APP "ISDN Signalling Gateway Configuration"
+ @OP add
+ @CTX "South", "Aus"
+ 
+ { <ISDN Signalling Gateway Configuration>
+   9900
+   "47.104.27.70"
+   9900
+   "AUS_SG1"
+ }
+
+
+ <!=============================================>
+ <!						>
+ <! ISDN D-Channel Configuration		>
+ <! 1.  "D-Channel Name"			>
+ <! 2.  "Endpoint"				>
+ <! 3.  "SG Name"				>
+ <!						>
+ <! D-Channels defined as 24th			>
+ <! member to line up with CVX			>
+ <!						>
+ <!=============================================>
+
+
+@APP "ISDN D-Channel Configuration"
+@OP add
+@CTX "South", "Aus"
+
+{ <ISDN D-Channel Configuration>
+  "DCH1"
+  "AUS_CVX1.DS3_1.7.24"
+  { <ISDN SG-Ext Data> "AUS_SG1" }
+}
+
+{ <ISDN D-Channel Configuration>
+  "DCH2"
+  "AUS_CVX1.DS3_1.8.24"
+  { <ISDN SG-Ext Data> "AUS_SG1" }
+}
+
+{ <ISDN D-Channel Configuration>
+  "DCH3"
+  "AUS_CVX1.DS3_1.9.24"
+  { <ISDN SG-Ext Data> "AUS_SG1" }
+}
+
+
+ <!=============================================>
+ <!						>
+ <! PRI Service Profile Configuration		>
+ <! 1.  Error Threshold: Invalid Msg Count	>
+ <!		Default: 8			>
+ <! 2.  Error Threshold: Non Call Error Count	>	
+ <!		Default: 40			>
+ <! 3.  "Protocol" ANSI PRI			>
+ <! 4.  "Service Profile Name"			>
+ <!						>
+ <!=============================================>
+
+@APP "PRI Service Profile Configuration"
+@OP add
+@CTX "South", "Aus"
+
+{ <PRI Service Profile Configuration>
+  { <NI2 Service Profile DB Data>
+    { <Error Threshold Data>
+      8
+      40
+    }
+    { <Protocol DB Data> "ANSI PRI" }
+    "ANSI PRI"
+    "NI2ServiceProfile1"
+  }
+}
+
+{ <PRI Service Profile Configuration>
+  { <NI2 Service Profile DB Data>
+    { <Error Threshold Data>
+      8
+      40
+    }
+    { <Protocol DB Data> "ANSI PRI" }
+    "ANSI PRI"
+    "NI2ServiceProfile2"
+  }
+}
+
+{ <PRI Service Profile Configuration>
+  { <NI2 Service Profile DB Data>
+    { <Error Threshold Data>
+      8
+      40
+    }
+    { <Protocol DB Data> "ANSI PRI" }
+    "ANSI PRI"
+    "NI2ServiceProfile3"
+  }
+}
+
+ <!=============================================>
+ <!						>
+ <! PRI Circuit Group Configuration		>
+ <! 1.  "Circuit Group Name"			>
+ <! 2.  "D-Channel Name"			>
+ <! 3.  Mode 					>
+ <!	Default: Network			>
+ <! 4.  "Protocol" ANSI PRI			>
+ <! 5.  "Service Profile Name"			>
+ <! 6.  Timer Profile				>
+ <!						>
+ <!=============================================>
+
+@APP "PRI Circuit Group Configuration"
+@OP add
+@CTX "South", "Aus"
+
+{ <PRI Circuit Group Configuration>
+  { <NI2 ISDN Circuit Group DB Data>
+    "TTF_AUS_NAPRI_CG1"
+    { <Dchannel DB Data> "DCH1" }
+    "Network"
+    "ANSI PRI"
+    { <Service Profile DB Data> "NI2ServiceProfile1" }
+    { <Timer Profile DB Data> "ANSI_PRI_timer_prof" }
+  }
+}
+
+{ <PRI Circuit Group Configuration>
+  { <NI2 ISDN Circuit Group DB Data>
+    "TTF_AUS_NAPRI_CG2"
+    { <Dchannel DB Data> "DCH2" }
+    "Network"
+    "ANSI PRI"
+    { <Service Profile DB Data> "NI2ServiceProfile2" }
+    { <Timer Profile DB Data> "ANSI_PRI_timer_prof" }
+  }
+}
+
+{ <PRI Circuit Group Configuration>
+  { <NI2 ISDN Circuit Group DB Data>
+    "TTF_AUS_NAPRI_CG3"
+    { <Dchannel DB Data> "DCH3" }
+    "Network"
+    "ANSI PRI"
+    { <Service Profile DB Data> "NI2ServiceProfile3" }
+    { <Timer Profile DB Data> "ANSI_PRI_timer_prof" }
+  }
+}
+
+
+ <!=============================================>
+ <!						>
+ <! PRI Trunk Group Configuration		>
+ <!						>
+ <! 1. Bearer Capability			>
+ <! 	options: Speech|64kbps UDI|3.1kHz Audio >
+ <! 2. Circuit Group Name			>
+ <! 	CNIS Data				>
+ <! 3. CNIS Subscribed				>
+ <! 4. CPN Privacy Overide			>
+ <! 5. Use Charge Number			>
+ <! 	CPN Provisioning Data			>
+ <! 6. CPN required				>
+ <! 7. Default DN				>
+ <! 8. Default PI				>
+ <!	Default: 0				>
+ <! 9. Discard CPN				>
+ <! 10. Screen CPN				>
+ <! 11. Dial Plan				>
+ <! 12. Direction				>
+ <!	options: TWO_WAY|INCOMING|OUTGOING	>
+ <! 13. Preferred Language			>
+ <! 14. Remote Cut Through			>
+ <! 15. Selection Policy			>
+ <!	options: ASEQ|DSEQ|MIDL|LIDL		>
+ <! 16. Trunk Group Name			>
+ <!						>
+ <!=============================================>
+
+@APP "PRI Trunk Group Configuration"
+@OP add
+@CTX "South", "Aus"
+
+{ <PRI Trunk Group Configuration>
+  { <NI2 Trunk Group DB Data>
+    { <Bearer Capability List>
+      [ <3>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_NAPRI_CG1"
+    { <CNIS Data>
+      false
+      false
+      false
+      false
+    }
+    { <CPN Provisioning Data>
+      false
+      "7206843000"
+      0
+      false
+      false
+    }
+    { <Dial Plan DB Data> "NAPRI_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    { <Preferred Language DB Data> "E-English" }
+    false
+    { <Selection Policy DB Data> "ASEQ" }
+    "CVXPRI820"
+  }
+}
+
+{ <PRI Trunk Group Configuration>
+  { <NI2 Trunk Group DB Data>
+    { <Bearer Capability List>
+      [ <3>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_NAPRI_CG2"
+    { <CNIS Data>
+      false
+      false
+      false
+      false
+    }
+    { <CPN Provisioning Data>
+      false
+      "7206843000"
+      0
+      false
+      false
+    }
+    { <Dial Plan DB Data> "NAPRI_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    { <Preferred Language DB Data> "E-English" }
+    false
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXPRI822"
+  }
+}
+
+{ <PRI Trunk Group Configuration>
+  { <NI2 Trunk Group DB Data>
+    { <Bearer Capability List>
+      [ <3>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_NAPRI_CG2"
+    { <CNIS Data>
+      true
+      true
+      true
+      false
+    }
+    { <CPN Provisioning Data>
+      true
+      "7206843000"
+      0
+      true
+      true
+    }
+    { <Dial Plan DB Data> "NAPRI_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    { <Preferred Language DB Data> "E-English" }
+    false
+    { <Selection Policy DB Data> "ASEQ" }
+    "CVXPRI824"
+  }
+}
+
+{ <PRI Trunk Group Configuration>
+  { <NI2 Trunk Group DB Data>
+    { <Bearer Capability List>
+      [ <3>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_NAPRI_CG2"
+    { <CNIS Data>
+      true
+      true
+      false
+      false
+    }
+    { <CPN Provisioning Data>
+      false
+      "7206843000"
+      0
+      true
+      true
+    }
+    { <Dial Plan DB Data> "NAPRI_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    { <Preferred Language DB Data> "E-English" }
+    false
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXPRI826"
+  }
+}
+
+{ <PRI Trunk Group Configuration>
+  { <NI2 Trunk Group DB Data>
+    { <Bearer Capability List>
+      [ <3>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_NAPRI_CG2"
+    { <CNIS Data>
+      true
+      false
+      true
+      false
+    }
+    { <CPN Provisioning Data>
+      false
+      "7206843000"
+      0
+      true
+      false
+    }
+    { <Dial Plan DB Data> "NAPRI_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    { <Preferred Language DB Data> "E-English" }
+    false
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXPRI828"
+  }
+}
+
+{ <PRI Trunk Group Configuration>
+  { <NI2 Trunk Group DB Data>
+    { <Bearer Capability List>
+      [ <3>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_NAPRI_CG2"
+    { <CNIS Data>
+      false
+      true
+      true
+      false
+    }
+    { <CPN Provisioning Data>
+      false
+      "7206843000"
+      0
+      false
+      true
+    }
+    { <Dial Plan DB Data> "NAPRI_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    { <Preferred Language DB Data> "E-English" }
+    false
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXPRI830"
+  }
+}
+
+{ <PRI Trunk Group Configuration>
+  { <NI2 Trunk Group DB Data>
+    { <Bearer Capability List>
+      [ <3>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_NAPRI_CG2"
+    { <CNIS Data>
+      false
+      false
+      true
+      false
+    }
+    { <CPN Provisioning Data>
+      false
+      "7206843000"
+      0
+      false
+      false
+    }
+    { <Dial Plan DB Data> "NAPRI_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    { <Preferred Language DB Data> "E-English" }
+    false
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXPRI832"
+  }
+}
+
+{ <PRI Trunk Group Configuration>
+  { <NI2 Trunk Group DB Data>
+    { <Bearer Capability List>
+      [ <3>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_NAPRI_CG2"
+    { <CNIS Data>
+      false
+      false
+      false
+      false
+    }
+    { <CPN Provisioning Data>
+      false
+      "7206843000"
+      0
+      false
+      false
+    }
+    { <Dial Plan DB Data> "NAPRI_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    { <Preferred Language DB Data> "E-English" }
+    false
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXPRI834"
+  }
+}
+
+{ <PRI Trunk Group Configuration>
+  { <NI2 Trunk Group DB Data>
+    { <Bearer Capability List>
+      [ <3>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_NAPRI_CG3"
+    { <CNIS Data>
+      false
+      false
+      false
+      false
+    }
+    { <CPN Provisioning Data>
+      false
+      "7206843000"
+      0
+      false
+      false
+    }
+    { <Dial Plan DB Data> "NAPRI_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    { <Preferred Language DB Data> "E-English" }
+    false
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXPRI836"
+  }
+}
+
+{ <PRI Trunk Group Configuration>
+  { <NI2 Trunk Group DB Data>
+    { <Bearer Capability List>
+      [ <3>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_NAPRI_CG3"
+    { <CNIS Data>
+      false
+      false
+      false
+      false
+    }
+    { <CPN Provisioning Data>
+      false
+      "7206843000"
+      0
+      false
+      false
+    }
+    { <Dial Plan DB Data> "NAPRI_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    { <Preferred Language DB Data> "E-English" }
+    false
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXPRI838"
+  }
+}
+
+{ <PRI Trunk Group Configuration>
+  { <NI2 Trunk Group DB Data>
+    { <Bearer Capability List>
+      [ <3>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_NAPRI_CG3"
+    { <CNIS Data>
+      false
+      false
+      false
+      false
+    }
+    { <CPN Provisioning Data>
+      false
+      "7206843000"
+      0
+      false
+      false
+    }
+    { <Dial Plan DB Data> "NAPRI_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    { <Preferred Language DB Data> "E-English" }
+    false
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXPRI840"
+  }
+}
+
+{ <PRI Trunk Group Configuration>
+  { <NI2 Trunk Group DB Data>
+    { <Bearer Capability List>
+      [ <3>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_NAPRI_CG3"
+    { <CNIS Data>
+      false
+      false
+      false
+      false
+    }
+    { <CPN Provisioning Data>
+      false
+      "7206843000"
+      0
+      false
+      false
+    }
+    { <Dial Plan DB Data> "NAPRI_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    { <Preferred Language DB Data> "E-English" }
+    false
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXPRI842"
+  }
+}
+
+
+ <!=============================================>
+ <!						>
+ <! PRI Carrier Interface Configuration		>
+ <! 1.  "Circuit Group Name"			>
+ <! 2.  "Endpoint Group Name"			>
+ <! 3.  Interface ID				>
+ <!						>
+ <!=============================================>
+
+@APP "PRI Carrier Interface Configuration"
+@OP add
+@CTX "South", "Aus"
+
+{ <PRI Carrier Interface Configuration>
+  { <NI2 Carrier Interface DB Data>
+    "TTF_AUS_NAPRI_CG1"
+    { <Endpt Group DB Data> "AUS_CVX1.DS3_1.7" }
+    7
+  }
+}
+
+{ <PRI Carrier Interface Configuration>
+  { <NI2 Carrier Interface DB Data>
+    "TTF_AUS_NAPRI_CG2"
+    { <Endpt Group DB Data> "AUS_CVX1.DS3_1.8" }
+    8
+  }
+}
+
+{ <PRI Carrier Interface Configuration>
+  { <NI2 Carrier Interface DB Data>
+    "TTF_AUS_NAPRI_CG3"
+    { <Endpt Group DB Data> "AUS_CVX1.DS3_1.9" }
+    9
+  }
+}
+
+
+
+ <!=============================================>
+ <!						>
+ <! PRI B-Channel Configuration			>
+ <! 1.  Carrier Interface ID			>
+ <! 2.  "Circuit Group Name"			>
+ <! 3.  "Endpoint Name"				>
+ <! 4.  Slot Number				>
+ <! 5.  "Trunk Group Name"			>
+ <! 6.  Trunk Member Number			>
+ <!						>
+ <!=============================================>
+
+@APP "PRI B-Channel Configuration"
+@OP add
+@CTX "South", "Aus"
+
+<!====================================>
+<! Site South MGC Austin CVXPRI820
+<!====================================>
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.1"
+    1
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South"}
+    1
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.2"
+    2
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South"}
+    2
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.3"
+    3
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South"}
+    3
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.4"
+    4
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South"}
+    4
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.5"
+    5
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South"}
+    5
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.6"
+    6
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South"}
+    6
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.7"
+    7
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    7
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.8"
+    8
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    8
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.9"
+    9
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    9
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.10"
+    10
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    10
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.11"
+    11
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    11
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.12"
+    12
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    12
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.13"
+    13
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    13
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.14"
+    14
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    14
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.15"
+    15
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    15
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.16"
+    16
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    16
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.17"
+    17
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    17
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.18"
+    18
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    18
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.19"
+    19
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    19
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.20"
+    20
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    20
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.21"
+    21
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    21
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.22"
+    22
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    22
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 7 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG1" }
+    "AUS_CVX1.DS3_1.7.23"
+    23
+    { <Trunk Group DB Data> "CVXPRI820@Aus.South" }
+    23
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI822
+<!====================================>
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.1"
+    1
+    { <Trunk Group DB Data> "CVXPRI822@Aus.South"}
+    1
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.2"
+    2
+    { <Trunk Group DB Data> "CVXPRI822@Aus.South"}
+    2
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.3"
+    3
+    { <Trunk Group DB Data> "CVXPRI822@Aus.South"}
+    3
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI824
+<!====================================>
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.4"
+    4
+    { <Trunk Group DB Data> "CVXPRI824@Aus.South"}
+    4
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.5"
+    5
+    { <Trunk Group DB Data> "CVXPRI824@Aus.South"}
+    5
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI826
+<!====================================>
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.6"
+    6
+    { <Trunk Group DB Data> "CVXPRI826@Aus.South"}
+    6
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI828
+<!====================================>
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.7"
+    7
+    { <Trunk Group DB Data> "CVXPRI828@Aus.South"}
+    7
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.8"
+    8
+    { <Trunk Group DB Data> "CVXPRI828@Aus.South"}
+    8
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI830
+<!====================================>
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.9"
+    9
+    { <Trunk Group DB Data> "CVXPRI830@Aus.South"}
+    9
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI832
+<!====================================>
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.10"
+    10
+    { <Trunk Group DB Data> "CVXPRI832@Aus.South"}
+    10
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI834
+<!====================================>
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.11"
+    11
+    { <Trunk Group DB Data> "CVXPRI834@Aus.South"}
+    11
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.12"
+    12
+    { <Trunk Group DB Data> "CVXPRI834@Aus.South"}
+    12
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.13"
+    13
+    { <Trunk Group DB Data> "CVXPRI834@Aus.South"}
+    13
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.14"
+    14
+    { <Trunk Group DB Data> "CVXPRI834@Aus.South"}
+    14
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.15"
+    15
+    { <Trunk Group DB Data> "CVXPRI834@Aus.South"}
+    15
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.16"
+    16
+    { <Trunk Group DB Data> "CVXPRI834@Aus.South"}
+    16
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.17"
+    17
+    { <Trunk Group DB Data> "CVXPRI834@Aus.South"}
+    17
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.18"
+    18
+    { <Trunk Group DB Data> "CVXPRI834@Aus.South"}
+    18
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.19"
+    19
+    { <Trunk Group DB Data> "CVXPRI834@Aus.South"}
+    19
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.20"
+    20
+    { <Trunk Group DB Data> "CVXPRI834@Aus.South"}
+    20
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.21"
+    21
+    { <Trunk Group DB Data> "CVXPRI834@Aus.South"}
+    21
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.22"
+    22
+    { <Trunk Group DB Data> "CVXPRI834@Aus.South"}
+    22
+  }
+}
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 8 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG2" }
+    "AUS_CVX1.DS3_1.8.23"
+    23
+    { <Trunk Group DB Data> "CVXPRI834@Aus.South"}
+    23
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI836
+<!====================================>
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 9 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG3" }
+    "AUS_CVX1.DS3_1.9.1"
+    1
+    { <Trunk Group DB Data> "CVXPRI836@Aus.South"}
+    1
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI838
+<!====================================>
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 9 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG3" }
+    "AUS_CVX1.DS3_1.9.2"
+    2
+    { <Trunk Group DB Data> "CVXPRI838@Aus.South"}
+    2
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI840
+<!====================================>
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 9 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG3" }
+    "AUS_CVX1.DS3_1.9.3"
+    3
+    { <Trunk Group DB Data> "CVXPRI840@Aus.South"}
+    3
+  }
+}
+
+
+<!====================================>
+<! Site South MGC Austin CVXPRI842
+<!====================================>
+
+{ <PRI B-Channel Configuration>
+  { <NI2 B Channel DB Data>
+    { <Carrier Interface DB Data> 9 }
+    { <Signaling Group DB Data> "TTF_AUS_NAPRI_CG3" }
+    "AUS_CVX1.DS3_1.9.4"
+    4
+    { <Trunk Group DB Data> "CVXPRI842@Aus.South"}
+    4
+  }
+}
+
+
+
+<! STARS datafill:>
+
+@APP "Facility Configuration"
+@OP add
+@CTX null, null
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXPRI820@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXPRI822@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXPRI824@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXPRI826@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXPRI828@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXPRI830@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXPRI832@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXPRI834@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXPRI836@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXPRI838@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXPRI840@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXPRI842@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+@APP "Route List Configuration"
+@OP add
+@CTX null, null
+
+<!====================================>
+<! RL_TTFTEST820 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST820" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXPRI820@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST820" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST822 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST822" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXPRI822@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST822" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST824 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST824" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXPRI824@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST824" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST826 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST826" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXPRI826@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST826" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST828 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST828" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXPRI828@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST828" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST830 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST830" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXPRI830@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST830" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST832 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST832" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXPRI832@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST832" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST834 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST834" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXPRI834@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST834" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST836 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST836" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXPRI836@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST836" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST838 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST838" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXPRI838@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST838" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST840 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST840" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXPRI840@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST840" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST842 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST842" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXPRI842@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST842" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+
+
+@APP "National E164 Routing Configuration"
+@OP add
+@CTX null, null
+
+{ <National E164 Routing Configuration>
+  "302820"
+  { <Route List Name> "RL_TTFTEST820" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302822"
+  { <Route List Name> "RL_TTFTEST822" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302824"
+  { <Route List Name> "RL_TTFTEST824" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302826"
+  { <Route List Name> "RL_TTFTEST826" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302828"
+  { <Route List Name> "RL_TTFTEST828" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302830"
+  { <Route List Name> "RL_TTFTEST830" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302832"
+  { <Route List Name> "RL_TTFTEST832" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302834"
+  { <Route List Name> "RL_TTFTEST834" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302836"
+  { <Route List Name> "RL_TTFTEST836" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302838"
+  { <Route List Name> "RL_TTFTEST838" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302840"
+  { <Route List Name> "RL_TTFTEST840" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302842"
+  { <Route List Name> "RL_TTFTEST842" }
+  { <Service Provider Profile Name> "ATT" }
+}
+

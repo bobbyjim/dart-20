@@ -1,0 +1,38 @@
+(define odtstrategy ($odrstrategyid)
+
+   (build <ODR Strategy>
+   (
+      (define $odrstrategy (1st (select odrstrategy (0) $odrstrategyid)))
+      (define $map (1st (select zonemap (0) $odrstrategy[1])))
+      
+      (build <Country Name>( "$map[2]" ))
+      null
+      null
+      
+      (define $array (select odrselector (0) $odrstrategyid))
+
+      (array $array
+      
+         (foreach $odr $array
+         (
+            (build <ODR Selector>
+            (
+               null
+               (build <ODT Strategy>
+               (
+                  (define $addr (1st (select e164address (0) $odr[2])))
+                  "$addr[1]"
+                  "Unique National Number"
+                  "ISDN Telephony"
+                  "$addr[2]"
+                  (q (2nd (1st (select zonespec (0) $odr[1]))))
+               ))
+               null
+               null
+            ))
+         ))
+      )
+
+      (build <Zone Map Name>( "$map[1]" ))
+   ))
+)

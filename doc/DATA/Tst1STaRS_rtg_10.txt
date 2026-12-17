@@ -1,0 +1,3394 @@
+<!======================================================================>
+<! Tst1STaRS_rtg_10.txt - STaRS Routing Datafill 
+<!   
+<! Author:  Tish Harms (taharms) 
+<! Release: CS3K 3.0 (Mgc 2.0/2.1)
+<! Lab:     TST1                   
+<!======================================================================>
+<! Date         | Update Author         | Reason Comments    
+<!======================================================================>
+<! 02 Dec 01    | taharms               | creation          
+<! 14 Mar 01    | taharms               | added alpha bucket 1 datafill  
+<! 10 Apr 01    | taharms               | added alpha bucket 2 datafill 
+<! 29 Apr 01    | taharms               | updated Facility Configuration
+<! 29 Apr 01    | taharms               | added Default Route Configuration
+<! 06 May 01    | taharms               | added Route List Configuration
+<! 06 May 01    | taharms               | removed Route
+<! 10 May 01    | taharms               | added Route Advance datafill
+<! 24 May 01    | taharms               | added Pretrans datafill
+<! 25 May 01	| taharms   		| updated ME names to less than 8 chars
+<! 25 May 01	| hern			| added SIM Facilty, Route List, & E164
+<!		|			| info for Austin
+<! 29 May 01	| hern			| added SIM Facilty, Route List, & E164
+<!		|			| info for Houston
+<! 30 May 01	| taharms   		| updated ME names to less than 6 chars
+<! 30 May 01	| taharms		| updated site/mgc North/Dallas datafill
+<! 01 Jun01	| taharms		| changed <Service Group Profile> to 
+<!              |                       |   <Trunk Facility Profile> 
+<!======================================================================>
+
+<!======================================================================>
+<! Route Services - Facility Profiles
+<!======================================================================>
+<!
+<! Application Name: Facility Configuration
+<!
+<! Depends On: Resource Group, Country, and Service Provider Profile 
+<!
+<! EDO: Trunk Facility Profile
+<! 1. Country: <Varchar:16> (from Country table)
+<! 2. Service Provider Profile Name: <Varchar:32> (from Service Provider 
+<!    Profile table)
+<! 3. Facility Profile Name: <Varchar:32> (from Resource Group table)
+<!  
+<!   EDO: Facility Service Provider
+<!   4. Casual Access:           <Varchar: ture|false>
+<!   5. Incoming Facility Type : <Varchar: Normal|Private|Operator>
+<!   6. Service Provider Name:   <Varchar:32> (from Service Provider table)
+<!
+<!======================================================================>
+
+@APP "Facility Configuration"
+@OP add
+@CTX null, null
+
+<!====================================>
+<! Site South MGC Austin
+<!====================================>
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXISUP720@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXISUP722@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXISUP724@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXISUP726@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXISUP728@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXISUP730@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXISUP732@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP520@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP522@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP524@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP526@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP528@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP530@Aus.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+<!====================================>
+<! Site South MGC Houston
+<!====================================>
+
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXISUP721@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXISUP723@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXISUP725@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXISUP727@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXISUP729@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXISUP731@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "CVXISUP733@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP521@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP523@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP525@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP527@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP529@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP531@Hou.South"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]        
+  }
+}
+
+<!====================================>
+<! Site North MGC Dallas
+<!====================================>
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP550@Dal.North"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP552@Dal.North"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP554@Dal.North"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP556@Dal.North"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP558@Dal.North"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+{ <Facility Configuration>
+  { <Trunk Facility Profile>
+    "United States"
+    "ATT"
+    "SIMISUP560@Dal.North"
+    [ <1>
+      { <Facility Service Provider>
+        true
+        "Normal"
+        "ATT"
+      }
+    ]    
+  }
+}
+
+<!======================================================================>
+<! Route Services - Route Lists and Routes
+<!======================================================================>
+<!
+<! Application Name: Route List Configuration
+<!
+<! Depends On: Service Provider Profile
+<!
+<! EDO: Flex XLA Policy - null array
+<! example:
+<!   { <Flex XLA Policy>
+<!     [ <0>
+<!     ]
+<!     0
+<!   }
+<!
+<! EDO: Flex XLA Policy
+<! 1. Policy Array
+<!    1. EDO: FLEX XLA Action
+<!       1. FLEX XLA Action Name: <Varchar:32>
+<!       2. Parameter Array
+<!          1. Number of array elements: <Interger>
+<!          2. EDO Parameter
+<!             1. Action Parameter Attribute: <Varchar>
+<!                for Calling Party NOA Modification:   Calling Nature of Address
+<!                for Calling Party NPI Modification:   Calling Numbering Plan
+<!                for Calling Party Digit Manipulation: Add Country Code To Head
+<!                                                      Add to Head
+<!                                                      Strip from Head
+<!                                                      Remove CLI
+<!                for Called Party NOA Modification:    Called Nature of Address
+<!                for Called Party NPI Modification:    Called Numbering Plan
+<!                for Called Party Digit Manipulation:  Add to Head
+<!                                                      Strip from Head
+<!                for VPNReCallType:                    ???????
+<!                for Originating Facility Type Mod:    Incoming Facility Type
+<!             2. Action Parameter Value: <Varchar|Integer>
+<!                for Calling Nature of Address: Unique Subscriber Number
+<!                                               Unique National Number
+<!                                               Unique International Number
+<!                                               Non-unique Subscriber Number
+<!                                               Non-unique National Number
+<!                                               Non-unique International Number
+<!                for Calling Numbering Plan:    Unknown
+<!                                               ISDN Telephony
+<!                                               Private
+<!                for Add Country Code To Head:  <Integer>
+<!                for Add to Head:               <Integer>
+<!                for Strip from Head:           <Integer>
+<!                for Called Nature of Address:  Unique Subscriber Number
+<!                                               Unique National Number
+<!                                               Unique International Number
+<!                                               Ported Number (Spain)
+<!                for Called Numbering Plan:     Unknown
+<!                                               ISDN Telephony
+<!                                               Private
+<!                for Incoming Facility Type:    Normal
+<!                                               Operator
+<!                                               Private
+<!          3. Flex XLA Action: <Varchar>  Calling Party NOA Modification
+<!                                         Calling Party NPI Modification
+<!                                         Calling Party Digit Manipulation
+<!                                         Called Party NOA Modification
+<!                                         Called Party NPI Modification
+<!                                         Called Party Digit Manipulation
+<!                                         VPNReCallType       
+<!                                         Originating Facility Type Mod 
+<!    2. Flex XLA Action ID: <Integer>
+<! 2. Flex XLA Action ID: <Integer>
+<!
+<!
+<!  =======================  finish  ==================================
+<! 2. Route List Name: <Varchar:32>
+<! 4. ???
+<! 5. SPP Name:        <Varchar:32> (from Service Provider Profile table)
+<! 
+<!======================================================================>
+
+@APP "Route List Configuration"
+@OP add
+@CTX null, null
+
+<!====================================>
+<! RL_TTFTEST720 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST720" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP720@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST720" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST722 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST722" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP722@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST722" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST724 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST724" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP724@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST724" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST726 - Austin TTF Trunk
+<! Route Advance
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST726" }
+  [ <2>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP726@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      1
+      1
+      { <Route List Name> "RL_TTFTEST726" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP728@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      2
+      2
+      { <Route List Name> "RL_TTFTEST726" }
+      { <Service Provider Profile Name> "ATT" }
+    }    
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST728 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST728" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP728@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST728" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST730 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST730" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP730@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST730" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST732 - Austin TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST732" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP732@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST732" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+
+<!====================================>
+<! RL_TTFTEST721 - Houston TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST721" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP721@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST721" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST723 - Houston TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST723" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP723@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST723" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST725 - Houston TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST725" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP725@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST725" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST727 - Houston TTF Trunk
+<! Route Advance
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST727" }
+  [ <4>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP727@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      1
+      1
+      { <Route List Name> "RL_TTFTEST727" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP725@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      2
+      2
+      { <Route List Name> "RL_TTFTEST727" }
+      { <Service Provider Profile Name> "ATT" }
+    }    
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP723@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      3
+      3
+      { <Route List Name> "RL_TTFTEST727" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP721@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      4
+      4
+      { <Route List Name> "RL_TTFTEST727" }
+      { <Service Provider Profile Name> "ATT" }
+    }        
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST729 - Houston TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST729" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP729@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST729" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST731 - Houston TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST731" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP731@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST731" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST733 - Houston TTF Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST733" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "CVXISUP733@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST733" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST520 - Austin Simulator Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST520" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP520@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST520" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST522 - Austin Simulator Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST522" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP522@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST522" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST524 - Austin Simulator Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST524" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP524@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST524" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST526 - Austin Simulator Trunk
+<! Intra Route Advance
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST526" }
+  [ <3>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP526@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      1
+      1
+      { <Route List Name> "RL_TTFTEST526" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP528@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      2
+      2
+      { <Route List Name> "RL_TTFTEST526" }
+      { <Service Provider Profile Name> "ATT" }
+    }    
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP530@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      3
+      3
+      { <Route List Name> "RL_TTFTEST526" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+
+<!====================================>
+<! RL_TTFTEST528 - Austin Simulator Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST528" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP528@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST528" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+
+
+<!====================================>
+<! RL_TTFTEST521 - Houston Simulator Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST521" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP521@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST521" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST523 - Houston Simulator Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST523" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP523@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST523" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST525 - Houston Simulator Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST525" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP525@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST525" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST527 - Houston Simulator Trunk
+<! Intra Route Advance
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST527" }
+  [ <3>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP527@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      1
+      1
+      { <Route List Name> "RL_TTFTEST527" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP529@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      2
+      2
+      { <Route List Name> "RL_TTFTEST527" }
+      { <Service Provider Profile Name> "ATT" }
+    }    
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP531@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      3
+      3
+      { <Route List Name> "RL_TTFTEST527" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST529 - Houston Simulator Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST529" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP529@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST529" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+
+<!====================================>
+<! RL_TTFTEST550 - Dallas Simulator Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST550" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP550@Dal.North" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST550" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST552 - Dallas Simulator Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST552" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP552@Dal.North" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST552" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST554 - Dallas Simulator Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST554" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP554@Dal.North" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST554" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+
+
+<!====================================>
+<! RL_TTFTEST556 - Dallas Simulator Trunk
+<! Intra Route Advance
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST556" }
+  [ <3>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP556@Dal.North" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      1
+      1
+      { <Route List Name> "RL_TTFTEST556" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP558@Dal.North" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      2
+      2
+      { <Route List Name> "RL_TTFTEST556" }
+      { <Service Provider Profile Name> "ATT" }
+    }    
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP560@Dal.North" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      3
+      3
+      { <Route List Name> "RL_TTFTEST556" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+
+<!====================================>
+<! RL_TTFTEST558 - Dallas Simulator Trunk
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST558" }
+  [ <1>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP558@Dal.North" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      1
+      1
+      1
+      { <Route List Name> "RL_TTFTEST558" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+
+<! INTER ROUTE ADVANCE TRUNKS GO HERE AFTER AUS, HOU, & DAL TRUNKS HAVE BEEN DEFINED !>
+
+<!====================================>
+<! RL_TTFTEST560 - Dallas Simulator Trunk
+<! Inter Route Advance
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST560" }
+  [ <3>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP560@Dal.North" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      1
+      1
+      { <Route List Name> "RL_TTFTEST560" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP528@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      2
+      2
+      { <Route List Name> "RL_TTFTEST560" }
+      { <Service Provider Profile Name> "ATT" }
+    }    
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP529@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      3
+      3
+      { <Route List Name> "RL_TTFTEST560" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST530 - Austin Simulator Trunk
+<! Inter Route Advance
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST530" }
+  [ <3>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP530@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      1
+      1
+      { <Route List Name> "RL_TTFTEST530" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP558@Dal.North" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      2
+      2
+      { <Route List Name> "RL_TTFTEST530" }
+      { <Service Provider Profile Name> "ATT" }
+    }    
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP529@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      3
+      3
+      { <Route List Name> "RL_TTFTEST530" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!====================================>
+<! RL_TTFTEST531 - Houston Simulator Trunk
+<! Inter Route Advance
+<!====================================>
+
+{ <Route List Configuration>
+  { <Flex XLA Policy>
+    [ <0>
+    ]
+    0
+  }
+  0
+  { <Route List Name> "RL_TTFTEST531" }
+  [ <3>
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP531@Hou.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      1
+      1
+      { <Route List Name> "RL_TTFTEST531" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP528@Aus.South" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      2
+      2
+      { <Route List Name> "RL_TTFTEST531" }
+      { <Service Provider Profile Name> "ATT" }
+    }    
+    { <Route EDO>
+      { <Facility Profile Name> "SIMISUP558@Dal.North" }
+      { <Flex XLA Policy>
+        [ <0>
+        ]
+        0
+      }
+      0
+      0
+      3
+      3
+      { <Route List Name> "RL_TTFTEST531" }
+      { <Service Provider Profile Name> "ATT" }
+    }
+  ]
+  1
+  { <Service Provider Profile Name> "ATT" }
+}
+
+
+<!======================================================================>
+<! Route Services - National E164 Routing
+<!======================================================================>
+<!
+<! Application Name: National E164 Routing Configuration
+<!
+<! Depends On: Service Provider Profile and Route List
+<!
+<! 1. NSN Range:       <Decimal Varchar:16> 
+<! 2. Route List Name: <Varchar:32> (from Route List table)
+<! 3. SSP Name:        <Varchar:16> (from Service Provider Profile table) 
+<!
+<!======================================================================>
+
+@APP "National E164 Routing Configuration"
+@OP add
+@CTX null, null
+
+{ <National E164 Routing Configuration>
+  "303531"
+  { <Route List Name> "RL_TTFTEST531" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302530"
+  { <Route List Name> "RL_TTFTEST530" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "303529"
+  { <Route List Name> "RL_TTFTEST529" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302528"
+  { <Route List Name> "RL_TTFTEST528" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "303527"
+  { <Route List Name> "RL_TTFTEST527" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302526"
+  { <Route List Name> "RL_TTFTEST526" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "303525"
+  { <Route List Name> "RL_TTFTEST525" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302524"
+  { <Route List Name> "RL_TTFTEST524" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "303523"
+  { <Route List Name> "RL_TTFTEST523" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302522"
+  { <Route List Name> "RL_TTFTEST522" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "303521"
+  { <Route List Name> "RL_TTFTEST521" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302520"
+  { <Route List Name> "RL_TTFTEST520" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "303733"
+  { <Route List Name> "RL_TTFTEST733" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "303731"
+  { <Route List Name> "RL_TTFTEST731" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302732"
+  { <Route List Name> "RL_TTFTEST732" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302730"
+  { <Route List Name> "RL_TTFTEST730" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302729"
+  { <Route List Name> "RL_TTFTEST729" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "303727"
+  { <Route List Name> "RL_TTFTEST727" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "303725"
+  { <Route List Name> "RL_TTFTEST725" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "303723"
+  { <Route List Name> "RL_TTFTEST723" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "970"
+  { <Route List Name> "RL_TTFTEST721" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "303721"
+  { <Route List Name> "RL_TTFTEST721" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302728"
+  { <Route List Name> "RL_TTFTEST728" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302726"
+  { <Route List Name> "RL_TTFTEST726" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302724"
+  { <Route List Name> "RL_TTFTEST724" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302722"
+  { <Route List Name> "RL_TTFTEST722" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "302720"
+  { <Route List Name> "RL_TTFTEST720" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "306560"
+  { <Route List Name> "RL_TTFTEST560" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "306558"
+  { <Route List Name> "RL_TTFTEST558" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "306556"
+  { <Route List Name> "RL_TTFTEST556" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "306554"
+  { <Route List Name> "RL_TTFTEST554" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "306552"
+  { <Route List Name> "RL_TTFTEST552" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "306550"
+  { <Route List Name> "RL_TTFTEST550" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+
+<!======================================================================>
+<! Route Services - International E164 Routing
+<!======================================================================>
+<!
+<! Application Name: International E164 Routing Configuration
+<!
+<! Depends On: Service Provider Profile and Route List
+<!
+<! 1. NSN Range:       <Decimal Varchar:16> 
+<! 2. Route List Name: <Varchar:32> (from Route List table)
+<! 3. SPP Name:        <Varchar:16> (from Service Provider Profile table) 
+<!
+<!======================================================================>
+
+@APP "International E164 Routing Configuration"
+@OP add
+@CTX null, null
+
+<! United Kingdom CC = 44>
+
+{ <International E164 Routing Configuration>
+  "44"
+  { <Route List Name> "RL_TTFTEST723" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<! Belize CC = 501>
+
+{ <International E164 Routing Configuration>
+  "501"
+  { <Route List Name> "RL_TTFTEST724" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!======================================================================>
+<! Route Services - Offnet (CSC) Routing
+<!======================================================================>
+<!
+<! Application Name: Offnet Routing Configuration
+<!
+<! Depends On: OffnetSPPData and RouteListData
+<!
+<! 1. Route List: <Varchar:32> (from Route List table)
+<! 2. Offnet SPP: <Varchar:32> (from OffnetSPP table)
+<!
+<!======================================================================>
+
+
+<!======================================================================>
+<! Route Services - Operator Routing Profiles
+<!======================================================================>
+<!
+<! Application Name: Operator Routing Configuration
+<!
+<! Depends On: Country and Route List
+<!
+<! 1. Access Code:               <Decimal Varchar:1..4 length>
+<! 2. BaseSPP Name:              <Varchar:32> (from BaseSPP table)
+<! 3. Operator Rtg Profile Name: <Varchar:32>
+<!
+<! EDO: ODR Strategy
+<! 4. Country:          <Varchar:32> (from Country table)
+<! 5.
+<! 6. 
+<! Array of EDOs: ODR Selector
+<!    7. 
+<!
+<!    EDO: Operator Routing Strategy
+<!       8. Route List:     <Varchar:32> (from Route List table)
+<!       9. Zone Spec Name: <Varchar:16> (from Zone Spec Configration table)
+<!    10. ??
+<!    11. ??
+<!
+<! Note: May provision [1..7] Operator Routing Strategy (#8-#11).
+<!
+<! 12. Zone Map Name: <Varchar:32> (from Zone Configuration table)
+<! 13. SPP Name:      <Varchar:32> (from Service Provider Profile table)
+<!
+<! EDO: E164Address
+<! 14. CC:            <Decimal Varchar:1..4 length>
+<! 15. NOA:           <Varchar: Unknown
+<!                              Unique Subscriber Number
+<!                              Unique National Number
+<!	                        Unique International Number
+<!	                        Ported Number (Spain)>
+<! 16. NPI:           <Varchar: Unknown
+<!	                        ISDN Telephony
+<!	                        Private
+<! 17. NSN:           <Decimal Varchar:15>
+<! 
+<!======================================================================>
+
+@APP "Operator Routing Configuration"
+@OP add
+@CTX null, null
+
+{ <Operator Routing Configuration>
+  "01"
+  { <BaseSPP Name EDO> "ATT" }
+  "Op Rtg Profile 1"
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    null
+    null
+    [ <4>
+      { <ODR Selector>
+        null
+        { <Operator Routing Strategy>
+          "RL_TTFTEST723"
+          "North"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <Operator Routing Strategy>
+          "RL_TTFTEST727"
+          "South"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <Operator Routing Strategy>
+          "RL_TTFTEST524"
+          "East"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <Operator Routing Strategy>
+          "RL_TTFTEST721"
+          "West"
+        }
+        null
+        null
+      }
+    ]
+    { <Zone Map Name> "ATT Zone Map" }
+  }
+  { <E164Address EDO>
+    { <Country Code> "1" }
+    0
+    1
+    { <NSN> "3037211234" }
+  }
+}
+
+<!======================================================================>
+<! Route Services - Origin Dependent Routing Profiles
+<!======================================================================>
+<!
+<! Application Name: ODR Configuration
+<!
+<! Depends On: Country, Route List, Zone Spec Configration, Zone 
+<!             Configuration, and Service Provider Profile
+<!
+<! 1. ODR Profile Name: <Varchar:32>
+<!
+<! EDO: ODR Strategy
+<! 2. Country:          <Varchar:32> (from Country table)
+<! 3.
+<! 4. 
+<! Array of EDOs: ODR Selector
+<!    5. 
+<!
+<!    EDO: Operator Routing Strategy
+<!       6. Route List:     <Varchar:32> (from Route List table)
+<!       7. Zone Spec Name: <Varchar:16> (from Zone Spec Configration table)
+<!    8. ??
+<!    9. ??
+<!
+<! Note: May provision [1..7] Operator Routing Selector (#5-#9).
+<!
+<! 10. Zone Map Name: <Varchar:32> (from Zone Configuration table)
+<! 11. SPP Name:      <Varchar:32> (from Service Provider Profile table)
+<!
+<!======================================================================>
+
+@APP "ODR Configuration"
+@OP add
+@CTX null, null
+
+{ <ODR Configuration>
+  { <ODR Profile Name> "ODR Rtg Profile 1" }
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    null
+    null
+    [ <2>
+      { <ODR Selector>
+        null
+        { <Operator Routing Strategy>
+          "RL_TTFTEST723"
+          "South"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <Operator Routing Strategy>
+          "RL_TTFTEST726"
+          "West"
+        }
+        null
+        null
+      }
+    ]
+    { <Zone Map Name> "ATT Zone Map" }
+  }
+  "ATT"
+}
+
+
+<!======================================================================>
+<!
+<! Application Name: Zone By Facility Configuration
+<!
+<! Depends On: Zone Configuration, Country and Zone Spec Configuration 
+<!
+<! 1. Facility        <Varchar:32> (from Resource Group table)
+<! 2. Country:        <Varchar:16> (from Country table)
+<! 3. Zone Map Name:  <Varchar:16> (from Zone Configuration table)
+<!
+<! EDO: Zone Spec Name
+<! 4. ??
+<! 5. Zone Spec Name: <Varchar:16> (from Zone Spec Configuration table)
+<!
+<!======================================================================>
+
+@APP "Zone By Facility Configuration"
+@OP add
+@CTX null, null
+
+{ <Zone By Facility Configuration>
+  { <Facility Profile Name> "CVXISUP722@Aus.South" }
+  { <Country Name> "United States" }
+  { <Zone Map Name> "ATT Zone Map" }
+  { <Zone Spec Name>
+    null
+    "East"
+  }
+}
+
+{ <Zone By Facility Configuration>
+  { <Facility Profile Name> "CVXISUP724@Aus.South" }
+  { <Country Name> "United States" }
+  { <Zone Map Name> "ATT Zone Map" }
+  { <Zone Spec Name>
+    null
+    "North"
+  }
+}
+
+
+<!======================================================================>
+<! Error Handling
+<!======================================================================>
+<!
+<! Application Name: Error Handling Configuration
+<!
+<! Depends On: Service Provider Profile, Route, and Treatment Code
+<!
+<! 1. Bearer Capability List: <Varchar: Speech
+<!                                      3.1kHz Audio
+<!                                      64kbps udi
+<!                                      64kbps rdi>
+<! EDO: Error and Policy
+<! 2. Error Code: <Varchar: Screening Error
+<!                          Translations Error
+<!                          Routing Error
+<!                          Unsubscribed User Error
+<!                          Suspended User Error
+<!                          COS Screening Error
+<!                          NTS Error
+<!                          LNP Routing Error
+<!                          Unallocated Number
+<!                          Unallocated Service Access Code
+<!                          Operator Routing Error
+<!                          Vacant Operator Route List Error
+<!                          Invalid Operator Access Code>
+<!
+<! 3. Error Handling Policy: <Varchar: Release with Cause
+<!                                     Route to Customer Center
+<!                                     Route to Destination
+<!                                     Local Treatment
+<!                                     Default Route>
+<! EDO: Parameter
+<! 4. Error Handling Policy Parameter: <Varchar: 32>
+<! 5. Error Handling Policy Parameter Value: <Varchar: 32> 
+<!           
+<!    Note: - Parameter tags depend on the error handling policy:
+<!            For Route to Customer Center use Operator Routing Profile=<op rtg profile>
+<!            For Route to Destination use Routelist=<routelist>
+<!            For Local Treatment use Treatment Code=<treatment>
+<!
+<!            <op rtg profile> is from OperatorRoutingProfileData table
+<!            <routelist> is from RouteData table
+<!            <treatment> is from TreatmentCodeData table
+<!
+<!          - For policies that have no parameters specify 'null' (no quotes).
+<!
+<! 6. Service Provider Profile Name: <Varchar:32> (from Service Provider Profile table)
+<!
+<!======================================================================>
+
+@APP "Error Handling Configuration"
+@OP add
+@CTX null, null
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "Screening Error"
+    "Local Treatment"
+  }
+  [ <1>
+    { <Parameter>
+      "Treatment Code"
+      "014-US Announcement Treatment"
+    }
+  ]
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "Translations Error"
+    "Route to Destination"
+  }
+  [ <1>
+    { <Parameter>
+      "Routelist"
+      "RL_TTFTEST728"
+    }
+  ]
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "Routing Error"
+    "Local Treatment"
+  }
+  [ <1>
+    { <Parameter>
+      "Treatment Code"
+      "015-US Rtg Error Treatment"
+    }
+  ]
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "Unsubscribed User Error"
+    "Route to Customer Center"
+  }
+  [ <1>
+    { <Parameter>
+      "Operator Routing Profile"
+      "Op Rtg Profile 1"
+    }
+  ]
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "Suspended User Error"
+    "Route to Customer Center"
+  }
+  [ <1>
+    { <Parameter>
+      "Operator Routing Profile"
+      "Op Rtg Profile 1"
+    }
+  ]
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "COS Screening Error"
+    "Release with Cause"
+  }
+  null
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "NTS Error"
+    "Route to Customer Center"
+  }
+  [ <1>
+    { <Parameter>
+      "Operator Routing Profile"
+      "Op Rtg Profile 1"
+    }
+  ]
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "LNP Routing Error"
+    "Default Route"
+  }
+  null
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "Invalid Operator Access Code"
+    "Local Treatment"
+  }
+  [ <1>
+    { <Parameter>
+      "Treatment Code"
+      "013-US Vacant Treatment"
+    }
+  ]
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "Unallocated Service Access Code"
+    "Local Treatment"
+  }
+  [ <1>
+    { <Parameter>
+      "Treatment Code"
+      "016-US NTS Error Treatment"
+    }
+  ]
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "Unallocated Number"
+    "Local Treatment"
+  }
+  [ <1>
+    { <Parameter>
+      "Treatment Code"
+      "013-US Vacant Treatment"
+    }
+  ]
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "Operator Routing Error"
+    "Release with Cause"
+  }
+  null
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "Vacant Operator Route List Error"
+    "Local Treatment"
+  }
+  [ <1>
+    { <Parameter>
+      "Treatment Code"
+      "013-US Vacant Treatment"
+    }
+  ]
+  { <Service Provider Profile Name> "ATT" }
+}
+
+<!======================================================================>
+<! Route Services - Default Routes
+<!======================================================================>
+<!
+<! Application Name: Default Route Configuration
+<!
+<! Depends On: ISUP Circuit Configuration
+<!
+<! 1. Facility Name:               <Varchar> (from ISUP Circuit Configuration)
+<! 2. Endpoint Group Gateway Name: <Varchar>
+<!======================================================================>
+
+@APP "Default Route Configuration"       
+@OP add
+@CTX "South", "Aus"
+
+{ <Default Route Configuration>                
+  { <Clli> "CVXISUP724@Aus.South" }
+  { <EndPointGrpGateway> "AUS_CVX1" }
+}
+
+@APP "Default Route Configuration"       
+@OP add
+@CTX "South", "Hou"
+
+{ <Default Route Configuration>                
+  { <Clli> "CVXISUP725@Hou.South" }
+  { <EndPointGrpGateway> "HOU_CVX2" }
+}
+
+@APP "Default Route Configuration"       
+@OP add
+@CTX "North", "Dal"
+
+{ <Default Route Configuration>                
+  { <Clli> "SIMISUP554@Dal.North" }
+  { <EndPointGrpGateway> "DAL_MGSIM" }
+}
+
+<!======================================================================>
+<! Route Services - PreTranslation Criteria Lists
+<!======================================================================>
+<!
+<! Application Name: Pre-Translation Configuration
+<!
+<! Depends On: ISUP Circuit Configuration
+<!
+<! 1. PreTranslator Criteria List: 
+<!
+<! EDO: PreTranslator Criteria List
+<!    2. Criteria List Array Element Count: <Integer>
+<!    EDO: PreTranslator Criteria Parameter
+<!       3. Criteria Attribute:     <Varchar>
+<!                Valid Values:     Calling Digits
+<!                                  Dialled Digits
+<!                                  Incoming Facility
+<!       4. Attribute Value:        
+<!             Valid Values:        for Calling Digits
+<!                                  Dialled Digits
+<!                                  Incoming Facility
+<! 6. 
+<! Array of EDOs: ODR Selector
+<!    7. 
+<!
+<!    EDO: Operator Routing Strategy
+<!       8. Route List:     <Varchar:32> (from Route List table)
+<!       9. Zone Spec Name: <Varchar:16> (from Zone Spec Configration table)
+<!    10. ??
+<!    11. ??
+<!
+<! Note: May provision [1..7] Operator Routing Strategy (#8-#11).
+<!<!======================================================================>
+
+@APP "Pre-Translation Configuration"
+@OP add
+@CTX null, null
+
+<!====================================>
+<! Pre-Translation Criteria List 1
+<!
+<! Service Provider: ATT
+<! Criteria: Calling Digits=67262225555
+<! Flex Actions: 
+<!   1. Calling Party Digit Manipulation
+<!      Strip From Head (1)
+<!====================================>
+
+{ <Pre-Translation Configuration>
+  { <PreTranslator Criteria List>
+    [ <1>
+      { <PreTranslator Criteria Parameter>
+        "Calling Digits"
+        "67262225555"
+      }
+    ]
+    "ATT Pretrans CL1"
+    [ <1>
+      { <Flex XLA Action>
+        "CPN Strip Off 1 Digit"
+        [ <1>
+          { <Parameter>
+            "Strip From Head"
+            "1"
+          }
+        ]
+        "Calling Party Digit Manipulation"
+      }
+    ]
+    "ATT"
+  }
+}
+
+<!====================================>
+<! Pre-Translation Criteria List 2
+<!
+<! Service Provider: ATT
+<! Criteria: Calling Digits=26xxxxxxx
+<! Flex Actions: 
+<!   1. Calling Party Digit Manipulation
+<!      Add To Head (7)
+<!====================================>
+
+{ <Pre-Translation Configuration>
+  { <PreTranslator Criteria List>
+    [ <1>
+      { <PreTranslator Criteria Parameter>
+        "Calling Digits"
+        "26xxxxxxx"
+      }
+    ]
+    "ATT Pretrans CL2"
+    [ <1>
+      { <Flex XLA Action>
+        "CPN Prepend 7"
+        [ <1>
+          { <Parameter>
+            "Add To Head"
+            "7"
+          }
+        ]
+        "Calling Party Digit Manipulation"
+      }
+    ]
+    "ATT"
+  }
+}
+
+<!====================================>
+<! Pre-Translation Criteria List 4
+<!
+<! Service Provider: ATT
+<! Criteria: Calling Digits=2818*
+<! Flex Actions: 
+<!   1. Calling Party Digit Manipulation
+<!      Add To Head (51)
+<!====================================>
+
+{ <Pre-Translation Configuration>
+  { <PreTranslator Criteria List>
+    [ <1>
+      { <PreTranslator Criteria Parameter>
+        "Calling Digits"
+        "2818*"
+      }
+    ]
+    "ATT Pretrans CL4"
+    [ <1>
+      { <Flex XLA Action>
+        "CPN Prepend 51"
+        [ <1>
+          { <Parameter>
+            "Add To Head"
+            "51"
+          }
+        ]
+        "Calling Party Digit Manipulation"
+      }
+    ]
+    "ATT"
+  }
+}
+
+<!====================================>
+<! Pre-Translation Criteria List 5
+<!
+<! Service Provider: ATT
+<! Criteria: Dialled Digits=2227211234
+<! Flex Actions: 
+<!   1. Called Party Digit Manipulation
+<!      Strip From Head (3)
+<!   2. Called Party Digit Manipulation
+<!      Add To Head (303)
+<!   3. Called Party NOA Modification
+<!      Called Nature Of Address (Unique National Number)
+<!====================================>
+
+{ <Pre-Translation Configuration>
+  { <PreTranslator Criteria List>
+    [ <1>
+      { <PreTranslator Criteria Parameter>
+        "Dialled Digits"
+        "2227211234"
+      }
+    ]
+    "ATT Pretrans CL5"
+    [ <3>
+      { <Flex XLA Action>
+        "CDPN Strip 3 Digits"
+        [ <1>
+          { <Parameter>
+            "Strip From Head"
+            "3"
+          }
+        ]
+        "Called Party Digit Manipulation"
+      }
+      { <Flex XLA Action>
+        "CDPN Prepend 303"
+        [ <1>
+          { <Parameter>
+            "Add To Head"
+            "303"
+          }
+        ]
+        "Called Party Digit Manipulation"
+      }
+      { <Flex XLA Action>
+        "CDPN NOA to Natl"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+    ]
+    "ATT"
+  }
+}
+
+<!====================================>
+<! Pre-Translation Criteria List 6
+<!
+<! Service Provider: ATT
+<! Criteria: Dialled Digits=37111xx
+<! Flex Actions: 
+<!   1. Called Party Digit Manipulation
+<!      Add To Head (3)
+<!   2. Called Party Digit Manipulation
+<!      Add To Head (0)
+<!====================================>
+
+{ <Pre-Translation Configuration>
+  { <PreTranslator Criteria List>
+    [ <1>
+      { <PreTranslator Criteria Parameter>
+        "Dialled Digits"
+        "37111xx"
+      }
+    ]
+    "ATT Pretrans CL6"
+    [ <2>
+      { <Flex XLA Action>
+        "CDPN Prepend 3"
+        [ <1>
+          { <Parameter>
+            "Add To Head"
+            "3"
+          }
+        ]
+        "Called Party Digit Manipulation"
+      }
+      { <Flex XLA Action>
+        "CDPN Prepend 0"
+        [ <1>
+          { <Parameter>
+            "Add To Head"
+            "0"
+          }
+        ]
+        "Called Party Digit Manipulation"
+      }
+    ]
+    "ATT"
+  }
+}
+
+<!====================================>
+<! Pre-Translation Criteria List 7
+<!
+<! Service Provider: ATT
+<! Criteria: Dialled Digits=76303723XXXX
+<! Flex Actions: 
+<!   1. Called Party Digit Manipulation
+<!      Strip From Head (1)
+<!   2. Called Party Digit Manipulation
+<!      Strip From Head (1)
+<!====================================>
+
+{ <Pre-Translation Configuration>
+  { <PreTranslator Criteria List>
+    [ <1>
+      { <PreTranslator Criteria Parameter>
+        "Dialled Digits"
+        "76303723XXXX"
+      }
+    ]
+    "ATT Pretrans CL7"
+    [ <2>
+      { <Flex XLA Action>
+        "1-CDPN Strip 1 Digit "
+        [ <1>
+          { <Parameter>
+            "Strip From Head"
+            "1"
+          }
+        ]
+        "Called Party Digit Manipulation"
+      }
+      { <Flex XLA Action>
+        "2-CDPN Strip 1 Digit"
+        [ <1>
+          { <Parameter>
+            "Strip From Head"
+            "1"
+          }
+        ]
+        "Called Party Digit Manipulation"
+      }
+    ]
+    "ATT"
+  }
+}
+
+<!====================================>
+<! Pre-Translation Criteria List 8
+<!
+<! Service Provider: ATT
+<! Criteria: Dialled Digits=44303725*
+<! Flex Actions: 
+<!   1. Called Party NOA Modification
+<!      Called Nature Of Address (Unique International Number)
+<!====================================>
+
+{ <Pre-Translation Configuration>
+  { <PreTranslator Criteria List>
+    [ <1>
+      { <PreTranslator Criteria Parameter>
+        "Dialled Digits"
+        "44303725*"
+      }
+    ]
+    "ATT Pretrans CL8"
+    [ <1>
+      { <Flex XLA Action>
+        "CDPN NOA to Intl"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique International Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+    ]
+    "ATT"
+  }
+}
+
+
+<!====================================>
+<! Pre-Translation Criteria List 10
+<!
+<! Service Provider: ATT
+<! Criteria: Calling Digits=7265550000
+<!           Dialled Digits=44303725*
+<!           Incoming Facility Name=CVXISUP720@Aus.South
+<! Flex Actions: 
+<!   1. Called Party NPI Modification
+<!      Called Numbering Plan (ISDN Telephony)
+<!   2. Called Party Digit Manipulation
+<!      Strip From Head (7)
+<!   3. Called Party Digit Manipulation
+<!      Add To Head (3037210)
+<!====================================>
+
+{ <Pre-Translation Configuration>
+  { <PreTranslator Criteria List>
+    [ <3>
+      { <PreTranslator Criteria Parameter>
+        "Calling Digits"
+        "7265550000"
+      }
+      { <PreTranslator Criteria Parameter>
+        "Dialled Digits"
+        "555555*"
+      }
+      { <PreTranslator Criteria Parameter>
+        "Incoming Facility Name"
+        "CVXISUP720@Aus.South"
+      }
+    ]
+    "ATT Pretrans CL10"
+    [ <3>
+      { <Flex XLA Action>
+        "CDPN NPI to ISDN"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "CDPN Srip 7 Digits"
+        [ <1>
+          { <Parameter>
+            "Strip From Head"
+            "7"
+          }
+        ]
+        "Called Party Digit Manipulation"
+      }
+      { <Flex XLA Action>
+        "CDPN Prepend 3037210"
+        [ <1>
+          { <Parameter>
+            "Add To Head"
+            "3037210"
+          }
+        ]
+        "Called Party Digit Manipulation"
+      }
+    ]
+    "ATT"
+  }
+}
+
+<!====================================>
+<! Pre-Translation Criteria List 11
+<!
+<! Service Provider: ATT
+<! Criteria: Dialled Digits=930372700xx
+<!           Incoming Facility Name=CVXISUP724@Aus.South
+<! Flex Actions: 
+<!   1. Called Party Digit Manipulation
+<!      Strip From Head (1)
+<!   2. Called Party NPI Modification
+<!      Called Numbering Plan (ISDN Telephony)
+<!====================================>
+
+{ <Pre-Translation Configuration>
+  { <PreTranslator Criteria List>
+    [ <2>
+      { <PreTranslator Criteria Parameter>
+        "Dialled Digits"
+        "930372700xx"
+      }
+      { <PreTranslator Criteria Parameter>
+        "Incoming Facility Name"
+        "CVXISUP724@Aus.South"
+      }
+    ]
+    "ATT Pretrans CL11"
+    [ <2>
+      { <Flex XLA Action>
+        "CDPN Srip 1 Digit"
+        [ <1>
+          { <Parameter>
+            "Strip From Head"
+            "1"
+          }
+        ]
+        "Called Party Digit Manipulation"
+      }    
+      { <Flex XLA Action>
+        "CDPN NPI to ISDN"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+    ]
+    "ATT"
+  }
+}
+
+<!====================================>
+<! Pre-Translation Criteria List 12
+<!
+<! Service Provider: ATT
+<! Criteria: Dialled Digits=2227221234
+<! Flex Actions: 
+<!   1. Called Party Digit Manipulation
+<!      Strip From Head (3)
+<!   1. Called Party Digit Manipulation
+<!      Add To Head (303)
+<!   2. Called Party NOA Modification
+<!      Called Nature Of Address (Unique National Number)
+<!====================================>
+
+{ <Pre-Translation Configuration>
+  { <PreTranslator Criteria List>
+    [ <1>
+      { <PreTranslator Criteria Parameter>
+        "Dialled Digits"
+        "2227221234"
+      }
+    ]
+    "ATT Pretrans CL12"
+    [ <3>
+      { <Flex XLA Action>
+        "CDPN Srip 3 Digits"
+        [ <1>
+          { <Parameter>
+            "Strip From Head"
+            "3"
+          }
+        ]
+        "Called Party Digit Manipulation"
+      } 
+      { <Flex XLA Action>
+        "CDPN Prepend 303"
+        [ <1>
+          { <Parameter>
+            "Add To Head"
+            "303"
+          }
+        ]
+        "Called Party Digit Manipulation"
+      }      
+      { <Flex XLA Action>
+        "CDPN NOA to Natl"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+    ]
+    "ATT"
+  }
+}
+
+<!====================================>
+<! Pre-Translation Criteria List 13
+<!
+<! Service Provider: ATT
+<! Criteria: Dialled Digits=0372211xx
+<! Flex Actions: 
+<!   1. Called Party Digit Manipulation
+<!      Add To Head (3)
+<!====================================>
+
+{ <Pre-Translation Configuration>
+  { <PreTranslator Criteria List>
+    [ <1>
+      { <PreTranslator Criteria Parameter>
+        "Dialled Digits"
+        "0372211xx"
+      }
+    ]
+    "ATT Pretrans CL13"
+    [ <1>
+      { <Flex XLA Action>
+        "CDPN Prepend 3"
+        [ <1>
+          { <Parameter>
+            "Add To Head"
+            "3"
+          }
+        ]
+        "Called Party Digit Manipulation"
+      }      
+    ]
+    "ATT"
+  }
+}
+
+<!====================================>
+<! Pre-Translation Criteria List 15
+<!
+<! Service Provider: ATT
+<! Criteria: Dialled Digits=44303726*
+<! Flex Actions: 
+<!   1. Called Party NOA Modification
+<!      Called Nature Of Address (Unique International Number)
+<!====================================>
+
+{ <Pre-Translation Configuration>
+  { <PreTranslator Criteria List>
+    [ <1>
+      { <PreTranslator Criteria Parameter>
+        "Dialled Digits"
+        "44303726*"
+      }
+    ]
+    "ATT Pretrans CL15"
+    [ <1>
+      { <Flex XLA Action>
+        "CDPN NOA to Intl"
+        [ <1>
+          { <Parameter>
+            "Called Nature Of Address"
+            "Unique International Number"
+          }
+        ]
+        "Called Party NOA Modification"
+      }
+    ]
+    "ATT"
+  }
+}
+
+<!====================================>
+<! Pre-Translation Criteria List 16
+<!
+<! Service Provider: ATT
+<! Criteria: Incoming Facility Name=CVXISUP722@Aus.South
+<! Flex Actions: 
+<!   1. Calling Party Digit Manipulation
+<!      Strip From Head (3)
+<!   2. Calling Party NOA Modification
+<!      Called Nature Of Address (Unique National Number)
+<!====================================>
+
+{ <Pre-Translation Configuration>
+  { <PreTranslator Criteria List>
+    [ <1>
+      { <PreTranslator Criteria Parameter>
+        "Incoming Facility Name"
+        "CVXISUP722@Aus.South"
+      }
+    ]
+    "ATT Pretrans CL16"
+    [ <2>
+      { <Flex XLA Action>
+        "CPN Srip 3 Digits"
+        [ <1>
+          { <Parameter>
+            "Strip From Head"
+            "3"
+          }
+        ]
+        "Calling Party Digit Manipulation"
+      }     
+      { <Flex XLA Action>
+        "CPN NOA to Natl"
+        [ <1>
+          { <Parameter>
+            "Calling Nature Of Address"
+            "Unique National Number"
+          }
+        ]
+        "Calling Party NOA Modification"
+      }
+    ]
+    "ATT"
+  }
+}
+
+<!====================================>
+<! Pre-Translation Criteria List 17
+<!
+<! Service Provider: ATT
+<! Criteria: Calling Digits=7265550000
+<!           Dialled Digits=303726*
+<!           Incoming Facility Name=CVXISUP720@Aus.South
+<! Flex Actions: 
+<!   1. Called Party NPI Modification
+<!      Called Numbering Plan (ISDN Telephony)
+<!   2. Called Party Digit Manipulation
+<!      Strip From Head (7)
+<!   3. Called Party Digit Manipulation
+<!      Add To Head (3037220)
+<!====================================>
+
+{ <Pre-Translation Configuration>
+  { <PreTranslator Criteria List>
+    [ <3>
+      { <PreTranslator Criteria Parameter>
+        "Calling Digits"
+        "7265550000"
+      }    
+      { <PreTranslator Criteria Parameter>
+        "Dialled Digits"
+        "303726*"
+      }          
+      { <PreTranslator Criteria Parameter>
+        "Incoming Facility Name"
+        "CVXISUP720@Aus.South"
+      }
+    ]
+    "ATT Pretrans CL17"
+    [ <3>
+      { <Flex XLA Action>
+        "CDPN NPI to ISDN"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+      { <Flex XLA Action>
+        "CDPN Srip 7 Digits"
+        [ <1>
+          { <Parameter>
+            "Strip From Head"
+            "7"
+          }
+        ]
+        "Called Party Digit Manipulation"
+      }
+      { <Flex XLA Action>
+        "CDPN Prepend 3037220"
+        [ <1>
+          { <Parameter>
+            "Add To Head"
+            "3037220"
+          }
+        ]
+        "Called Party Digit Manipulation"
+      }
+    ]
+    "ATT"
+  }
+}
+
+<!====================================>
+<! Pre-Translation Criteria List 18
+<!
+<! Service Provider: ATT
+<! Criteria: Incoming Facility Name=CVXISUP724@Aus.South
+<! Flex Actions: 
+<!   1. Calling Party Digit Manipulation
+<!      Strip From Head (1)
+<!   2. Called Party NPI Modification
+<!      Called Numbering Plan (ISDN Telephony)
+<!====================================>
+
+{ <Pre-Translation Configuration>
+  { <PreTranslator Criteria List>
+    [ <1>
+      { <PreTranslator Criteria Parameter>
+        "Incoming Facility Name"
+        "CVXISUP724@Aus.South"
+      }
+    ]
+    "ATT Pretrans CL18"
+    [ <2>
+      { <Flex XLA Action>
+        "CPN Srip 3 Digits"
+        [ <1>
+          { <Parameter>
+            "Strip From Head"
+            "1"
+          }
+        ]
+        "Calling Party Digit Manipulation"
+      }     
+      { <Flex XLA Action>
+        "CDPN NOA to Natl"
+        [ <1>
+          { <Parameter>
+            "Called Numbering Plan"
+            "ISDN Telephony"
+          }
+        ]
+        "Called Party NPI Modification"
+      }
+    ]
+    "ATT"
+  }
+}
+
+

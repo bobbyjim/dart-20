@@ -1,0 +1,25 @@
+(define odrselector ($id)
+(join \
+   
+   (define $rows (select odrselector (0) $id))
+   (define $odrstrat  (1st (select odrstrategy  (0) $id)))
+   (define $zmap      (1st (select zonemap      (0) $odrstrat[1])))
+   
+   (array $rows
+      (foreach $row $rows
+      (
+         (define $logicnode (1st (select ntslogicnode (6) $row[2])))
+         (define $zspec     (1st (select zonespec     (0) $row[1])))
+         
+         (build <ODR Selector>
+         (
+            (build <Country Name>( "#country" ))
+            (apply logicnode $logicnode)
+            (build <Zone Map Name>( "$zmap[1]" ))
+            (build <Zone Spec Name>( null "$zspec[1]" ))
+         ))
+      ))
+   )
+   
+   (build <Zone Map Name>( "$zmap[1]" ))
+))

@@ -1,0 +1,8 @@
+INFO     Logfile cli\cli.log opened on 10/10/01 2:24:32 PM CDT
+INFO     Executing cli\cli.cfg
+INFO     Parsing file: gps\gps_db.txt
+INFO     Parsing file: gps\gps_defaults.txt
+INFO     Parsing file: conversion_util.txt
+INFO     Executing .\templates\cli.jail
+INFO     Table count: 139 Empty: 0 Row count: 1880
+INFO     Logfile closed on 10/10/01 2:26:11 PM CDT

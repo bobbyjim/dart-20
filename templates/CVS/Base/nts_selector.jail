@@ -1,0 +1,18 @@
+(define selector ($rows)
+
+   (foreach $row $rows
+   (
+      (define $strategyid (1st $row))
+      (define $value      (2nd $row))
+      (define $nextxnode  (3rd $row))
+      
+      (build <Selector>
+      ( 
+         (join \s $strategyid $value $nextxnode)
+         (apply xlastrategynode 
+         (
+            1st (select xlastrategynode (0) $nextxnode)
+         ))
+      ))
+   ))  
+)

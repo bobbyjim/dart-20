@@ -1,0 +1,31 @@
+(define ntsdestdn ($name $id $parent)
+   
+   (build <NTS Destination>
+   (
+      (define $root (1st (select ntslogicnode (0) $parent)))
+
+      (build <Country Code>
+      (
+         "#cc"
+      ))     
+      (build <NTS Customer Name>
+      (
+         "#customer"
+      ))
+      
+      "$name"
+      "Destination"
+      (build <NSN>
+      (
+         (define $nsn (3rd (1st (select ntsdestdn (0) $id) ) ) )
+         "$nsn"
+      ))
+      
+      "$root[2]"
+      
+      (build <NTS Profile Name>
+      (
+         (q(#profile))
+      ))
+   ))
+)

@@ -1,0 +1,59 @@
+
+**Please note, if you are using 23.1 without a delta, follow the
+import steps in 1) below. Otherwise if you are using Srikanth's delta,
+in place of the 3 steps to get PRI in, import file
+Tst1Base_napri_trks_16_aus_delta.txt
+
+These instructions are subject to change so check often.
+
+Don't forget to reload the datafill HP before downloading a file!
+
+1) Bulk Import files in numerical order starting with 1
+        Import files 1-7
+        file 7 will be NAPRI datafill
+        Import Files 8-10
+        file 11 is STARS screening datafill that is currently done via sql
+        Import file 12-13
+        file 14 will be VPN datafill
+        Import File 15
+	**Import File 16_a which is NAPRI datafill
+	**Add manually to Sites/South/Softswitch/Aus/Configuration/ISDN/ISDN D-Channel Configuration
+		the datafill from note 3 below.
+	**Import File 16_b which is continuation of NAPRI datafill
+
+2) Logon to server bpves100 as oracle
+   Should be in directory: /opt/oracle
+   Access sqlplus & import datafill by issuing commands:
+        $ORACLE_HOME/bin/sqlplus Tst1/n0rtel1@Tst1Db
+        SQL> @tish
+        SQL> commit;
+        Exit & Logout
+
+NOTE: Be aware that the following issues have been CR-ed (please do not CR these
+):
+
+1) (File 12) NTS Custom Zone Map Facility by NOA Configuration SWERs and GUI Err
+ors
+
+2) (File 16)
+
+DChannels will fail syntax check, so 
+
+{ <ISDN D-Channel Configuration>
+  "DCH1"
+  "AUS_CVX1.DS3_1.7.24"
+  "AUS_SG1"
+}
+
+{ <ISDN D-Channel Configuration>
+  "DCH2"
+  "AUS_CVX1.DS3_1.8.24"
+  "AUS_SG1"
+}
+
+{ <ISDN D-Channel Configuration>
+  "DCH3"
+  "AUS_CVX1.DS3_1.9.24"
+  "AUS_SG1"
+}
+

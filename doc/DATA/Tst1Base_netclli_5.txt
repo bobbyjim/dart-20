@@ -1,0 +1,474 @@
+<!======================================================================>
+<! Tst1Base_netcli_7.txt - Network CLLI Datafill 
+<!   
+<! Author:  Christine Torres (hern) 
+<! Release: CS3K 3.0 (Mgc 2.0/2.1)
+<! Lab:     TST1                   
+<!======================================================================>
+<! Date         | Update Author         | Reason Comments    
+<!======================================================================>
+<! 19 Feb 01    | hern                  | creation          
+<! 16 Apr 01    | taharms               | updated Comments, etc. 
+<! 23 Apr 01    | taharms               | added Service Group CLLI datafill
+<! 25 May 01	| taharms   		| updated ME names to less than 8 chars
+<! 25 May 01	| hern			| added SIM trunks
+<! 30 May 01	| taharms   		| updated ME names to less than 6 chars
+<! 30 May 01	| taharms		| updated site/mgc North/Dallas datafill
+<!======================================================================>
+
+<!======================================================================>
+<!
+<! Application Name: Service Group CLLI Configuration
+<!    						
+<! 1. 		
+<! 2. 					
+<! 3. 				
+<!						
+<!======================================================================>
+
+@APP "Service Group CLLI Configuration"
+@OP add
+@CTX null, null
+
+<!======================================================================>
+<!
+<! Application Name: Subsystem CLLI Configuration
+<!			
+<! 1. Subsystem Name: <Varchar:30>		
+<! 		
+<!======================================================================>
+
+@APP "Subsystem CLLI Configuration"
+@OP add
+@CTX null, null
+
+{ <Subsystem CLLI Configuration> "LNP" }
+
+<!======================================================================>
+<!
+<! Application Name: Trunk Group CLLI Configuration
+<!    						
+<! 1. Trunk Group Name				
+<! 2. Site					
+<! 3. Soft Switch				
+<!						
+<!======================================================================>
+
+@APP "Trunk Group CLLI Configuration"
+@OP add
+@CTX null, null
+
+<!====================================>
+<! Site South MGC Austin CVXISUP720
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXISUP720"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXISUP722
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXISUP722"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXISUP724
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXISUP724"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXISUP726
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXISUP726"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXISUP728
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXISUP728"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXISUP730
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXISUP730"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXISUP732
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXISUP732"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP520
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP520"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP522
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP522"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP524
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP524"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP526
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP526"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP528
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP528"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP530
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP530"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+
+<!====================================>
+<! Site South MGC Austin DMSISUP620
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "DMSISUP620"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+@APP "Trunk Group CLLI Configuration"
+@OP add
+@CTX null, null
+
+<!====================================>
+<! Site South MGC Austin CVXISUP721
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXISUP721"
+  { <CLLI Scope>
+    "South"
+    "Hou"
+  }
+}
+<!====================================>
+<! Site South MGC Austin CVXISUP723
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXISUP723"
+  { <CLLI Scope>
+    "South"
+    "Hou"
+  }
+}
+<!====================================>
+<! Site South MGC Austin CVXISUP725
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXISUP725"
+  { <CLLI Scope>
+    "South"
+    "Hou"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXISUP727
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXISUP727"
+  { <CLLI Scope>
+    "South"
+    "Hou"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXISUP729
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXISUP729"
+  { <CLLI Scope>
+    "South"
+    "Hou"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXISUP731
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXISUP731"
+  { <CLLI Scope>
+    "South"
+    "Hou"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXISUP733
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXISUP733"
+  { <CLLI Scope>
+    "South"
+    "Hou"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP521
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP521"
+  { <CLLI Scope>
+    "South"
+    "Hou"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP523
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP523"
+  { <CLLI Scope>
+    "South"
+    "Hou"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP525
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP525"
+  { <CLLI Scope>
+    "South"
+    "Hou"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP527
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP527"
+  { <CLLI Scope>
+    "South"
+    "Hou"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP529
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP529"
+  { <CLLI Scope>
+    "South"
+    "Hou"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP531
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP531"
+  { <CLLI Scope>
+    "South"
+    "Hou"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin DMSISUP621
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "DMSISUP621"
+  { <CLLI Scope>
+    "South"
+    "Hou"
+  }
+}
+
+@APP "Trunk Group CLLI Configuration"
+@OP add
+@CTX null, null
+
+<!====================================>
+<! Site North MGC Dallas SIMISUP550
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP550"
+  { <CLLI Scope>
+    "North"
+    "Dal"
+  }
+}
+
+<!====================================>
+<! Site North MGC Dallas SIMISUP552
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP552"
+  { <CLLI Scope>
+    "North"
+    "Dal"
+  }
+}
+
+<!====================================>
+<! Site North MGC Dallas SIMISUP554
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP554"
+  { <CLLI Scope>
+    "North"
+    "Dal"
+  }
+}
+
+<!====================================>
+<! Site North MGC Dallas SIMISUP556
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP556"
+  { <CLLI Scope>
+    "North"
+    "Dal"
+  }
+}
+
+<!====================================>
+<! Site North MGC Dallas SIMISUP558
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP558"
+  { <CLLI Scope>
+    "North"
+    "Dal"
+  }
+}
+
+<!====================================>
+<! Site North MGC Dallas SIMISUP560
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "SIMISUP560"
+  { <CLLI Scope>
+    "North"
+    "Dal"
+  }
+}

@@ -1,0 +1,258 @@
+<!======================================================================>
+<!
+<! Application Name: Site
+<!						
+<! 1. "Site Name"				
+<!						
+<!======================================================================>
+  @APP "Site"
+  @OP add
+  @CTX null, null
+  
+  { <Site>
+    "GPS"
+  }
+
+<!======================================================================>
+<!
+<! Application Name: Accounting Manager
+<!						
+<! 1. null?					
+<! 2. Management Port Number			
+<! 3. "Managed Element Name"			
+<! 4. "Managed Element Short Name"		
+<! 5. Signalling Port Number			
+<! 6. "??acctmgr - Managed Element Type"	
+<! 						
+<!======================================================================>
+
+<!====================================>
+<! Site GPS AM
+<!====================================>
+
+@APP "Accounting Manager"
+@OP add
+@CTX "GPS", null          <!-- Site name
+
+{ <Managed Element>
+  null
+  31100                     <!-- AM port number
+  "AM_S"                  <!-- AM's name
+  "AM_S"                  <!-- AM's short name
+  31125                     <!-- Signalling port
+  { <NETypes>
+    "acctmgr" 
+  }
+}
+
+
+<!======================================================================>
+<!
+<! Application Name: Fault Performance Manager
+<!						
+<! Fault Perfomance Manager Data		
+<! 1. null?					
+<! 2. Management Port Number			
+<! 3. "Managed Element Name"			
+<! 4. "Managed Element Short Name"		
+<! 5. Signalling Port Number			
+<! 6. "??flt-perfmgr - Managed Element Type"	
+<! 						
+<!======================================================================>
+
+<!====================================>
+<! Site GPS FPM
+<!====================================>
+
+@APP "Fault Performance Manager"
+@OP add
+@CTX "GPS", null
+
+{ <Managed Element>
+  null
+  21100
+  "FPM_S"
+  "FPM_S"
+  21125
+  { <NETypes>
+    "flt-perfmgr"
+  }
+}
+
+
+<!======================================================================>
+<!
+<! Application Name: Softswitch
+<!						
+<! 1. null?					
+<! 2. Management Port Number			
+<! 3. "Managed Element Name"			
+<! 4. "Managed Element Short Name"		
+<! 5. Signalling Port Number			
+<! 6. "??softswitch - Managed Element Type"	
+<! 						
+<!======================================================================>
+
+<!====================================>
+<! Site GPS Softswitch A
+<!====================================>
+
+@APP "Softswitch"
+@OP add
+@CTX "GPS", null
+
+{ <Managed Element>
+  { <NEAcctMgr>
+    "AM_S"
+  }
+  41100
+  "GPSA"
+  "GPSA"
+  41125
+  { <NETypes>
+    "softswitch"
+  }
+}
+
+<!====================================>
+<! Site GPS Softswitch B
+<!====================================>
+
+
+{ <Managed Element>
+  { <NEAcctMgr>
+    "AM_S"
+  }
+  41200
+  "GPSB"
+  "GPSB"
+  41225
+  { <NETypes>
+    "softswitch"
+  }
+}
+
+
+
+
+
+<!====================================>
+<! Site GPS AM Instance
+<!====================================>
+
+@APP "Instance"
+@OP add
+@CTX "GPS", "AM_S"
+
+{ <Instance>
+  "NOCProfile"
+  { <MEInstanceNo>
+    0
+  }
+  { <LicenseKey>
+    "-800000560080#r#W{x[FzzJ|s{zre(q%jEMkik+rU;1dB1Ic4M0i%BkUz@T~vVkG4Ns[c)F@eAu?Bp*fiu1pc&,d=Gk+I*MD*9duY[`m;TbB1i9dhz6!Ba[6~zz}LBk@2bBsGS~%QV)v7jC:9FiH#SVr0A%V[mP*+ekCe.*h$@r]$!!!S!`796&_4tlK(1f#f5aITco[Z7Do(]`;3qTKlU~3OaCJ[%EjMZ$xC=*$s4"
+  }
+  "am_load"
+  "mgt-cpves078"
+  "sig-cpves078"
+}
+
+<!====================================>
+<! Site GPS FPM Instance
+<!====================================>
+
+@OP add
+@CTX "GPS", "FPM_S"
+
+{ <Instance>
+  "NOCProfile"
+  { <MEInstanceNo>
+    0
+  }
+  { <LicenseKey>
+    "-800000560080#r#W{x[FzzJ|s{zre(q%jEMkik+rU;1dB1Ic4M0i%BkUz@T~vVkG4Ns[c)F@eAu?Bp*fiu1pc&,d=Gk+I*MD*9duY[`m;TbB1i9dhz6!Ba[6~zz}LBk@2bBsGS~%QV)v7jC:9FiH#SVr0A%V[mP*+ekCe.*h$@r]$!!!S!`796&_4tlK(1f#f5aITco[Z7Do(]`;3qTKlU~3OaCJ[%EjMZ$xC=*$s4"
+  }
+  "fpm_load"
+  "mgt-cpves076"
+  "sig-cpves076"
+}
+
+<!====================================>
+<! Site GPS GPSA Instance 0
+<!====================================>
+
+@OP add
+@CTX "GPS", "GPSA"
+
+{ <Instance>
+  "NOCProfile"
+  { <MEInstanceNo>
+    0
+  }
+  { <LicenseKey>
+    "-800000560080#r&euknv!M+i18towFz_%vqTOxw97@f_Ap[5T=?t(5V:d={?wb9d*]wkD1i6`Eo9_4$gL#`i3MpnqdqUZ(bO4!m6uWh!ZyWu~Y&a{ej(m!LsmZgEhIgVCJR+HUx|_r4Vtjvtk0zVrBv`vY=Ag&&?:p;*sfa9GXF)d!!!V!d#TeOMO8PlQ=iF,LHtl!2$,ZN5@kpvXeBq1*c[t6cE`Mdt0M3|Pv.jmOek3{"
+  }
+  "ss_load"
+  "mgt-bpves025"
+  "sig-bpves025"
+}
+
+<!====================================>
+<! Site GPS GPSA Instance 1
+<!====================================>
+
+@OP add
+@CTX "GPS", "GPSA"
+
+{ <Instance>
+  "NOCProfile"
+  { <MEInstanceNo>
+    1
+  }
+  { <LicenseKey>
+    "-800000560080#r&euknv!M+i18towFz_%vqTOxw97@f_Ap[5T=?t(5V:d={?wb9d*]wkD1i6`Eo9_4$gL#`i3MpnqdqUZ(bO4!m6uWh!ZyWu~Y&a{ej(m!LsmZgEhIgVCJR+HUx|_r4Vtjvtk0zVrBv`vY=Ag&&?:p;*sfa9GXF)d!!!V!d#TeOMO8PlQ=iF,LHtl!2$,ZN5@kpvXeBq1*c[t6cE`Mdt0M3|Pv.jmOek3{"
+  }
+  "ss_load"
+  "mgt-bpves023"
+  "sig-bpves023"
+}
+
+<!====================================>
+<! Site GPS GPSB Instance 0
+<!====================================>
+
+@OP add
+@CTX "GPS", "GPSB"
+
+{ <Instance>
+  "NOCProfile"
+  { <MEInstanceNo>
+    0
+  }
+  { <LicenseKey>
+    "-800000560080#r&euknv!M+i18towFz_%vqTOxw97@f_Ap[5T=?t(5V:d={?wb9d*]wkD1i6`Eo9_4$gL#`i3MpnqdqUZ(bO4!m6uWh!ZyWu~Y&a{ej(m!LsmZgEhIgVCJR+HUx|_r4Vtjvtk0zVrBv`vY=Ag&&?:p;*sfa9GXF)d!!!V!d#TeOMO8PlQ=iF,LHtl!2$,ZN5@kpvXeBq1*c[t6cE`Mdt0M3|Pv.jmOek3{"
+  }
+  "ss_load"
+  "mgt-bpves023"
+  "sig-bpves023"
+}
+
+<!====================================>
+<! Site GPS GPSB Instance 1
+<!====================================>
+
+@OP add
+@CTX "GPS", "GPSB"
+
+{ <Instance>
+  "NOCProfile"
+  { <MEInstanceNo>
+    1
+  }
+  { <LicenseKey>
+    "-800000560080#r&euknv!M+i18towFz_%vqTOxw97@f_Ap[5T=?t(5V:d={?wb9d*]wkD1i6`Eo9_4$gL#`i3MpnqdqUZ(bO4!m6uWh!ZyWu~Y&a{ej(m!LsmZgEhIgVCJR+HUx|_r4Vtjvtk0zVrBv`vY=Ag&&?:p;*sfa9GXF)d!!!V!d#TeOMO8PlQ=iF,LHtl!2$,ZN5@kpvXeBq1*c[t6cE`Mdt0M3|Pv.jmOek3{"
+  }
+  "ss_load"
+  "mgt-bpves025"
+  "sig-bpves025"
+}

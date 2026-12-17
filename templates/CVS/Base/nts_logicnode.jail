@@ -1,0 +1,10 @@
+(define logicnode ($id $profile $name $policy $parent $level $strategynode)
+
+   (build <NTS Logic Node>
+   (
+      (if (equals $policy Destination)
+          (apply ntsdestdn ($name $id $parent))
+          (apply ntspolicy (1st(select ntspolicy (0) $id)))
+      )
+   ))
+)

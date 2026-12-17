@@ -1,0 +1,5681 @@
+#
+# ICE Rel 1.6 Alpha Candidate Database Import File for Maidenhead Test Lab.
+#
+# Includes:
+#    Spanish ISUP
+#    ETSI ISUP V1
+#    ANSI ISUP
+#    Spanish PRI
+# Trunks
+#
+#
+# pchap - 26/6/2000
+
+###########################################################################
+# Network Level Data
+###########################################################################
+#
+# Network License Key
+#
+# 1. Network Name
+# 2. License Key
+#
+###########################################################################
+:BEGIN add * * NetworkLicenseData
+NETWORK
+b40a8secbu4pb7o2sffovmagb882m401y9fwb6qx1mrvwxk8b13t8snmqlflb3dfmavbne4bb89i92fq3dogb2bx0q4tv586azn5tifjymab4j9pyw7pmatau4j0amv9mvb4ua7a8t8vlj0
+
+:END
+
+########################################
+# Virtual Router Data
+########################################
+:BEGIN add * * VirtualRouterData
+# Virtual Router Name
+VRBARCPRI
+# Host Address
+47.174.192.106
+# Port
+9110
+
+# Virtual Router Name
+VRBARCSEC
+# Host Address
+47.174.192.100
+# Port
+9110
+
+# Virtual Router Name
+VRMADRPRI
+# Host Address
+47.174.192.100
+# Port
+9060
+
+# Virtual Router Name
+VRMADRSEC
+# Host Address
+47.174.192.106
+# Port
+9060
+
+:END
+
+#########################################################################
+# Site Data
+#########################################################################
+:BEGIN add * * SiteData
+BARCELONA
+
+MADRID
+
+:END
+
+#########################################################################
+# Local SSP Data
+#
+# 1. Local SSP Name
+# 2. Network Indicator (0 = intl, 1 = spare, 2 = National, 3 = reserved
+# 3. Point Code Variant format (0 = ANSI, 1 = ITU Basic 2 = ITU INTL
+# 4. Point code field 1
+# 5. Point code field 2
+# 6. Point code field 3
+#########################################################################
+:BEGIN add * * LocalSSPData
+BARCELONA_SSP
+2
+2
+6
+6
+6
+
+BARC_ETSI_SSP
+2
+2
+0
+0
+0
+
+MADRID_SSP
+2
+2
+6
+6
+7
+
+MADR_ETSI_SSP
+2
+2
+7
+255
+7
+
+:END
+
+#########################################################################
+# Remote SSP Data
+#
+# 1. Remote SSP Name
+# 2. Point code variant format (0=ANSI, 1 = ITU BASIC, 2=ITU INTL
+# 3. Point code field 1
+# 4. Point code field 2
+# 5. Point code field 3
+#
+#########################################################################
+
+:BEGIN add * * RemoteSSPData
+TRAF_SP1
+2
+6
+66
+6
+
+TRAF_SP2
+2
+6
+66
+7
+
+TTF_SPAIN_1
+2
+5
+6
+6
+
+TTF_SPAIN_2
+2
+5
+6
+7
+
+TTF_ETSI_1
+2
+5
+6
+0
+
+TTF_ETSI_2
+2
+5
+6
+1
+
+TTF_ANSI_1
+0
+5
+6
+8
+
+TTF_ANSI_2
+0
+5
+6
+9
+
+UKC90
+2
+5
+8
+6
+
+:END
+
+#######################################################################
+# Site Level Data
+#######################################################################
+#
+#######################################################################
+# MGC Data
+# 1. Instance name
+# 2. License Key
+#######################################################################
+:BEGIN add BARCELONA * MGCData
+BARC001
+b9y8hc470hejb7o2sffovmagb882m401y9fwb65nox3gvp0ob5trt3kvobt2b46lt2vyd2job9g1pfkyro6hajodplj1yc7b1hdfjhmzykyb6n0vft5wdfbb1pt08114s86at3b12o5qk10
+
+:END
+
+:BEGIN add MADRID * MGCData
+MADR001
+b9y8hc470hejb7o2sffovmagb882m401y9fwb65nox3gvp0ob5trt3kvobt2b46lt2vyd2job9g1pfkyro6hajodplj1yc7b1hdfjhmzykyb6n0vft5wdfbb1pt08114s86at3b12o5qk10
+
+:END
+
+#######################################################################
+# Remote SS7 Gateway Data
+#
+# 1. SS7 Gateway Name
+#######################################################################
+:BEGIN add BARCELONA * RemoteSS7GWData
+MDHUSP
+
+MDHETSI
+
+:END
+
+:BEGIN add MADRID * RemoteSS7GWData
+MDHUSP
+
+MDHETSI
+
+:END
+
+#######################################################################
+# Remote SS7 Gateway Interface Data
+# 1. SS7 Gateway Name
+# 2. SS7 Gateway Interface ID (any integer)
+# 3. Remote Host Address
+# 4. Remote Port
+#######################################################################
+:BEGIN add BARCELONA * RemoteSS7GWInterfaceData
+MDHUSP
+1
+47.174.192.204
+50042
+
+MDHUSP
+2
+47.174.192.205
+50042
+
+MDHETSI
+1
+47.174.192.202
+50042
+
+MDHETSI
+2
+47.174.192.203
+50042
+
+:END
+
+:BEGIN add MADRID * RemoteSS7GWInterfaceData
+MDHUSP
+1
+47.174.192.204
+50042
+
+MDHUSP
+2
+47.174.192.205
+50042
+
+MDHETSI
+1
+47.174.192.202
+50042
+
+MDHETSI
+2
+47.174.192.203
+50042
+
+:END
+
+
+######################################################################
+# MGC Level
+######################################################################
+#
+######################################################################
+# MGC Instance Data
+# 1. Role (PRIMARY/SECONDARY)
+# 2. Host Address
+# 3. Base Port
+# 4. Software Version Number
+# 5. Virtual Router Name
+######################################################################
+
+:BEGIN add BARCELONA BARC001 MGCInstanceData
+PRIMARY
+47.174.192.106
+9100
+mdn.ss.mgc1.6.2000W46.5
+VRBARCPRI
+
+SECONDARY
+47.174.192.100
+9100
+mdn.ss.mgc1.6.2000W46.5
+VRBARCSEC
+
+:END
+
+:BEGIN add MADRID MADR001 MGCInstanceData
+PRIMARY
+47.174.192.100
+9050
+mdn.ss.mgc1.6.2000W46.5
+VRMADRPRI
+
+SECONDARY
+47.174.192.106
+9050
+mdn.ss.mgc1.6.2000W46.5
+VRMADRSEC
+
+:END
+
+
+#####################################################################
+# Integer Value Office Parameters
+#####################################################################
+
+:BEGIN update BARCELONA BARC001 IntValueOfficeParmData
+
+LOG_QUEUE_SIZE
+1024
+
+BILLING_QUEUE_SIZE
+1024
+
+OM_SCAN_RATE
+5
+
+:END
+
+:BEGIN update BARCELONA BARC001 StringValueOfficeParmData
+
+LOG_FILE_PATH
+/output/BARCELONA/logs
+
+BILLING_FILE_PATH
+/output/BARCELONA/billing
+
+OM_FILE_PATH
+/output/BARCELONA/om
+
+:END
+
+:BEGIN update BARCELONA BARC001 RecurringEventOfficeParmData
+
+LOG_ROTATION
+EVERY 120
+
+BILLING_ROTATION
+EVERY 120
+
+OM_ROTATION
+EVERY 120
+
+:END
+
+:BEGIN update MADRID MADR001 IntValueOfficeParmData
+
+LOG_QUEUE_SIZE
+1024
+
+BILLING_QUEUE_SIZE
+1024
+
+OM_SCAN_RATE
+5
+
+:END
+
+:BEGIN update MADRID MADR001 StringValueOfficeParmData
+
+LOG_FILE_PATH
+/output/MADRID/logs
+
+BILLING_FILE_PATH
+/output/MADRID/billing
+
+OM_FILE_PATH
+/output/MADRID/om
+
+:END
+
+:BEGIN update MADRID MADR001 RecurringEventOfficeParmData
+LOG_ROTATION
+EVERY 120
+
+BILLING_ROTATION
+EVERY 120
+
+OM_ROTATION
+EVERY 120
+
+:END
+
+
+#####################################################################
+# SS7 Path set data
+#
+# 1. SS7 Gateway Name
+# 2. Local Port
+# 3. IPS7 protocol variant (-1 indicates SCTP transport
+#####################################################################
+
+:BEGIN add BARCELONA BARC001 LocalSS7PathSetData
+MDHUSP
+9111
+-1
+
+MDHETSI
+9211
+-1
+
+:END
+
+:BEGIN add MADRID MADR001 LocalSS7PathSetData
+MDHUSP
+9061
+-1
+
+MDHETSI
+9161
+-1
+
+:END
+
+
+#####################################################################
+# SS7 Path data
+#
+# 1. SS7 Gateway path ID (integer)
+# 2. SS7 Gateway name
+# 3. SS7 Gateway interface ID
+#####################################################################
+
+:BEGIN add BARCELONA BARC001 LocalSS7PathData
+1
+MDHUSP
+1
+
+2
+MDHUSP
+2
+
+1
+MDHETSI
+1
+
+2
+MDHETSI
+2
+
+:END
+
+:BEGIN add MADRID MADR001 LocalSS7PathData
+1
+MDHUSP
+1
+
+2
+MDHUSP
+2
+
+1
+MDHETSI
+1
+
+2
+MDHETSI
+2
+
+:END
+
+#####################################################################
+# RouteSet Data
+#
+# 1. RouteSet Name
+# 2. Local SSP Name
+# 3. Remote SSP Name
+# 4. SS7 Gateway Name
+#####################################################################
+
+:BEGIN add BARCELONA BARC001 RoutesetData
+TRAFSP1BARCRS
+BARCELONA_SSP
+TRAF_SP1
+MDHUSP
+
+TRAFSP2BARCRS
+BARCELONA_SSP
+TRAF_SP2
+MDHUSP
+
+UKC90RTE1
+BARCELONA_SSP
+UKC90
+MDHUSP
+
+TTFSPAINRS
+BARCELONA_SSP
+TTF_SPAIN_1
+MDHUSP
+
+TTFETSIRS
+BARCELONA_SSP
+TTF_ETSI_1
+MDHUSP
+
+DMSETSIRS
+BARC_ETSI_SSP
+UKC90
+MDHETSI
+
+:END
+
+:BEGIN add MADRID MADR001 RoutesetData
+TRAFSP1MADRRS
+MADRID_SSP
+TRAF_SP1
+MDHUSP
+
+TRAFSP2MADRRS
+MADRID_SSP
+TRAF_SP2
+MDHUSP
+
+UKC90RTE2
+MADRID_SSP
+UKC90
+MDHUSP
+
+TTFSPAINRS
+MADRID_SSP
+TTF_SPAIN_2
+MDHUSP
+
+TTFETSIRS
+MADRID_SSP
+TTF_ETSI_2
+MDHUSP
+
+DMSETSIRS
+MADR_ETSI_SSP
+UKC90
+MDHETSI
+
+:END
+
+
+#####################################################################
+# Spanish Circuit Group Data
+#
+# 1. Circuit group name
+# 2. Protocol ID (1 = ANSI ISUP, 2 = ETSI ISUP V1, 3 = Spanish ISUP
+# 3. Routeset name
+#####################################################################
+
+:BEGIN add BARCELONA BARC001 SpanishV1CircuitGroupData
+TRAFSP1_BARC_CKT
+3
+TRAFSP1BARCRS
+
+TRAFSP2_BARC_CKT
+3
+TRAFSP2BARCRS
+
+SPANISH_DMS_CKT
+3
+UKC90RTE1
+
+SPANISH_TTF_CKT
+3
+TTFSPAINRS
+
+:END
+
+:BEGIN add BARCELONA BARC001 ETSIv1CircuitGroupData
+ETSI_TTF_CKT
+2
+TTFETSIRS
+
+:END
+
+:BEGIN add MADRID MADR001 SpanishV1CircuitGroupData
+TRAFSP1_MADR_CKT
+3
+TRAFSP1MADRRS
+
+TRAFSP2_MADR_CKT
+3
+TRAFSP2MADRRS
+
+SPANISH_DMS_CKT
+3
+UKC90RTE2
+
+SPANISH_TTF_CKT
+3
+TTFSPAINRS
+
+:END
+
+:BEGIN add MADRID MADR001 ETSIv1CircuitGroupData
+ETSI_TTF_CKT
+2
+TTFETSIRS
+
+:END
+
+#####################################################################
+# Dialplan Schema Data
+# 1. Dialling plan name
+# 2. Parser (SimpleETSI, SpanishV1, SimpleANSI
+#####################################################################
+:BEGIN add * * DialPlanSchemaData
+dpETSI
+SimpleETSI
+
+dpSpanishV1
+SpanishV1
+
+:END
+
+#####################################################################
+# Access Gateway Protocol Data
+#
+# 1. Protocol (1 = ASPEN 2.0 - no other valid values)
+# 2. Heart Beat Interval
+# 3. Ack Timer
+#####################################################################
+:BEGIN add BARCELONA BARC001 AccessGatewayProtocolData
+1
+5
+5
+
+:END
+
+:BEGIN add MADRID MADR001 AccessGatewayProtocolData
+1
+5
+5
+
+:END
+
+#####################################################################
+# Access Gateway Data
+#
+# 1. Access Gateway Name
+# 2. Remote Host
+# 3. Remote Port
+# 4. Local Port
+# 5. Codec
+# 6. Gateway Protocol
+#####################################################################
+:BEGIN add BARCELONA BARC001 AccessGatewayData
+SGCPGWY1
+47.174.192.150
+9070
+9070
+G.711a
+1
+
+:END
+
+:BEGIN add MADRID MADR001 AccessGatewayData
+SGCPGWY2
+47.174.192.161
+9120
+9120
+G.711a
+1
+
+:END
+
+#####################################################################
+# Endpoint Group Data
+#
+# 1. Endpoint Group Name
+# 2. Parent Endpoint Group Name
+# 3. Access Gateway Name
+# 4. Type of endpoint group (1=DS3, 2=DS1, 3=E3, 4=E1
+#
+# Either 2 or 3 must be set to null
+#####################################################################
+:BEGIN add BARCELONA BARC001 EndpointGroupData
+SGCPGWY1.DS3_2
+null
+SGCPGWY1
+3
+
+:END
+
+:BEGIN add MADRID MADR001 EndpointGroupData
+SGCPGWY2.DS3_3
+null
+SGCPGWY2
+3
+
+:END
+
+#####################################################################
+#
+# Language Data
+#
+# 1. Preferred Language Name
+# 2. Served Country Name
+# 3. Description
+#####################################################################
+:BEGIN add * * LanguageData
+A for Spanish
+Spain
+Language description for Spanish
+
+B for Northern
+Spain
+Language Description for Northerners
+
+C for Scouse
+Spain
+Language Description for Scousers
+
+:END
+
+#####################################################################
+# Spanish V1 Trunk Group Data
+#
+# 1. Trunk group name
+# 2. Circuit group
+# 3. Dialplan schema
+# 4. Direction (0 = 2w, 1 = OG, 2 = IC
+# 5. Bearer Capability (0=unknown, 1=speech, 2=invalid
+# 6. Selection policy (1=ASEQ, 2=DSEQ, 3=MIDL, 4=LIDL
+# 7. Country code
+# 8. Operator
+# 9. Network Boundary
+# 10. Satellite Circuit
+# 11. Echo control device
+# 12. Continuity Testing
+# 13. Continuity Frequency
+# 14. Conference msg
+# 15. Hop Counter
+# 16. Carrier Identification
+# 17. Jurisdiction Info
+# 18. Original Called Number
+# 19. Redirecting Number
+# 20. Redirecting Info
+# 21. Access Transport
+# 22. Generic Address
+# 23. Generic Number
+# 24. Redirect Capability
+# 25. Redirect Counter
+# 26. Called Party Number
+# 27. Charge Info
+# 28. Preferred Language
+# 29. Min Digits
+# 30. Max Digits
+######################################################################
+:BEGIN add BARCELONA BARC001 SpanishV1TrunkGroupData
+TTFESISBWE@BARC001.BARCELONA
+SPANISH_TTF_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+f
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+A for Spanish
+5
+18
+
+TTFESISBWO@BARC001.BARCELONA
+SPANISH_TTF_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+f
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+A for Spanish
+5
+18
+
+TRAF_E1_SP2@BARC001.BARCELONA
+TRAFSP2_BARC_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+true
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+A for Spanish
+5
+22
+
+TLFLOC1@BARC001.BARCELONA
+SPANISH_DMS_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+true
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+A for Spanish
+5
+22
+
+TLFLOC2@BARC001.BARCELONA
+SPANISH_DMS_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+true
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+A for Spanish
+5
+22
+
+TLFLOC3@BARC001.BARCELONA
+SPANISH_DMS_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+true
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+A for Spanish
+5
+22
+
+TLFLOC4@BARC001.BARCELONA
+SPANISH_DMS_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+true
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+A for Spanish
+5
+22
+
+TLFLOC5@BARC001.BARCELONA
+SPANISH_DMS_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+true
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+A for Spanish
+5
+22
+
+:END
+
+:BEGIN add MADRID MADR001 SpanishV1TrunkGroupData
+TTFESISBWE@MADR001.MADRID
+SPANISH_TTF_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+f
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+B for Northern
+5
+18
+
+TTFESISBWO@MADR001.MADRID
+SPANISH_TTF_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+f
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+B for Northern
+5
+18
+
+TRAF_E1_SP2@MADR001.MADRID
+TRAFSP2_MADR_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+true
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+B for Northern
+5
+22
+
+MADRMAD@MADR001.MADRID
+SPANISH_DMS_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+true
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+B for Northern
+5
+22
+
+MADRAVI@MADR001.MADRID
+SPANISH_DMS_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+true
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+B for Northern
+5
+22
+
+MADRSEG@MADR001.MADRID
+SPANISH_DMS_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+true
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+B for Northern
+5
+22
+
+MADRTEN@MADR001.MADRID
+SPANISH_DMS_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+true
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+B for Northern
+5
+22
+
+MADRTOL@MADR001.MADRID
+SPANISH_DMS_CKT
+dpSpanishV1
+0
+1
+3
+34
+f
+f
+f
+true
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+B for Northern
+5
+22
+
+:END
+
+######################################################################
+# ETSI ISUP V1 Trunk Group Data
+#
+# 1. Trunk group name
+# 2. Circuit group
+# 3. Dialplan schema
+# 4. Direction (0 = 2w, 1 = OG, 2 = IC
+# 5. Bearer Capability (0=unknown, 1=speech, 2=invalid
+# 6. Selection policy (1=ASEQ, 2=DSEQ, 3=MIDL, 4=LIDL
+# 7. Country code
+# 8. Operator
+# 9. Network Boundary
+# 10. Satellite Circuit
+# 11. Echo control device
+# 12. Continuity Testing
+# 13. Continuity Frequency
+# 14. Conference msg
+# 15. Hop Counter
+# 16. Carrier Identification
+# 17. Jurisdiction Info
+# 18. Original Called Number
+# 19. Redirecting Number
+# 20. Redirecting Info
+# 21. Access Transport
+# 22. Generic Address
+# 23. Generic Number
+# 24. Redirect Capability
+# 25. Redirect Counter
+# 26. Called Party Number
+# 27. Charge Info
+# 28. Preferred Language
+# 29. Min Digits
+# 30. Max Digits
+######################################################################
+:BEGIN add BARCELONA BARC001 ETSIv1TrunkGroupData
+TTFV1ISBWE@BARC001.BARCELONA
+ETSI_TTF_CKT
+dpETSI
+0
+1
+3
+34
+f
+f
+f
+f
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+C for Scouse
+5
+18
+
+TTFV1ISBWO@BARC001.BARCELONA
+ETSI_TTF_CKT
+dpETSI
+0
+1
+3
+34
+f
+f
+f
+f
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+C for Scouse
+5
+18
+
+:END
+
+:BEGIN add MADRID MADR001 ETSIv1TrunkGroupData
+TTFV1ISBWE@MADR001.MADRID
+ETSI_TTF_CKT
+dpETSI
+0
+1
+3
+34
+f
+f
+f
+f
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+C for Scouse
+5
+18
+
+TTFV1ISBWO@MADR001.MADRID
+ETSI_TTF_CKT
+dpETSI
+0
+1
+3
+34
+f
+f
+f
+f
+f
+1
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+f
+C for Scouse
+5
+18
+
+:END
+
+#####################################################################
+# Spanish V1 Circuit Data
+#
+# 1. Trunk Member ID
+# 2. Trunk Group
+# 3. End point
+# 4. CIC
+# 5. Circuit Group
+#####################################################################
+:BEGIN add BARCELONA BARC001 SpanishV1CircuitData
+1
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.1
+1
+TRAFSP2_BARC_CKT
+
+2
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.2
+2
+TRAFSP2_BARC_CKT
+
+3
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.3
+3
+TRAFSP2_BARC_CKT
+
+4
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.4
+4
+TRAFSP2_BARC_CKT
+
+5
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.5
+5
+TRAFSP2_BARC_CKT
+
+6
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.6
+6
+TRAFSP2_BARC_CKT
+
+7
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.7
+7
+TRAFSP2_BARC_CKT
+
+8
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.8
+8
+TRAFSP2_BARC_CKT
+
+9
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.9
+9
+TRAFSP2_BARC_CKT
+
+10
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.10
+10
+TRAFSP2_BARC_CKT
+
+11
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.11
+11
+TRAFSP2_BARC_CKT
+
+12
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.12
+12
+TRAFSP2_BARC_CKT
+
+13
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.13
+13
+TRAFSP2_BARC_CKT
+
+14
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.14
+14
+TRAFSP2_BARC_CKT
+
+15
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.15
+15
+TRAFSP2_BARC_CKT
+
+16
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.16
+16
+TRAFSP2_BARC_CKT
+
+17
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.17
+17
+TRAFSP2_BARC_CKT
+
+18
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.18
+18
+TRAFSP2_BARC_CKT
+
+19
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.19
+19
+TRAFSP2_BARC_CKT
+
+20
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.20
+20
+TRAFSP2_BARC_CKT
+
+21
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.21
+21
+TRAFSP2_BARC_CKT
+
+22
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.22
+22
+TRAFSP2_BARC_CKT
+
+23
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.23
+23
+TRAFSP2_BARC_CKT
+
+24
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.24
+24
+TRAFSP2_BARC_CKT
+
+25
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.25
+25
+TRAFSP2_BARC_CKT
+
+26
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.26
+26
+TRAFSP2_BARC_CKT
+
+27
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.27
+27
+TRAFSP2_BARC_CKT
+
+28
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.28
+28
+TRAFSP2_BARC_CKT
+
+29
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.29
+29
+TRAFSP2_BARC_CKT
+
+30
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.30
+30
+TRAFSP2_BARC_CKT
+
+31
+TRAF_E1_SP2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.3.31
+31
+TRAFSP2_BARC_CKT
+
+1
+TLFLOC1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.1
+101
+SPANISH_DMS_CKT
+
+2
+TLFLOC1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.2
+102
+SPANISH_DMS_CKT
+
+3
+TLFLOC1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.3
+103
+SPANISH_DMS_CKT
+
+4
+TLFLOC1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.4
+104
+SPANISH_DMS_CKT
+
+5
+TLFLOC1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.5
+105
+SPANISH_DMS_CKT
+
+1
+TLFLOC2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.6
+106
+SPANISH_DMS_CKT
+
+2
+TLFLOC2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.7
+107
+SPANISH_DMS_CKT
+
+3
+TLFLOC2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.8
+108
+SPANISH_DMS_CKT
+
+4
+TLFLOC2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.9
+109
+SPANISH_DMS_CKT
+
+5
+TLFLOC2@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.10
+110
+SPANISH_DMS_CKT
+
+1
+TLFLOC3@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.11
+111
+SPANISH_DMS_CKT
+
+2
+TLFLOC3@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.12
+112
+SPANISH_DMS_CKT
+
+3
+TLFLOC3@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.13
+113
+SPANISH_DMS_CKT
+
+4
+TLFLOC3@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.14
+114
+SPANISH_DMS_CKT
+
+5
+TLFLOC3@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.15
+115
+SPANISH_DMS_CKT
+
+1
+TLFLOC4@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.17
+116
+SPANISH_DMS_CKT
+
+2
+TLFLOC4@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.18
+117
+SPANISH_DMS_CKT
+
+3
+TLFLOC4@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.19
+118
+SPANISH_DMS_CKT
+
+4
+TLFLOC4@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.20
+119
+SPANISH_DMS_CKT
+
+5
+TLFLOC4@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.21
+120
+SPANISH_DMS_CKT
+
+1
+TLFLOC5@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.22
+121
+SPANISH_DMS_CKT
+
+2
+TLFLOC5@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.23
+122
+SPANISH_DMS_CKT
+
+3
+TLFLOC5@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.24
+123
+SPANISH_DMS_CKT
+
+4
+TLFLOC5@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.25
+124
+SPANISH_DMS_CKT
+
+5
+TLFLOC5@BARC001.BARCELONA
+SGCPGWY1.DS3_2.1.26
+125
+SPANISH_DMS_CKT
+
+1
+TTFESISBWE@BARC001.BARCELONA
+SGCPGWY1.DS3_2.2.7
+1007
+SPANISH_TTF_CKT
+
+2
+TTFESISBWE@BARC001.BARCELONA
+SGCPGWY1.DS3_2.2.8
+1008
+SPANISH_TTF_CKT
+
+3
+TTFESISBWE@BARC001.BARCELONA
+SGCPGWY1.DS3_2.2.9
+1009
+SPANISH_TTF_CKT
+
+1
+TTFESISBWO@BARC001.BARCELONA
+SGCPGWY1.DS3_2.2.10
+1010
+SPANISH_TTF_CKT
+
+2
+TTFESISBWO@BARC001.BARCELONA
+SGCPGWY1.DS3_2.2.11
+1011
+SPANISH_TTF_CKT
+
+3
+TTFESISBWO@BARC001.BARCELONA
+SGCPGWY1.DS3_2.2.12
+1012
+SPANISH_TTF_CKT
+
+:END
+
+:BEGIN add MADRID MADR001 SpanishV1CircuitData
+1
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.1
+1
+TRAFSP2_MADR_CKT
+
+2
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.2
+2
+TRAFSP2_MADR_CKT
+
+3
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.3
+3
+TRAFSP2_MADR_CKT
+
+4
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.4
+4
+TRAFSP2_MADR_CKT
+
+5
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.5
+5
+TRAFSP2_MADR_CKT
+
+6
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.6
+6
+TRAFSP2_MADR_CKT
+
+7
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.7
+7
+TRAFSP2_MADR_CKT
+
+8
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.8
+8
+TRAFSP2_MADR_CKT
+
+9
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.9
+9
+TRAFSP2_MADR_CKT
+
+10
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.10
+10
+TRAFSP2_MADR_CKT
+
+11
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.11
+11
+TRAFSP2_MADR_CKT
+
+12
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.12
+12
+TRAFSP2_MADR_CKT
+
+13
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.13
+13
+TRAFSP2_MADR_CKT
+
+14
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.14
+14
+TRAFSP2_MADR_CKT
+
+15
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.15
+15
+TRAFSP2_MADR_CKT
+
+16
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.16
+16
+TRAFSP2_MADR_CKT
+
+17
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.17
+17
+TRAFSP2_MADR_CKT
+
+18
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.18
+18
+TRAFSP2_MADR_CKT
+
+19
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.19
+19
+TRAFSP2_MADR_CKT
+
+20
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.20
+20
+TRAFSP2_MADR_CKT
+
+21
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.21
+21
+TRAFSP2_MADR_CKT
+
+22
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.22
+22
+TRAFSP2_MADR_CKT
+
+23
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.23
+23
+TRAFSP2_MADR_CKT
+
+24
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.24
+24
+TRAFSP2_MADR_CKT
+
+25
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.25
+25
+TRAFSP2_MADR_CKT
+
+26
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.26
+26
+TRAFSP2_MADR_CKT
+
+27
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.27
+27
+TRAFSP2_MADR_CKT
+
+28
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.28
+28
+TRAFSP2_MADR_CKT
+
+29
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.29
+29
+TRAFSP2_MADR_CKT
+
+30
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.30
+30
+TRAFSP2_MADR_CKT
+
+31
+TRAF_E1_SP2@MADR001.MADRID
+SGCPGWY2.DS3_3.3.31
+31
+TRAFSP2_MADR_CKT
+
+1
+MADRMAD@MADR001.MADRID
+SGCPGWY2.DS3_3.1.1
+201
+SPANISH_DMS_CKT
+
+2
+MADRMAD@MADR001.MADRID
+SGCPGWY2.DS3_3.1.2
+202
+SPANISH_DMS_CKT
+
+3
+MADRMAD@MADR001.MADRID
+SGCPGWY2.DS3_3.1.3
+203
+SPANISH_DMS_CKT
+
+4
+MADRMAD@MADR001.MADRID
+SGCPGWY2.DS3_3.1.4
+204
+SPANISH_DMS_CKT
+
+5
+MADRMAD@MADR001.MADRID
+SGCPGWY2.DS3_3.1.5
+205
+SPANISH_DMS_CKT
+
+1
+MADRAVI@MADR001.MADRID
+SGCPGWY2.DS3_3.1.6
+206
+SPANISH_DMS_CKT
+
+2
+MADRAVI@MADR001.MADRID
+SGCPGWY2.DS3_3.1.7
+207
+SPANISH_DMS_CKT
+
+3
+MADRAVI@MADR001.MADRID
+SGCPGWY2.DS3_3.1.8
+208
+SPANISH_DMS_CKT
+
+4
+MADRAVI@MADR001.MADRID
+SGCPGWY2.DS3_3.1.9
+209
+SPANISH_DMS_CKT
+
+5
+MADRAVI@MADR001.MADRID
+SGCPGWY2.DS3_3.1.10
+210
+SPANISH_DMS_CKT
+
+1
+MADRSEG@MADR001.MADRID
+SGCPGWY2.DS3_3.1.11
+211
+SPANISH_DMS_CKT
+
+2
+MADRSEG@MADR001.MADRID
+SGCPGWY2.DS3_3.1.12
+212
+SPANISH_DMS_CKT
+
+3
+MADRSEG@MADR001.MADRID
+SGCPGWY2.DS3_3.1.13
+213
+SPANISH_DMS_CKT
+
+4
+MADRSEG@MADR001.MADRID
+SGCPGWY2.DS3_3.1.14
+214
+SPANISH_DMS_CKT
+
+5
+MADRSEG@MADR001.MADRID
+SGCPGWY2.DS3_3.1.15
+215
+SPANISH_DMS_CKT
+
+1
+MADRTOL@MADR001.MADRID
+SGCPGWY2.DS3_3.1.17
+216
+SPANISH_DMS_CKT
+
+2
+MADRTOL@MADR001.MADRID
+SGCPGWY2.DS3_3.1.18
+217
+SPANISH_DMS_CKT
+
+3
+MADRTOL@MADR001.MADRID
+SGCPGWY2.DS3_3.1.19
+218
+SPANISH_DMS_CKT
+
+4
+MADRTOL@MADR001.MADRID
+SGCPGWY2.DS3_3.1.20
+219
+SPANISH_DMS_CKT
+
+5
+MADRTOL@MADR001.MADRID
+SGCPGWY2.DS3_3.1.21
+220
+SPANISH_DMS_CKT
+
+1
+MADRTEN@MADR001.MADRID
+SGCPGWY2.DS3_3.1.22
+221
+SPANISH_DMS_CKT
+
+2
+MADRTEN@MADR001.MADRID
+SGCPGWY2.DS3_3.1.23
+222
+SPANISH_DMS_CKT
+
+3
+MADRTEN@MADR001.MADRID
+SGCPGWY2.DS3_3.1.24
+223
+SPANISH_DMS_CKT
+
+4
+MADRTEN@MADR001.MADRID
+SGCPGWY2.DS3_3.1.25
+224
+SPANISH_DMS_CKT
+
+5
+MADRTEN@MADR001.MADRID
+SGCPGWY2.DS3_3.1.26
+225
+SPANISH_DMS_CKT
+
+1
+TTFESISBWE@MADR001.MADRID
+SGCPGWY2.DS3_3.2.7
+1007
+SPANISH_TTF_CKT
+
+2
+TTFESISBWE@MADR001.MADRID
+SGCPGWY2.DS3_3.2.8
+1008
+SPANISH_TTF_CKT
+
+3
+TTFESISBWE@MADR001.MADRID
+SGCPGWY2.DS3_3.2.9
+1009
+SPANISH_TTF_CKT
+
+1
+TTFESISBWO@MADR001.MADRID
+SGCPGWY2.DS3_3.2.10
+1010
+SPANISH_TTF_CKT
+
+2
+TTFESISBWO@MADR001.MADRID
+SGCPGWY2.DS3_3.2.11
+1011
+SPANISH_TTF_CKT
+
+3
+TTFESISBWO@MADR001.MADRID
+SGCPGWY2.DS3_3.2.12
+1012
+SPANISH_TTF_CKT
+
+:END
+
+#####################################################################
+# ETSI ISUP V1 Circuit Data
+# 
+# 1. Trunk Member
+# 2. Trunk Group
+# 3. Endpoint
+# 4. CIC
+# 5. Circuit Group
+#####################################################################
+:BEGIN add BARCELONA BARC001 ETSIv1CircuitData
+1
+TTFV1ISBWE@BARC001.BARCELONA
+SGCPGWY1.DS3_2.2.1
+1001
+ETSI_TTF_CKT
+
+2
+TTFV1ISBWE@BARC001.BARCELONA
+SGCPGWY1.DS3_2.2.2
+1002
+ETSI_TTF_CKT
+
+3
+TTFV1ISBWE@BARC001.BARCELONA
+SGCPGWY1.DS3_2.2.3
+1003
+ETSI_TTF_CKT
+
+1
+TTFV1ISBWO@BARC001.BARCELONA
+SGCPGWY1.DS3_2.2.4
+1004
+ETSI_TTF_CKT
+
+2
+TTFV1ISBWO@BARC001.BARCELONA
+SGCPGWY1.DS3_2.2.5
+1005
+ETSI_TTF_CKT
+
+3
+TTFV1ISBWO@BARC001.BARCELONA
+SGCPGWY1.DS3_2.2.6
+1006
+ETSI_TTF_CKT
+
+:END
+
+:BEGIN add MADRID MADR001 ETSIv1CircuitData
+1
+TTFV1ISBWE@MADR001.MADRID
+SGCPGWY2.DS3_3.2.1
+1001
+ETSI_TTF_CKT
+
+2
+TTFV1ISBWE@MADR001.MADRID
+SGCPGWY2.DS3_3.2.2
+1002
+ETSI_TTF_CKT
+
+3
+TTFV1ISBWE@MADR001.MADRID
+SGCPGWY2.DS3_3.2.3
+1003
+ETSI_TTF_CKT
+
+1
+TTFV1ISBWO@MADR001.MADRID
+SGCPGWY2.DS3_3.2.4
+1004
+ETSI_TTF_CKT
+
+2
+TTFV1ISBWO@MADR001.MADRID
+SGCPGWY2.DS3_3.2.5
+1005
+ETSI_TTF_CKT
+
+3
+TTFV1ISBWO@MADR001.MADRID
+SGCPGWY2.DS3_3.2.6
+1006
+ETSI_TTF_CKT
+
+:END
+
+
+###################################################################
+# PRI DATA
+#
+###################################################################
+###########################################
+#
+# PRI Gateway
+#
+###########################################
+#
+# PRI Gateway Config
+#
+# 1. Name
+# 2. Local Port
+#
+###########################################
+:BEGIN add BARCELONA BARC001 IsdnSigGatewayProfileData
+BARC001
+22341
+ 
+:END
+
+:BEGIN add MADRID MADR001 IsdnSigGatewayProfileData
+MADR001
+22345
+
+:END
+
+
+###########################################
+#
+# PRI Gateway
+#
+# 1. Gateway Name
+# 2. Remote Host
+# 3. Remote Port
+# 4. Gateway Config
+#
+###########################################
+:BEGIN add BARCELONA BARC001 IsdnSigGatewayData
+PRI_GW_BARC_1
+47.174.192.150
+9900
+BARC001
+
+:END
+
+:BEGIN add MADRID MADR001 IsdnSigGatewayData
+PRI_GW_MADR_1
+47.174.192.161
+9900  
+MADR001
+
+:END
+
+###########################################
+#
+# PRI D-channel
+#
+# 1. Name
+# 2. Role
+# 3. Gateway
+# 4. Endpoint
+#
+###########################################
+:BEGIN add BARCELONA BARC001 IsdnSigDchannelData
+BARC_DCH_4
+PRIMARY
+PRI_GW_BARC_1
+SGCPGWY1.DS3_2.4.16
+
+BARC_DCH_5
+PRIMARY
+PRI_GW_BARC_1
+SGCPGWY1.DS3_2.5.16
+
+BARC_DCH_6
+PRIMARY
+PRI_GW_BARC_1
+SGCPGWY1.DS3_2.6.16
+
+:END
+
+:BEGIN add MADRID MADR001 IsdnSigDchannelData
+MADR_DCH_4
+PRIMARY
+PRI_GW_MADR_1
+SGCPGWY2.DS3_3.4.16
+
+MADR_DCH_5
+PRIMARY
+PRI_GW_MADR_1
+SGCPGWY2.DS3_3.5.16
+
+MADR_DCH_6
+PRIMARY
+PRI_GW_MADR_1
+SGCPGWY2.DS3_3.6.16
+
+:END
+
+###########################################
+#
+# DialPlan for PRI
+#
+###########################################
+#
+# PRI Dial Plan
+#
+# 1. Schema Name
+# 2. Parser
+#
+###########################################
+:BEGIN add * * DialPlanSchemaData
+dpPRI
+SimplePRI
+
+dpSPRI
+SpanishPRI
+
+:END
+
+###########################################
+#
+# PRI Provisioning Group
+#
+# 1. Provisioning Group Name
+# 2. Protocol Id (6 = SPANISH PRI)
+# 3. CLIP Subscribed
+# 4. CLIR Subscribed
+# 5. COLP Subscribed
+# 6. COLR Subscribed
+# 7. MCID Subscribed
+#
+###########################################
+:BEGIN add BARCELONA BARC001 SpanishPRIProvisioningGroupData
+
+SPRIPG_BARC1
+6
+# CLIP Subscribed
+true
+# CLIR Subscribed
+true
+# COLP Subscribed
+true
+# COLR Subscribed
+true
+# MCID Subscribed
+true 
+
+TTFPRIPG_BARC1
+6
+# CLIP Subscribed
+true
+# CLIR Subscribed
+true
+# COLP Subscribed
+true
+# COLR Subscribed
+true
+# MCID Subscribed
+true 
+
+INETPRIPG_BARC1
+6
+# CLIP Subscribed
+true
+# CLIR Subscribed
+true
+# COLP Subscribed
+true
+# COLR Subscribed
+true
+# MCID Subscribed
+true
+
+:END
+
+:BEGIN add MADRID MADR001 SpanishPRIProvisioningGroupData
+
+SPRIPG_MADR1
+6
+# CLIP Subscribed
+false
+# CLIR Subscribed
+false
+# COLP Subscribed
+false
+# COLR Subscribed
+false
+# MCID Subscribed
+false 
+
+TTFPRIPG_MADR1 
+6
+# CLIP Subscribed
+false
+# CLIR Subscribed
+false
+# COLP Subscribed
+false
+# COLR Subscribed
+false
+# MCID Subscribed
+false 
+
+INETPRIPG_MADR1
+6
+# CLIP Subscribed
+false
+# CLIR Subscribed
+false
+# COLP Subscribed
+false
+# COLR Subscribed
+false
+# MCID Subscribed
+false
+
+:END
+
+###########################################
+#
+# PRI Circuit Group 
+#
+# 1. Name
+# 2. Protocol
+# 3. Primary D Channel
+# 4. Provisioning Group
+# 5. Backup D Channel
+#
+###########################################
+:BEGIN add BARCELONA BARC001 SpanishPRICircuitGroupData
+SPRICG_BARC1
+6
+BARC_DCH_4
+SPRIPG_BARC1
+
+TTFANPRI_CG
+6
+BARC_DCH_5
+TTFPRIPG_BARC1
+
+INETPRI_CG
+6
+BARC_DCH_6
+INETPRIPG_BARC1
+
+:END
+
+:BEGIN add MADRID MADR001 SpanishPRICircuitGroupData
+SPRICG_MADR1
+6
+MADR_DCH_4
+SPRIPG_MADR1
+
+TTFANPRI_CG
+6
+MADR_DCH_5
+TTFPRIPG_MADR1
+
+INETPRI_CG
+6
+MADR_DCH_6
+INETPRIPG_MADR1
+
+:END
+
+ 
+###########################################
+#
+# PRI Carrier Interface
+#
+# 1. Circuit Group
+# 2. Interface Id
+# 3. EndPoint Group
+#
+###########################################
+:BEGIN add BARCELONA BARC001 SpanishPRICarrierInterfaceData
+SPRICG_BARC1
+4
+SGCPGWY1.DS3_2.4
+
+TTFANPRI_CG
+5
+SGCPGWY1.DS3_2.5
+
+INETPRI_CG
+6
+SGCPGWY1.DS3_2.6
+
+:END
+
+:BEGIN add MADRID MADR001 SpanishPRICarrierInterfaceData
+SPRICG_MADR1
+4
+SGCPGWY2.DS3_3.4
+
+TTFANPRI_CG
+5
+SGCPGWY2.DS3_3.5
+
+INETPRI_CG
+6
+SGCPGWY2.DS3_3.6
+
+:END
+
+###########################################
+#
+# PRI Trunk Group
+#
+# 1. Name
+# 2. Circuit Group
+# 3. Dial Plan Schema
+# 4. Direction
+# 5. Bearer Cap
+# 6. Trunk Selection Policy
+# 7. Country Code
+# 8. Operator
+# 9. Network Boundary
+#10. Overlap Allowed
+#11. Min digs
+#12. Max Digs
+#13. CLIP Presentation Indicator
+#14. COLP Presentation Indicator
+#15. CLIR Presentation Mode
+#16. CLIR Default CLI Digits
+#17. CLIR Overlay CLI TON
+#18. CLIR User Provided Digits
+#19. CLIR Overlay CLI Digits
+#20. CLIR No Screening
+#21. COLR Presentation Mode
+#22. COLR Default ConnNum Digits
+#23. COLR Overlay ConnNum TON
+#24. COLR User Provided Digits
+#25. COLR Overlay ConnNum Digits
+#26. COLR No Screening
+#27. Preferred Language
+#28. VPN Trunk state (1 = Public, 2 = Private)
+#29. VPN CLI state (1 = Public, 2 = Private)
+# 
+#
+###########################################
+:BEGIN add BARCELONA BARC001 SpanishPRITrunkGroupData
+
+IPCPRITEST1@BARC001.BARCELONA
+SPRICG_BARC1
+dpSPRI
+0
+1
+3
+34
+f
+f
+true
+3
+20 
+# CLIP Presentation Indicator (1= pass PI received, 2 = override restrict)
+2
+# COLP Presentation Indicator (1= pass PI received, 2 = override restrict)
+1
+# CLIR Presentation Mode (1 = temp allow, 2 = temp restrict, 3 = perm restrict)
+1
+# CLIR Default CLI Digits
+01628430000
+# CLIR Overlay CLI TON (1= natl, 2 = intl)
+1
+# CLIR User Provided Digits
+4
+# CLIR Overlay CLI Digits
+01628440000
+# CLIR No Screening
+false
+# COLR Presentation Mode (1 = temp allow, 2 = temp restrict, 3 = perm restrict)
+1
+# COLR Default ConnNum Digits
+01628440000
+# COLR Overlay ConnNum TON (1= natl, 2 = intl)
+1
+# COLR User Provided Digits 
+4
+# COLR Overlay ConnNum Digits
+01628450000
+# COLR No Screening
+false
+# Preferred Language
+A for Spanish
+# VPN Trunk state (1 = Public, 2 = Private)
+1
+# VPN CLI state (1 = Public, 2 = Private)
+1
+
+TTFANPRI@BARC001.BARCELONA
+TTFANPRI_CG
+dpSPRI
+0
+1
+3
+34
+f
+f
+false
+3
+18
+# CLIP Presentation Indicator (1= pass PI received, 2 = override restrict)
+2
+# COLP Presentation Indicator (1= pass PI received, 2 = override restrict)
+1
+# CLIR Presentation Mode (1 = temp allow, 2 = temp restrict, 3 = perm restrict)
+1
+# CLIR Default CLI Digits
+01628430000
+# CLIR Overlay CLI TON (1= natl, 2 = intl)
+1
+# CLIR User Provided Digits
+4
+# CLIR Overlay CLI Digits
+01628440000
+# CLIR No Screening
+false
+# COLR Presentation Mode (1 = temp allow, 2 = temp restrict, 3 = perm restrict)
+1
+# COLR Default ConnNum Digits
+01628440000
+# COLR Overlay ConnNum TON (1= natl, 2 = intl)
+1
+# COLR User Provided Digits 
+4
+# COLR Overlay ConnNum Digits
+01628450000
+# COLR No Screening
+false
+# Preferred Language
+A for Spanish
+# VPN Trunk state (1 = Public, 2 = Private)
+1
+# VPN CLI state (1 = Public, 2 = Private)
+1
+
+INETPRITG1@BARC001.BARCELONA
+INETPRI_CG
+dpSPRI
+0
+1
+3
+34
+f
+f
+false
+3
+18
+# CLIP Presentation Indicator (1= pass PI received, 2 = override restrict)
+2
+# COLP Presentation Indicator (1= pass PI received, 2 = override restrict)
+1
+# CLIR Presentation Mode (1 = temp allow, 2 = temp restrict, 3 = perm restrict)
+1
+# CLIR Default CLI Digits
+01628430000
+# CLIR Overlay CLI TON (1= natl, 2 = intl)
+1
+# CLIR User Provided Digits
+4
+# CLIR Overlay CLI Digits
+01628440000
+# CLIR No Screening
+false
+# COLR Presentation Mode (1 = temp allow, 2 = temp restrict, 3 = perm restrict)
+1
+# COLR Default ConnNum Digits
+01628440000
+# COLR Overlay ConnNum TON (1= natl, 2 = intl)
+1
+# COLR User Provided Digits 
+4
+# COLR Overlay ConnNum Digits
+01628450000
+# COLR No Screening
+false
+# Preferred Language
+A for Spanish
+# VPN Trunk state (1 = Public, 2 = Private)
+1
+# VPN CLI state (1 = Public, 2 = Private)
+1
+
+:END
+
+:BEGIN add MADRID MADR001 SpanishPRITrunkGroupData
+
+IPCPRITEST2@MADR001.MADRID
+SPRICG_MADR1
+dpSPRI
+0
+1
+3
+34
+f
+f
+true
+3
+20
+# CLIP Presentation Indicator (1= pass PI received, 2 = override restrict)
+1
+# COLP Presentation Indicator (1= pass PI received, 2 = override restrict)
+1
+# CLIR Presentation Mode (1 = temp allow, 2 = temp restrict, 3 = perm restrict)
+1
+# CLIR Default CLI Digits
+01628430000
+# CLIR Overlay CLI TON (1= natl, 2 = intl)
+1
+# CLIR User Provided Digits
+3
+# CLIR Overlay CLI Digits
+01628431111
+# CLIR No Screening
+false
+# COLR Presentation Mode (1 = temp allow, 2 = temp restrict, 3 = perm restrict)
+1
+# COLR Default ConnNum Digits
+01628431111
+# COLR Overlay ConnNum TON (1= natl, 2 = intl)
+1
+# COLR User Provided Digits 
+3
+# COLR Overlay ConnNum Digits
+01628430000
+# COLR No Screening
+false
+# Preferred Language
+A for Spanish
+# VPN Trunk state (1 = Public, 2 = Private)
+1
+# VPN CLI state (1 = Public, 2 = Private)
+1
+
+TTFANPRI@MADR001.MADRID
+TTFANPRI_CG
+dpSPRI
+0
+1
+3
+34
+f
+f
+false
+3
+18
+# CLIP Presentation Indicator (1= pass PI received, 2 = override restrict)
+1
+# COLP Presentation Indicator (1= pass PI received, 2 = override restrict)
+1
+# CLIR Presentation Mode (1 = temp allow, 2 = temp restrict, 3 = perm restrict)
+1
+# CLIR Default CLI Digits
+01628430000
+# CLIR Overlay CLI TON (1= natl, 2 = intl)
+1
+# CLIR User Provided Digits
+3
+# CLIR Overlay CLI Digits
+01628431111
+# CLIR No Screening
+false
+# COLR Presentation Mode (1 = temp allow, 2 = temp restrict, 3 = perm restrict)
+1
+# COLR Default ConnNum Digits
+01628431111
+# COLR Overlay ConnNum TON (1= natl, 2 = intl)
+1
+# COLR User Provided Digits 
+3
+# COLR Overlay ConnNum Digits
+01628430000
+# COLR No Screening
+false
+# Preferred Language
+A for Spanish
+# VPN Trunk state (1 = Public, 2 = Private)
+1
+# VPN CLI state (1 = Public, 2 = Private)
+1
+
+INETPRITG1@MADR001.MADRID
+INETPRI_CG
+dpSPRI
+0
+1
+3
+34
+f
+f
+false
+3
+18
+# CLIP Presentation Indicator (1= pass PI received, 2 = override restrict)
+1
+# COLP Presentation Indicator (1= pass PI received, 2 = override restrict)
+1
+# CLIR Presentation Mode (1 = temp allow, 2 = temp restrict, 3 = perm restrict)
+1
+# CLIR Default CLI Digits
+01628430000
+# CLIR Overlay CLI TON (1= natl, 2 = intl)
+1
+# CLIR User Provided Digits
+3
+# CLIR Overlay CLI Digits
+01628431111
+# CLIR No Screening
+false
+# COLR Presentation Mode (1 = temp allow, 2 = temp restrict, 3 = perm restrict)
+1
+# COLR Default ConnNum Digits
+01628431111
+# COLR Overlay ConnNum TON (1= natl, 2 = intl)
+1
+# COLR User Provided Digits 
+3
+# COLR Overlay ConnNum Digits
+01628430000
+# COLR No Screening
+false
+# Preferred Language
+A for Spanish
+# VPN Trunk state (1 = Public, 2 = Private)
+1
+# VPN CLI state (1 = Public, 2 = Private)
+1
+
+:END
+
+###########################################
+#
+# PRI B Channel
+#
+# 1. Member
+# 2. Trunk Group
+# 3. Endpoint
+# 4. Slot
+# 5. Carrier Interface
+#
+###########################################
+:BEGIN add BARCELONA BARC001 SpanishPRIBChannelData
+1
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.1
+1
+4
+
+2
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.2
+2
+4
+
+3
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.3
+3
+4
+
+4
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.4
+4
+4
+
+5
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.5
+5
+4
+
+6
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.6
+6
+4
+
+7
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.7
+7
+4
+
+8
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.8
+8
+4
+ 
+9
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.9
+9
+4
+
+10
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.10
+10
+4
+
+11
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.11
+11
+4
+
+12
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.12
+12
+4
+
+13
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.13
+13
+4
+
+14
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.14
+14
+4
+
+15
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.15
+15
+4
+
+17
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.17
+17
+4
+
+18
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.18
+18
+4
+
+19
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.19
+19
+4
+
+20
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.20
+20
+4
+
+21
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.21
+21
+4
+
+22
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.22
+22
+4
+
+23
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.23
+23
+4
+
+24
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.24
+24
+4
+
+25
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.25
+25
+4
+
+26
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.26
+26
+4
+
+27
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.27
+27
+4
+
+28
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.28
+28
+4
+
+29
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.29
+29
+4
+
+30
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.30
+30
+4
+
+31
+IPCPRITEST1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.4.31
+31
+4
+
+1
+TTFANPRI@BARC001.BARCELONA
+SGCPGWY1.DS3_2.5.1
+1
+5
+
+2
+TTFANPRI@BARC001.BARCELONA
+SGCPGWY1.DS3_2.5.2
+2
+5
+
+3
+TTFANPRI@BARC001.BARCELONA
+SGCPGWY1.DS3_2.5.3
+3
+5
+
+1
+INETPRITG1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.6.1
+1
+6
+
+2
+INETPRITG1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.6.2
+2
+6
+
+3
+INETPRITG1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.6.3
+3
+6
+
+4
+INETPRITG1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.6.4
+4
+6
+
+5
+INETPRITG1@BARC001.BARCELONA
+SGCPGWY1.DS3_2.6.5
+5
+6
+
+:END
+
+:BEGIN add MADRID MADR001 SpanishPRIBChannelData
+1
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.1
+1
+4
+
+2
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.2
+2
+4
+
+3
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.3
+3
+4
+
+4
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.4
+4
+4
+
+5
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.5
+5
+4
+
+6
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.6
+6
+4
+
+7
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.7
+7
+4
+
+8
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.8
+8
+4
+ 
+9
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.9
+9
+4
+
+10
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.10
+10
+4
+
+11
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.11
+11
+4
+
+12
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.12
+12
+4
+
+13
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.13
+13
+4
+
+14
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.14
+14
+4
+
+15
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.15
+15
+4
+
+17
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.17
+17
+4
+ 
+18
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.18
+18
+4
+
+19
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.19
+19
+4
+
+20
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.20
+20
+4
+
+21
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.21
+21
+4
+
+22
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.22
+22
+4
+
+23
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.23
+23
+4
+
+24
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.24
+24
+4
+
+25
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.25
+25
+4
+
+26
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.26
+26
+4
+ 
+27
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.27
+27
+4
+
+28
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.28
+28
+4
+
+29
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.29
+29
+4
+
+30
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.30
+30
+4
+
+31
+IPCPRITEST2@MADR001.MADRID
+SGCPGWY2.DS3_3.4.31
+31
+4
+
+1
+TTFANPRI@MADR001.MADRID
+SGCPGWY2.DS3_3.5.1
+1
+5
+
+2
+TTFANPRI@MADR001.MADRID
+SGCPGWY2.DS3_3.5.2
+2
+5
+
+3
+TTFANPRI@MADR001.MADRID
+SGCPGWY2.DS3_3.5.3
+3
+5
+
+1
+INETPRITG1@MADR001.MADRID
+SGCPGWY2.DS3_3.6.1
+1
+6
+
+2
+INETPRITG1@MADR001.MADRID
+SGCPGWY2.DS3_3.6.2
+2
+6
+
+3
+INETPRITG1@MADR001.MADRID
+SGCPGWY2.DS3_3.6.3
+3
+6
+
+4
+INETPRITG1@MADR001.MADRID
+SGCPGWY2.DS3_3.6.4
+4
+6
+
+5
+INETPRITG1@MADR001.MADRID
+SGCPGWY2.DS3_3.6.5
+5
+6
+
+:END
+
+#####################################################################
+#
+# STARS
+#
+#####################################################################
+
+#####################################################################
+#
+# Country Data
+#
+# 1. Country Name
+# 2. Country Code
+# 3. LNP support (true/false)
+#####################################################################
+:BEGIN add * * CountryData
+Spain
+34
+true
+Euro NRN
+NRN Length=6
+
+:END
+
+#####################################################################
+#
+# Language Data
+#
+# 1. Preferred Language Name
+# 2. Served Country Name
+# 3. Description
+#####################################################################
+:BEGIN add * * LanguageData
+Spanish
+Spain
+Language description for Spanish
+
+Northern
+Spain
+Language Description for Northerners
+
+Scouse
+Spain
+Language Description for Scousers
+
+:END
+
+#####################################################################
+#
+# Service Provider Data
+#
+# 1. Service Provider Name
+#####################################################################
+:BEGIN add * * ServiceProviderData
+BTSpain
+
+OLO
+
+# Offnet Service Providers
+
+Offnet1
+
+Offnet2
+
+TTFOffnet
+
+TrafOffnet1
+
+TrafOffnet2
+
+:END
+
+#####################################################################
+#
+# Service Provider Profile Data
+#
+# 1. Service Provider Profile Name
+# 2. Carrier Selection Code
+# 3. Casual Access Allowed
+# 4. Service Provider
+# 5. Served Country
+# 6. Bearer Capability List
+# 7. ??
+# 8. ??
+# 9. Language
+#####################################################################
+:BEGIN add * * ServiceProviderProfileData
+BTSpainProf
+1051
+false
+BTSpain
+Spain
+Speech,3.1kHz Audio,64kbps udi
+1
+Speech
+Spanish
+
+OLOprofile
+1052
+true
+OLO
+Spain
+Speech
+1
+Speech
+Spanish
+
+:END
+
+#####################################################################
+#
+# OffnetSPPData
+# 1. Name: <String: 32>
+# 2. CSC: Carrier Selection Code <Numeric String:8>
+# 3. Service Provider Name: from ServiceProviderData
+# 4. Country Name: from CountryData
+#
+#####################################################################
+
+:BEGIN add * * OffnetSPPData
+OffnetProvider1
+1053
+Offnet1
+Spain
+
+OffnetProvider2
+1054
+Offnet2
+Spain
+
+TTFOffnetProv
+1055
+TTFOffnet
+Spain
+
+TrafficOffnet1
+1056
+TrafOffnet1
+Spain
+
+TrafficOffnet2
+1057
+TrafOffnet2
+Spain
+
+:END
+
+#####################################################################
+# 
+# Stars Config Data
+#
+#####################################################################
+:BEGIN add * * STARSConfigData
+Network Provider
+BTSpain
+
+:END
+
+#####################################################################
+#
+# Facility Profile Data
+#
+# 1. Facility Profile Name
+# 2. Served Country Name
+# 3. Default Service Provider Profile Name
+# 4. Bearer Capability List
+#####################################################################
+:BEGIN add * * FacilityProfileData
+TRAF_E1_SP2@BARC001.BARCELONA
+Spain
+BTSpainProf
+Speech
+
+TRAF_E1_SP2@MADR001.MADRID
+Spain
+BTSpainProf
+Speech
+
+TLFLOC1@BARC001.BARCELONA
+Spain
+BTSpainProf
+Speech
+
+TLFLOC2@BARC001.BARCELONA
+Spain
+BTSpainProf
+Speech
+
+TLFLOC3@BARC001.BARCELONA
+Spain
+BTSpainProf
+Speech
+
+TLFLOC4@BARC001.BARCELONA
+Spain
+BTSpainProf
+Speech
+
+TLFLOC5@BARC001.BARCELONA
+Spain
+BTSpainProf
+Speech
+
+MADRMAD@MADR001.MADRID
+Spain
+BTSpainProf
+Speech
+
+MADRAVI@MADR001.MADRID
+Spain
+BTSpainProf
+Speech
+
+MADRSEG@MADR001.MADRID
+Spain
+BTSpainProf
+Speech
+
+MADRTOL@MADR001.MADRID
+Spain
+BTSpainProf
+Speech
+
+MADRTEN@MADR001.MADRID
+Spain
+BTSpainProf
+Speech
+
+TTFESISBWE@BARC001.BARCELONA
+Spain
+BTSpainProf
+Speech,3.1kHz Audio,64kbps udi
+
+TTFESISBWO@BARC001.BARCELONA
+Spain
+BTSpainProf
+Speech,3.1kHz Audio,64kbps udi
+
+TTFV1ISBWE@BARC001.BARCELONA
+Spain
+BTSpainProf
+Speech,3.1kHz Audio,64kbps udi
+
+TTFV1ISBWO@BARC001.BARCELONA
+Spain
+BTSpainProf
+Speech,3.1kHz Audio,64kbps udi
+
+TTFESISBWE@MADR001.MADRID
+Spain
+BTSpainProf
+Speech,3.1kHz Audio,64kbps udi
+
+TTFESISBWO@MADR001.MADRID
+Spain
+BTSpainProf
+Speech,3.1kHz Audio,64kbps udi
+
+TTFV1ISBWE@MADR001.MADRID
+Spain
+BTSpainProf
+Speech,3.1kHz Audio,64kbps udi
+
+TTFV1ISBWO@MADR001.MADRID
+Spain
+BTSpainProf
+Speech,3.1kHz Audio,64kbps udi
+
+IPCPRITEST1@BARC001.BARCELONA
+Spain
+BTSpainProf
+Speech,3.1kHz Audio,64kbps udi
+
+IPCPRITEST2@MADR001.MADRID
+Spain
+BTSpainProf
+Speech,3.1kHz Audio,64kbps udi
+
+TTFANPRI@BARC001.BARCELONA
+Spain
+BTSpainProf
+Speech,3.1kHz Audio,64kbps udi
+
+TTFANPRI@MADR001.MADRID
+Spain
+BTSpainProf
+Speech,3.1kHz Audio,64kbps udi
+
+INETPRITG1@BARC001.BARCELONA
+Spain
+BTSpainProf
+Speech,3.1kHz Audio,64kbps udi
+
+INETPRITG1@MADR001.MADRID
+Spain
+BTSpainProf
+Speech,3.1kHz Audio,64kbps udi
+
+:END
+
+###################################################################
+# 
+# Route List Data
+# 
+# 1. Country Name
+# 2. RouteList Name
+###################################################################
+:BEGIN add * * RouteListData
+Spain
+BARC95100RTE
+
+Spain
+BARC95010RTE
+
+Spain
+BARC96100RTE
+
+Spain
+BARC96410RTE
+
+Spain
+BARC97110RTE
+
+Spain
+MADRID91270RTE
+
+Spain
+AVILA92075RTE
+
+Spain
+SEGOVIA92175RTE
+
+Spain
+TENERIFE92299RTE
+
+Spain
+TOLEDO92599RTE
+
+Spain
+BARC601RTE
+
+Spain
+BARC602RTE
+
+Spain
+BARC603RTE
+
+Spain
+BARC604RTE
+
+Spain
+MADR609RTE
+
+Spain
+MADR610RTE
+
+Spain
+MADR611RTE
+
+Spain
+MADR612RTE
+
+Spain
+MADR44RTE
+
+Spain
+PRI801RTE
+
+Spain
+PRI802RTE
+
+Spain
+INETPRI810RTE
+
+Spain
+INETPRI811RTE
+
+Spain
+TTFPRI620RTE
+
+Spain
+TTFPRI621RTE
+
+Spain
+LNP_PRI_RTE
+
+Spain
+LNP_SPIS_RTE
+
+Spain
+LNP_V1IS_RTE
+
+:END
+
+###################################################################
+#
+# Route Data
+#
+# 1. Route List Name
+# 2. Facility Profile Name
+# 3. Priority
+###################################################################
+:BEGIN add * * RouteData
+BARC95100RTE
+TLFLOC1@BARC001.BARCELONA
+1
+
+BARC95010RTE
+TLFLOC2@BARC001.BARCELONA
+1
+
+BARC96100RTE
+TLFLOC3@BARC001.BARCELONA
+1
+
+BARC96410RTE
+TLFLOC4@BARC001.BARCELONA
+1
+
+BARC97110RTE
+TLFLOC5@BARC001.BARCELONA
+1
+
+MADRID91270RTE
+MADRMAD@MADR001.MADRID
+1
+
+AVILA92075RTE
+MADRAVI@MADR001.MADRID
+1
+
+SEGOVIA92175RTE
+MADRSEG@MADR001.MADRID
+1
+
+TENERIFE92299RTE
+MADRTEN@MADR001.MADRID
+1
+
+TOLEDO92599RTE
+MADRTOL@MADR001.MADRID
+1
+
+BARC601RTE
+TTFV1ISBWE@BARC001.BARCELONA
+1
+
+BARC602RTE
+TTFV1ISBWO@BARC001.BARCELONA
+1
+
+BARC603RTE
+TTFESISBWE@BARC001.BARCELONA
+1
+
+BARC604RTE
+TTFESISBWO@BARC001.BARCELONA
+1
+
+MADR609RTE
+TTFV1ISBWE@MADR001.MADRID
+1
+
+MADR610RTE
+TTFV1ISBWO@MADR001.MADRID
+1
+
+MADR611RTE
+TTFESISBWE@MADR001.MADRID
+1
+
+MADR612RTE
+TTFESISBWO@MADR001.MADRID
+1
+
+MADR44RTE
+TTFESISBWE@MADR001.MADRID
+1
+
+PRI801RTE
+IPCPRITEST1@BARC001.BARCELONA
+1
+
+PRI802RTE
+IPCPRITEST2@MADR001.MADRID
+1
+
+TTFPRI620RTE
+TTFANPRI@BARC001.BARCELONA
+1
+
+TTFPRI621RTE
+TTFANPRI@MADR001.MADRID
+1
+
+INETPRI810RTE
+INETPRITG1@BARC001.BARCELONA
+1
+
+INETPRI811RTE
+INETPRITG1@MADR001.MADRID
+1
+
+LNP_PRI_RTE
+TTFANPRI@BARC001.BARCELONA
+1
+
+LNP_SPIS_RTE
+TTFESISBWE@MADR001.MADRID
+1
+
+LNP_V1IS_RTE
+TTFV1ISBWE@MADR001.MADRID
+1
+
+:END
+
+##################################################################
+#
+# National Routing Data
+#
+# 1. Served Country Name
+# 2. NSN Range
+# 3. Route List Name
+##################################################################
+:BEGIN add * * NatlE164RoutingData
+Spain
+95100
+BARC95100RTE
+
+Spain
+95010
+BARC95010RTE
+
+Spain
+96100
+BARC96100RTE
+
+Spain
+96410
+BARC96410RTE
+
+Spain
+97110
+BARC97110RTE
+
+Spain
+91270
+MADRID91270RTE
+
+Spain
+92075
+AVILA92075RTE
+
+Spain
+92175
+SEGOVIA92175RTE
+
+Spain
+92299
+TENERIFE92299RTE
+
+Spain
+92599
+TOLEDO92599RTE
+
+Spain
+601
+BARC601RTE
+
+Spain
+602
+BARC602RTE
+
+Spain
+603
+BARC603RTE
+
+Spain
+604
+BARC604RTE
+
+Spain
+609
+MADR609RTE
+
+Spain
+610
+MADR610RTE
+
+Spain
+611
+MADR611RTE
+
+Spain
+612
+MADR612RTE
+
+Spain
+801
+PRI801RTE
+
+Spain
+802
+PRI802RTE
+
+Spain
+620
+TTFPRI620RTE
+
+Spain
+621
+TTFPRI621RTE
+
+Spain
+810
+INETPRI810RTE
+
+Spain
+811
+INETPRI811RTE
+
+Spain
+934540101
+LNP_SPIS_RTE
+
+Spain
+934010101
+LNP_SPIS_RTE
+
+Spain
+934200101
+LNP_SPIS_RTE
+
+Spain
+934010801
+LNP_PRI_RTE
+
+Spain
+900001101
+LNP_V1IS_RTE
+
+:END
+
+##################################################################
+#
+# International Routing Data
+#
+# 1. Served Country Name
+# 2. E164 Number
+# 3. Route List Name
+##################################################################
+:BEGIN add * * IntlE164RoutingData
+Spain
+44
+MADR44RTE
+
+:END
+
+#####################################################################
+#
+# OffnetRoutingData
+# 1. Offnet Service Provider Profile: from OffnetSPPData <String: 32>
+# 2. Route List: from RouteListData <String: 32>
+#
+#####################################################################
+:BEGIN add * * OffnetRoutingData
+## Routing data still to be added
+
+:END
+
+#####################################################################
+# 
+# Treatment Code Data 
+#
+# 1. Treatment Name
+# 2. Description
+#####################################################################
+:BEGIN add * * TreatmentCodeData
+CONG
+Congestion
+
+OVLD
+Overload
+
+AN1 Annc
+Announcement 1
+
+:END
+
+###################################################################
+# 
+# CLI Data
+# 
+# 1. CLI
+# 2. Served Country Name
+###################################################################
+
+:BEGIN add * * CLIData
+0955550001
+Spain
+
+0955550002
+Spain
+
+0955550003
+Spain
+
+0955550004
+Spain
+
+0955550005
+Spain
+
+0955550006
+Spain
+
+0955550007
+Spain
+
+0955550008
+Spain
+
+0955550009
+Spain
+
+0955550010
+Spain
+
+0955550011
+Spain
+
+0955550012
+Spain
+
+0955550021
+Spain
+
+0955550022
+Spain
+
+0955550023
+Spain
+
+0955550024
+Spain
+
+0955550025
+Spain
+
+0955550030
+Spain
+
+0955550031
+Spain
+
+0955550032
+Spain
+
+0955550033
+Spain
+
+09555501xx
+Spain
+
+:END
+
+:BEGIN add * * ErrorHandlerConfigurationData
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+Speech
+# Error Code
+Screening Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+Speech
+# Error Code
+Translations Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+Speech
+# Error Code
+Routing Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+Speech
+# Error Code
+Unsubscribed User Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+Speech
+# Error Code
+Suspended User Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parmeter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+Speech
+# Error Code
+COS Screening Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+Speech
+# Error Code
+LNP Routing Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+Speech
+# Error Code
+Unallocated Number
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+#BTSpainProf
+# Bearer Capability
+#Speech
+# Error Code
+#Unallocated Service Access Number
+# Error Handling Policy
+#Release with Cause
+# Error Handling Policy Parameter List
+#null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+Speech
+# Error Code
+Invalid Operator Access Code
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+Speech
+# Error Code
+Vacant Operator Route List Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+3.1kHz Audio
+# Error Code
+Screening Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+3.1kHz Audio
+# Error Code
+Translations Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+3.1kHz Audio
+# Error Code
+Routing Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+3.1kHz Audio
+# Error Code
+Unsubscribed User Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+3.1kHz Audio
+# Error Code
+Suspended User Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parmeter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+3.1kHz Audio
+# Error Code
+COS Screening Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+3.1kHz Audio
+# Error Code
+LNP Routing Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+3.1kHz Audio
+# Error Code
+Unallocated Number
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+#BTSpainProf
+# Bearer Capability
+#3.1kHz Audio
+# Error Code
+#Unallocated Service Access Number
+# Error Handling Policy
+#Release with Cause
+# Error Handling Policy Parameter List
+#null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+3.1kHz Audio
+# Error Code
+Invalid Operator Access Code
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+3.1kHz Audio
+# Error Code
+Vacant Operator Route List Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+64kbps udi
+# Error Code
+Screening Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+64kbps udi
+# Error Code
+Translations Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+64kbps udi
+# Error Code
+Routing Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+64kbps udi
+# Error Code
+Unsubscribed User Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+64kbps udi
+# Error Code
+Suspended User Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+64kbps udi
+# Error Code
+COS Screening Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+64kbps udi
+# Error Code
+LNP Routing Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+64kbps udi
+# Error Code
+Unallocated Number
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+#BTSpainProf
+# Bearer Capability
+#64kbps udi
+# Error Code
+#Unallocated Service Access Number
+# Error Handling Policy
+#Release with Cause
+# Error Handling Policy Parameter List
+#null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+64kbps udi
+# Error Code
+Invalid Operator Access Code
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+# Service Provider Profile Name
+BTSpainProf
+# Bearer Capability
+64kbps udi
+# Error Code
+Vacant Operator Route List Error
+# Error Handling Policy
+Release with Cause
+# Error Handling Policy Parameter List
+null
+
+:END
+
+:BEGIN add * * CallTypeData
+# Call Type Name
+Spanish Mobile Term - no CSC
+# Country Name
+Spain
+# Policy Type
+STARS
+# Routing Action
+E164 Routing
+# Routing Action Parameters
+null
+
+# Call Type Name
+Spanish Mobile Term - w/ CSC
+# Country Name
+Spain
+# Policy Type
+Treatment
+# Treatment Name
+CONG
+
+# Call Type Name
+Spanish 90x
+# Country Name
+Spain
+# Policy Type
+STARS
+# Routing Action
+E164 Routing
+# Routing Action Parameters
+null
+# STAction Name
+Action1
+# STAction Type
+LNP Check
+# Sequence Number
+1
+# Parameter List
+LNP Check=Subscriber Number
+
+# Call Type Name
+Spanish Data - Served
+# Served Country Name
+Spain
+# Policy Type
+STARS
+# Routing Action
+Default Routing
+# Routing Action Parameters
+null
+# STAction Name
+Action1
+# STAction Type
+CLI Screening
+# Sequence Number
+1
+# Parameter List
+Allow suspended users=False
+# STAction Name
+Action2
+# STAction Type
+LNP Check
+# Sequence Number
+2
+# Parameter List
+LNP Check=Subscriber Number
+
+# Call Type Name
+Spanish Data - Other
+# Country Name
+Spain
+# Policy Type
+Treatment
+# Treatment name
+CONG
+
+# Call Type Name
+Spanish National
+# Country Name
+Spain
+# Policy Type
+STARS
+# Routing Action
+E164 Routing
+# Routing Action Parameters
+null
+# STAction Name
+Action1
+# STAction Type
+CLI Screening
+# Sequence Number
+1
+# Parameter List
+Allow suspended users=False
+# STAction Name
+Action2
+# STAction Type
+Call Screening
+# Sequence Number
+2
+# Parameter List
+Do not screen special numbers=True
+# STAction Name
+Action3
+# STAction Type
+LNP Check
+# Sequence Number
+3
+# Parameter List
+LNP Check=Subscriber Number
+
+# Call Type Name
+Spanish International
+# Country Name
+Spain
+# Policy Type
+STARS
+# Routing Action
+E164 Routing
+# Routing Action Parameters
+null
+# STAction Name
+Action1
+# STAction Type
+CLI Screening
+# Sequence Number
+1
+# Parameter List
+Allow suspended users=False
+# STAction Name
+Action2
+# STAction Type
+Call Screening
+# Sequence Number
+2
+# Parameter List
+Do not screen special numbers=True
+
+# Call Type Name
+Spanish Switched Reseller
+# Country Name
+Spain
+# Policy Type
+STARS
+# Routing Action
+CSC Routing
+# Routing Action Parameters
+null
+
+# Call Type Name
+Spanish Natl Term
+# Country Name
+Spain
+# Policy Type
+STARS
+# Routing Action
+E164 Routing
+# Routing Action Parameters
+null
+# STAction Name
+Action1
+# STAction Type
+LNP Check
+# Sequence Number
+1
+# Parameter List
+LNP Check=Subscriber Number
+
+# Call Type Name
+Spanish Natl Term - Ported
+# Country Name
+Spain
+# Policy Type
+STARS
+# Routing Action
+E164 Routing
+# Routing Action Parameters
+null
+
+# Call Type Name
+Spanish Outbound International
+# Country Name
+Spain
+# Policy Type
+STARS
+# Routing Action
+E164 Routing
+# Routing Action Parameters
+null
+
+# Call Type Name
+Spanish Incoming International
+# Country Name
+Spain
+# Policy Type
+STARS
+# Routing Action
+E164 Routing
+# Routing Action Parameters
+null
+# STAction Name
+Action1
+# STAction Type
+LNP Check
+# Sequence Number
+1
+# Parameter List
+LNP Check=Subscriber Number
+
+# Call Type Name
+Spanish Incoming Intl - Ported
+# Country Name
+Spain
+# Policy Type
+STARS
+# Routing Action
+E164 Routing
+# Routing Action Parameters
+null
+
+# Call Type Name
+TTF Default - no CSC
+# Country Name
+Spain
+# Policy Type
+STARS
+# Routing Action
+E164 Routing
+# Routing Action Parameters
+null
+
+# Call Type Name
+TTF Indirect
+# Country Name
+Spain
+# Policy Type
+STARS
+# Routing Action
+E164 Routing
+# Routing Action Parameters
+null
+# STAction Name
+Action1
+# STAction Type
+CLI Screening
+# Sequence Number
+1
+# Parameter List
+Allow suspended users=False
+# STAction Name
+Action2
+# STAction Type
+Call Screening
+# Sequence Number
+2
+# Parameter List
+Do not screen special numbers=True
+# STAction Name
+Action3
+# STAction Type
+LNP Check
+# Sequence Number
+3
+# Parameter List
+LNP Check=Subscriber Number
+
+# Call Type Name
+TBOA
+# Country Name
+Spain
+# Policy Type
+STARS
+# Routing Action
+E164 Routing
+#Paramter List
+null
+# Routing Action Parameters
+Action1
+#STAction Type
+CLI Screening
+#Sequence Number
+1
+#Parameter list
+Allow suspended users=True
+
+# Call Type Name
+Spanish NTS
+# Country Name
+Spain
+# Policy Type
+STARS
+# Routing Action
+E164 Routing
+#Paramter List
+null
+# Routing Action Parameters
+Action1
+#STAction Type
+NTS
+#Sequence Number
+1
+#Parameter list
+null
+
+:END
+
+:BEGIN add * * CriteriaListData
+# Criteria List Name
+Spanish Mobile Term CSC CL
+# Country Name
+Spain
+# Call Type Name
+Spanish Mobile Term - w/ CSC
+# Criteria Type List
+Calling Nature Of Address=Unique National Number
+Calling Numbering Plan=ISDN Telephony
+Dialled Digits=6
+Called Nature Of Address=Unique National Number
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Served
+
+# Criteria List Name
+Spanish Mobile Term no CSC CL
+# Country Name
+Spain
+# Call Type Name
+Spanish Mobile Term - no CSC
+# Criteria Type List
+Calling Nature Of Address=Unique National Number
+Calling Numbering Plan=ISDN Telephony
+Dialled Digits=6
+Called Nature Of Address=Unique National Number
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Absent
+
+# Criteria List Name
+Spanish 90x CL
+# Country Name
+Spain
+# Call Type Name
+Spanish 90x
+# Criteria Type List
+Calling Nature Of Address=Unique National Number
+Calling Numbering Plan=ISDN Telephony
+Dialled Digits=900810
+Called Nature Of Address=Unique National Number
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Absent
+
+# Criteria List Name
+Spanish Data - Served CL
+# Country Name
+Spain
+# Call Type Name
+Spanish Data - Served
+# Criteria Type List
+Calling Nature Of Address=Unique National Number
+Calling Numbering Plan=ISDN Telephony
+Called Nature Of Address=Unique National Number
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Served
+Bearer Capability=64kbps udi
+
+# Criteria List Name
+Spanish Data - Other CL
+# Country Name
+Spain
+# Call Type Name
+Spanish Data - Other
+# Criteria Type List
+Calling Numbering Plan=ISDN Telephony
+Called Numbering Plan=ISDN Telephony
+Bearer Capability=64kbps udi
+
+# Criteria List Name
+Spanish Natl CL
+# Country Name
+Spain
+# Call Type Name
+Spanish National
+# Criteria Type List
+Calling Nature Of Address=Unique National Number
+Calling Numbering Plan=ISDN Telephony
+Called Nature Of Address=Unique National Number
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Served
+
+# Criteria List Name
+Spanish Intl CL
+# Country Name
+Spain
+# Call Type Name
+Spanish International
+# Criteria Type List
+Calling Nature Of Address=Unique National Number
+Calling Numbering Plan=ISDN Telephony
+Called Nature Of Address=Unique International Number
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Served
+
+# Criteria List Name
+Spanish Switched Rslr CL 1
+# Country Name
+Spain
+# Call Type Name
+Spanish Switched Reseller
+# Criteria Type List
+Calling Nature Of Address=Unique National Number
+Calling Numbering Plan=ISDN Telephony
+Called Nature Of Address=Unique National Number
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Offnet
+
+# Criteria List Name
+Spanish Switched Rslr CL 2
+# Country Name
+Spain
+# Call Type Name
+Spanish Switched Reseller
+# Criteria Type List
+Calling Nature Of Address=Unique National Number
+Calling Numbering Plan=ISDN Telephony
+Called Nature Of Address=Unique International Number
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Offnet
+
+# Criteria List Name
+Spanish Natl Term CL
+# Country Name
+Spain
+# Call Type Name
+Spanish Natl Term
+# Criteria Type List
+Calling Nature Of Address=Unique National Number
+Calling Numbering Plan=ISDN Telephony
+Called Nature Of Address=Unique National Number
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Absent
+
+# Criteria List Name
+Spanish Natl Term Ported CL
+# Country Name
+Spain
+# Call Type Name
+Spanish Natl Term - Ported
+# Criteria Type List
+Calling Nature Of Address=Unique National Number
+Calling Numbering Plan=ISDN Telephony
+Called Nature Of Address=Ported Number (Spain)
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Absent
+
+# Criteria List Name
+Spanish Intl Orig CL
+# Country Name
+Spain
+# Call Type Name
+Spanish Outbound International
+# Criteria Type List
+Calling Nature Of Address=Unique National Number
+Calling Numbering Plan=ISDN Telephony
+Called Nature Of Address=Unique International Number
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Absent
+
+# Criteria List Name
+Spanish Incoming Intl CL
+# Country Name
+Spain
+# Call Type Name
+Spanish Incoming International
+# Criteria Type List
+Calling Nature Of Address=Unique International Number
+Calling Numbering Plan=ISDN Telephony
+Called Nature Of Address=Unique National Number
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Absent
+
+# Criteria List Name
+Spanish Incoming Intl Ported CL
+# Country Name
+Spain
+# Call Type Name
+Spanish Incoming Intl - Ported
+# Criteria Type List
+Calling Nature Of Address=Unique International Number
+Calling Numbering Plan=ISDN Telephony
+Called Nature Of Address=Ported Number (Spain)
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Absent
+
+# Criteria List Name
+TTF Default - no CSC CL
+# Country Name
+Spain
+# Call Type Name
+TTF Default - no CSC
+# Criteria Type List
+Dialled Digits=6*
+Called Nature Of Address=Unique National Number
+Called Numbering Plan=ISDN Telephony
+
+# Criteria List Name
+TTF Indirect CL
+# Country Name
+Spain
+# Call Type Name
+TTF Indirect
+# Criteria Type List
+Dialled Digits=6*
+Called Nature Of Address=Unique National Number
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Served
+
+# Criteria List Name
+TBOA CL
+# Country Name
+Spain
+# Call Type Name
+TBOA
+# Criteria Type List
+Calling Nature Of Address=Unique National Number
+Calling Numbering Plan=ISDN Telephony
+Dialled Digits=6111234
+Called Nature Of Address=Unique National Number
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Absent
+
+# Criteria List Name
+Spanish NTS CL
+# Country Name
+Spain
+# Call Type Name
+Spanish NTS
+# Criteria Type List
+Calling Nature Of Address=Unique National Number
+Calling Numbering Plan=ISDN Telephony
+Dialled Digits=900123*
+Called Nature Of Address=Unique National Number
+Called Numbering Plan=ISDN Telephony
+Carrier Selection Code=Absent
+
+:END
+
+:BEGIN add * * UserProfileData
+0955550001_Prof
+1
+BTSpainProf
+0955550001
+Speech
+A for Spanish
+
+:END
+
+:BEGIN add * * UserSuppSvcProfileData
+0955550001_Prof
+Speech
+Tone Burst on Answer
+null
+
+:END
+
+################################################################
+#
+# LNP
+#
+################################################################
+######################################################################################
+# Local Number Portability Service
+######################################################################################
+#
+# LNPPolicyDefData
+#
+# Depends on CountryData
+#
+# 1. Served Country Name: <String:16> (from CountryData table)
+# 2. Parameter Name: <String>
+#      Valid Values: LNPRtNumLength
+#                    XlatedSpecNumDNPortAllowed
+# 3. Parameter Value: <String>
+#      Valid Values: for LNPRtNumLength <Integer>
+#                    for XlatedSpecNumDNPortAllowed <boolean:true|false> (Spain only)
+#
+######################################################################################
+:BEGIN add * * LNPPolicyDefData
+Spain
+XlatedSpecNumDNPortAllowed
+true
+
+Spain
+LNPRtNumLength
+6
+
+:END
+
+######################################################################################
+# Local Number Portability Service
+######################################################################################
+#
+# PortedSubscriberNumberMapData
+#
+# Depends on LNPPolicyDefData
+#
+# 1. Served Country Name: <String:16> (from CountryData table)
+# 2. Ported Number: <String:16>
+# 3. LNP Routing Number: <String:16>
+#
+######################################################################################
+:BEGIN add * * PortedSubscriberNumberMapData
+
+# Call Flow testcases
+
+#TC 16
+Spain
+933220101
+332201
+
+#TC 16_3
+Spain
+900000001
+000000
+
+#TC 17
+Spain
+933220201
+332202
+
+#TC 20
+Spain
+944220101
+442201
+
+#TC 21
+Spain
+944220201
+442202
+
+#TC 22
+Spain
+934550101
+345501
+
+#TC 22_3
+999999901
+999999
+
+#TC 23
+Spain
+934550201
+345502
+
+#TC 26
+Spain
+934550301
+345503
+
+#TC 27
+Spain
+934550401
+345504
+
+#TC 28
+Spain
+934010101
+340101
+
+#TC 29
+Spain
+934010201
+340102
+
+#TC 46
+Spain
+934200101
+342001
+
+#TC 47
+Spain
+934010801
+340108
+
+#TC 48
+Spain
+934400701
+344007
+
+#TC49
+Spain
+934400801
+344008
+
+#TC50
+Spain
+934210101
+342101
+
+#TC51
+Spain
+934010601
+340106
+
+:END
+
+######################################################################################
+# Local Number Portability Service
+######################################################################################
+#
+# PortedSpecialNumberMapData
+#
+# Depends on LNPPolicyDefData
+#
+# 1. Served Country Name: <String:16> (from CountryData table)
+# 2. Ported Number: <String:16>
+# 3. LNP Routing Number: <String:16>
+#
+######################################################################################
+:BEGIN add * * PortedSpecialNumberMapData
+
+#TC54
+Spain
+901400001
+400001
+
+#TC55
+Spain
+901410001
+410001
+
+#TC56
+Spain
+901420001
+420001
+
+#TC57
+Spain
+901430001
+430001
+
+:END
+
+######################################################################################
+# Local Number Portability Service
+######################################################################################
+#
+# LNPTranslationMapData
+#
+# Depends on CountryData, RouteListData, and LNPPolicyDefData
+#
+# 1. Served Country Name: <String:16> (from CountryData table)
+# 2. LNP Routing Number: <String:16> (from PortedSubscriberNumberMapData
+#                                     or PortedSpecialNumberMapData table)
+# 3. Routelist: <String:32> (from RoutelistData table)
+#
+######################################################################################
+:BEGIN add * * LNPTranslationMapData
+
+# New data starts here
+
+# Call flow testcases
+
+#TC 16/18
+Spain
+332201
+LNP_SPIS_RTE
+
+#TC 16_3
+Spain
+000000
+LNP_V1IS_RTE
+
+#TC 22
+Spain
+345501
+LNP_SPIS_RTE
+
+#TC 22_3
+Spain
+999999
+LNP_V1IS_RTE
+
+#TC 54
+Spain
+400001
+LNP_SPIS_RTE
+
+#TC 55
+Spain
+4200xx
+LNP_SPIS_RTE
+
+# Wildcarding testcases
+
+#TC41/TC50
+Spain
+3421xx
+LNP_SPIS_RTE
+
+#TC42/TC51
+Spain
+34xx06
+LNP_SPIS_RTE
+
+#TC43/TC52
+Spain
+xx4107
+LNP_SPIS_RTE
+
+#TC44
+Spain
+xxxxxx
+LNP_SPIS_RTE
+
+#TC45/TC53
+Spain
+4x4x07
+LNP_SPIS_RTE
+
+:END
+
+######################################################################################
+# Local Number Portability Service
+######################################################################################
+#
+# LNPHomeData
+#
+# Depends on LNPPolicyDefData and CountryData
+#
+# 1. Served Country Name: <String:16> (from CountryData table)
+# 2. LNP Routing Number: <String:16> (from PortedSubscriberNumberMapData
+#                                     or PortedSpecialNumberMapData table)
+#
+######################################################################################
+:BEGIN add * * LNPHomeData
+
+# Call Flow testcases
+
+#TC 28/30
+Spain
+340101
+
+#TC 29
+Spain
+340102
+
+#Wildcarding testcases
+
+#TC 34
+Spain
+341xxx
+
+#TC 35/46
+Spain
+3420xx
+
+#TC36/47
+Spain
+34xx08
+
+#TC37/48
+Spain
+xx4007
+
+#TC38
+Spain
+xxxxxx
+
+#TC39/49
+Spain
+3x4x08
+
+:END
+
+
+:BEGIN add * * NTSCustomerData
+
+SEAT
+BTSpainProf
+
+Rioja Wine Co
+OLOprofile
+
+:END
+
+
+###############################################################################
+#
+# StdZoneMapData
+#
+# 1.Service Provider Profile Name: from ServiceProviderProfileData <String: 32>
+# 2.Zone Map Name: <String:16>
+# 3.Served Country Name: from CountryData <String:16>
+# 4.Description: <String:128>
+#
+###############################################################################
+:BEGIN add * * StdZoneMapData
+BTSpainProf
+BTSpain Zone Map
+Spain 
+Zone map for BT Spain
+
+OLOprofile
+OLO Zone Map
+Spain
+Zone Map for Other Licensed Operator
+
+OffnetProvider1
+Offnet1 Zone Map
+Spain
+Zone Map for Offnet Provider 1
+
+:END
+
+###############################################################################
+#
+# CustomZoneMapData
+#
+# 1.NTS Customer Name:  from NTSCustomerData <String:32>
+# 2.Zone Map Name: <String:16>
+# 3.Served Country Name: from CountryData <String:16>
+# 4.Description: <String:128>
+#
+###############################################################################
+:BEGIN add * * CustomZoneMapData
+SEAT
+SEAT Zone Map
+Spain 
+Zone map for SEAT Auto
+
+Rioja Wine Co
+Rioja Zone Map
+Spain 
+Zone map for the Rioja Wine Company
+
+:END
+
+###############################################################################
+#
+# ZoneSpecData
+#
+# 1. Zone Spec Name: <String:16>
+# 2. Zone Map Name: from ZoneMapData <String:16>
+# 3. Served Country Name: from CountryData <String:16>
+# 4. Description: <String:128>
+#
+###############################################################################
+:BEGIN add * * ZoneSpecData
+BTSpain North ZS
+BTSpain Zone Map
+Spain
+North region for BTSpain Zone Map
+
+BTSpain South ZS
+BTSpain Zone Map
+Spain
+South region for BTSpain Zone Map
+
+BTSpain East ZS
+BTSpain Zone Map
+Spain
+East region for BTSpain Zone Map
+
+BTSpain West ZS
+BTSpain Zone Map
+Spain
+West region for BTSpain Zone Map
+
+OLO Coastal ZS
+OLO Zone Map
+Spain
+Coastal regions for OLO
+
+OLO Inland ZS
+OLO Zone Map
+Spain
+Inland regions for OLO
+
+## Custom Zone specs
+
+SEAT A ZS
+SEAT Zone Map
+Spain
+Region A for SEAT Auto
+
+SEAT B ZS
+SEAT Zone Map
+Spain
+Region B for SEAT Auto
+
+SEAT C ZS
+SEAT Zone Map
+Spain
+Region C for SEAT Auto
+
+Rioja Wine ZS1
+Rioja Zone Map
+Spain
+Zone Spec 1 for Rioja Wine Company
+
+Rioja Wine ZS2
+Rioja Zone Map
+Spain
+Zone Spec 2 for Rioja Wine Company
+
+:END
+
+#########################################
+#
+# ZoneByCLIRangeData
+#
+# 1. CLI Range Name: <String 32>
+# 2. Zone Spec Name: from ZoneSpecData <String:16>
+# 3. Zone Map Name: from ZoneMapData <String:16>
+# 4. Served Country Name: from CountryData <String:16>
+#
+#########################################
+:BEGIN add * * ZoneByCLIRangeData
+111111111
+BTSpain North ZS
+BTSpain Zone Map
+Spain
+
+222222222
+BTSpain South ZS
+BTSpain Zone Map
+Spain
+
+333333333
+BTSpain East ZS
+BTSpain Zone Map
+Spain
+
+444444444
+BTSpain West ZS
+BTSpain Zone Map
+Spain
+
+444444444
+SEAT B ZS
+SEAT Zone Map
+Spain
+
+:END
+
+##########################################################################
+#
+# ZoneByFacilityData
+#
+# 1. Zone Map Name: from ZoneMapData <String:16>
+# 2. Served Country Name: from CountryData <String:16>
+# 3. Zone Spec Name: from ZoneSpecData <String:16>
+# 4. Facility Name: from FacilityProfileData <String 32>
+#
+#########################################
+:BEGIN add * * ZoneByFacilityData
+OLO Zone Map
+Spain
+OLO Inland ZS
+TTFESISBWE@BARC001.BARCELONA
+
+:END
+
+#####################################################################
+#
+# CustomNTSTimeRangeData
+#
+#
+# 1. NTS Customer Name:  from NTSCustomerData <String:32>
+# 2. Time Range Type: <String:8>
+#         valid values are: TODRange, DOYRange, TDYRange or TOWRange.
+#
+#    If Time Range Type is TODRange
+#    ===============================
+#    3. Time Range Name: <String: 32>
+#    4. Time Zone Name: from TimeZoneData <String: 16>
+#    5. Description: <String: 128>
+#    6. Start Time: HH:MM 
+#    7. End Time: HH:MM
+#
+#       Note: 1)valid values for HH: <int:0 to 23>
+#             2)valid values for MM: <int:0 to 59>
+#             3)Start Time (HH plus MM) must be less than End Time (HH plus MM).
+#
+#    If Time Range Type is DOYRange
+#    ================================
+#    3. Time Range Name: <String: 32>
+#    4. Time Zone Name: from TimeZoneData <String: 16>
+#    5. Description: <String: 128>
+#    6. Start Time: Month Day, HH:MM
+#    7. End Time: Month Day, HH:MM
+#    8. Daily Range: <Boolean: True/False>
+#
+#       Note: 1) valid values (no case sensitive) for Month are:
+#             <String> Jan/January, Feb/February, Mar/March,Apr/April,
+#                      May, Jun/June, Jul/July, Aug/August, Sep/September,
+#                      Oct/October, Nov/November, Dec/December
+#             2) valid values for Day are: <int:1 to 31>
+#             3) valid values for HH: <int:0 to 23>
+#             4) valid values for MM: <int:0 to 59>
+#             5) Start Time (HH plus MM) must be less than End Time (HH plus MM).
+#
+#    If Time Range Type is TDYRange
+#    ================================
+#    3. Time Range Name: <String: 32>
+#    4. Time Zone Name: from TimeZoneData <String: 16>
+#    5. Description: <String: 128>
+#    6. Start Time: Month Day Year, HH:MM 
+#    7. End Time: Month Day Year, HH:MM
+#    8. Daily Range: <Boolean: True/False>
+#
+#       Note: 1) valid values (no case sensitive) for Month are:
+#             <String> Jan/January, Feb/February, Mar/March,Apr/April,
+#                      May, Jun/June, Jul/July, Aug/August, Sep/September,
+#                      Oct/October, Nov/November, Dec/December
+#             2) valid values for Day are:<int:1 to 31>
+#             3) valid values for Year are:<int:4 digits>
+#             4) valid values for HH: <int:0 to 23>
+#             5) valid values for MM: <int:0 to 59>
+#             6) Start Time (HH plus MM) must be less than End Time (HH plus MM).
+#
+#    If Time Range Type is TOWRange
+#    ================================
+#    3. Time Range Name: <String: 32>
+#    4. Time Zone Name: from TimeZoneData <String: 16>
+#    5. Description: <String: 128>
+#    6. Start Time: HH:MM 
+#    7. End Time: HH:MM
+#    8. Daily Range: <Boolean: True/False>
+#    9. DOWBitMap list: comma separated list of DOWBitMap
+#                    valid values: Mon Tue Wed Thu Fri Sat Sun
+#
+#       Note: 
+#             1) valid values for HH: <int:0 to 23>
+#             2) valid values for MM: <int:0 to 59>
+#             3) If Daily Range is FALSE, you can only specify continuous days.
+#                For example, you can specify "Wed,Thu,Fri". But you can not 
+#                specify "Wed,Fri". 
+#             4) Start Time (HH plus MM) must be less than End Time (HH plus MM).
+#
+#####################################################################
+:BEGIN add  * * CustomNTSTimeRangeData
+SEAT
+TODRange
+SEAT TOD1
+GMT+1:00
+This is a TODRange for SEAT Auto
+9:20
+14:40
+
+SEAT
+TODRange
+SEAT TOD2
+GMT+1:00
+This is a TODRange for SEAT Auto
+14:40
+16:00
+
+SEAT
+TODRange
+SEAT TOD3
+GMT+1:00
+This is a TODRange for SEAT Auto
+16:00
+17:00
+
+:END
+

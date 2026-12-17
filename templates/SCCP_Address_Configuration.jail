@@ -1,0 +1,63 @@
+(app "SCCP Address Configuration" add -
+   (define $ct 0)
+   (define $cnt $ct)
+   (foreach $row (fetch ss7pathset)
+   (
+      (context $row[3] $row[4])
+      (build <SCCP Address Configuration>
+      (
+         (build <SCCP Address Local/Remote Ind> 
+         ( 
+           "Local" 
+           0
+         ))
+         (if (equals $cnt 0) "1" "LocalAddr")
+         (build <SCCP Address GT Routeset Data>
+         (
+            (qjoin \ $row[4] _SCP )
+            null
+            null
+         ))
+         (build <SCCP Address Intl Ind>
+         (
+            "National"
+            1
+         ))
+         (build <SCCP Address Routing Ind>
+         ( 
+           "Point Code& SSN"
+           1
+         ))
+         "119"
+      ))
+      
+      (build <SCCP Address Configuration>
+      (
+               
+         (build <SCCP Address Local/Remote Ind> 
+         ( 
+          "Remote" 
+          1
+         ))
+         (if (equals $cnt 0) "RemoteAddr" "RemAddr")
+         (build <SCCP Address GT Routeset Data>
+         (
+         (qjoin \ $row[4] _SCP )
+          null
+          null
+         ))
+         (build <SCCP Address Intl Ind>
+         (
+           "National"
+           1
+         ))
+         (build <SCCP Address Routing Ind>
+         ( 
+           "Point Code& SSN"
+           1
+         ))
+         "119"
+      ))
+      (define $cnt (inc $ct))
+   ))
+)

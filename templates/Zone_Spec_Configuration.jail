@@ -1,0 +1,25 @@
+(app "Zone Spec Configuration" add null,null
+
+   (foreach $row (fetch zonespec)
+   (
+      (build <Zone Spec Configuration>
+      (
+         (define $zonemap (fetch zonemap (dec $row[2])))
+         
+         (build <Country Name>
+         (
+            "$zonemap[2]"
+         ))
+         (build <Zone Map Name>
+         (
+            "$zonemap[1]"
+         ))
+         (build <Zone Spec Name>
+         (
+            "$row[3]"
+            "$row[1]"
+         ))
+      ))
+      
+   ))
+)

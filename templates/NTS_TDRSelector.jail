@@ -1,0 +1,18 @@
+(define tdrselector ($id)
+(join \
+
+   (define $rows (select tdrselector (0) $id))
+   (array $rows
+      (foreach $row $rows
+      (
+         (define $trange     (fetch timerange (dec $row[1])))
+         (define $nextnode   (select ntslogicnode (6) $row[2]))
+         
+         (build <TDR Selector>
+         ( 
+            (apply logicnode (1st $nextnode))
+            (build <Time Range Name>( 0 "$trange[1]" ))
+         ))
+      ))  
+   )
+))

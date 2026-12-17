@@ -1,0 +1,15 @@
+(write (app "LNP Translation Map Configuration" add null,null ) )
+
+(do
+   (foreach $row (fetch lnptranslationmap)
+   (
+      (write
+         (build <LNP Translation Map Configuration>
+         (
+           "$row[0]"
+           (build <Route List Name>("$row[2]"))
+           (build <Routing Number> ("$row[1]"))
+         ))
+      )
+   ))
+)

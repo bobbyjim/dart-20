@@ -1,0 +1,445 @@
+INFO     Logfile gps\gps_converter.log opened on 10/10/01 4:25:16 PM CDT
+INFO     Executing gps\gps_converter.txt
+INFO     Bulk Import file gps\gps_db_20.out created.
+INFO     Parsing file: gps\gps_db.txt
+INFO     Archived to disk: serviceprovider (6 rows)
+INFO     Archived to disk: snmphost (1 rows)
+INFO     Archived to disk: calltype (25 rows)
+INFO     Archived to disk: localssp (2 rows)
+INFO     Archived to disk: country (2 rows)
+INFO     Archived to disk: useradmindata (1 rows)
+INFO     Archived to disk: errorhandlerconfig (13 rows)
+INFO     Archived to disk: virtualrouter (4 rows)
+INFO     Archived to disk: protocol (5 rows)
+INFO     Archived to disk: treatmentcode (7 rows)
+INFO     Archived to disk: remotessp (3 rows)
+INFO     Archived to disk: dart-spp-table (4 rows)
+INFO     Archived to disk: useraccountdata (1 rows)
+INFO     Archived to disk: networklicense (1 rows)
+INFO     Archived to disk: cli (78 rows)
+INFO     Archived to disk: dialplans (1 rows)
+INFO     Archived to disk: staction (41 rows)
+INFO     Archived to disk: dart-offnetspp-table (2 rows)
+INFO     Archived to disk: routingaction (23 rows)
+INFO     Archived to disk: treatmentpolicy (2 rows)
+INFO     Archived to disk: criterialist (25 rows)
+INFO     Archived to disk: criteria (153 rows)
+INFO     Archived to disk: e164address (25 rows)
+INFO     Parsing file: gps\gps_defaults.txt
+INFO     Parsing file: conversion_util.txt
+INFO     Executing .\templates\User_Administration.jail
+INFO     Read from disk: useradmindata
+INFO     Executing .\templates\User_Account.jail
+INFO     Archived to disk: timerange (42 rows)
+INFO     Archived to disk: pdrselector (9 rows)
+INFO     Archived to disk: tdrselector (10 rows)
+INFO     Archived to disk: ss7gwinterface (2 rows)
+INFO     Archived to disk: todrange (8 rows)
+INFO     Archived to disk: countrysnumlist (6 rows)
+INFO     Archived to disk: facilityprofile (14 rows)
+INFO     Archived to disk: gateway (2 rows)
+INFO     Archived to disk: odrselector (38 rows)
+INFO     Archived to disk: ss7pathset (2 rows)
+INFO     Archived to disk: sitetable (1 rows)
+INFO     Archived to disk: gr394circuitgroup (4 rows)
+INFO     Archived to disk: util-network-service-provider (1 rows)
+INFO     Archived to disk: customcosoverride (1 rows)
+INFO     Archived to disk: facilityname (12 rows)
+INFO     Archived to disk: standardtimerange (21 rows)
+INFO     Archived to disk: ss7path (4 rows)
+INFO     Archived to disk: def-ss7pathset (2 rows)
+INFO     Archived to disk: gatewayprotocol (2 rows)
+INFO     Archived to disk: softswitch_parms (24 rows)
+INFO     Archived to disk: ssinstancetable (4 rows)
+INFO     Archived to disk: def-ss7gateway (2 rows)
+INFO     Archived to disk: towrange (10 rows)
+INFO     Archived to disk: userprofile (67 rows)
+INFO     Archived to disk: annc_treatment (1 rows)
+INFO     Archived to disk: offnetrouting (2 rows)
+INFO     Archived to disk: usercosprofile (29 rows)
+INFO     Archived to disk: usergroup (3 rows)
+INFO     Archived to disk: def-preferences (1 rows)
+INFO     Archived to disk: gr394trunkgroup (12 rows)
+INFO     Archived to disk: parameter (47 rows)
+INFO     Archived to disk: doc-gateway (1 rows)
+INFO     Archived to disk: xlae164address (8 rows)
+INFO     Archived to disk: routelist (14 rows)
+INFO     Archived to disk: isuptrunkgroup (12 rows)
+INFO     Archived to disk: doc-ss7pathset (1 rows)
+INFO     Archived to disk: defaultroute (2 rows)
+INFO     Archived to disk: groupmemberprofile (1 rows)
+INFO     Archived to disk: language (9 rows)
+INFO     Archived to disk: useradmindata (1 rows)
+INFO     Archived to disk: doc-ss7gateway (1 rows)
+INFO     Archived to disk: customntstrange (21 rows)
+INFO     Archived to disk: tdrstrategy (3 rows)
+INFO     Archived to disk: user (60 rows)
+INFO     Archived to disk: def-selection-policy (1 rows)
+INFO     Archived to disk: zonespec (12 rows)
+INFO     Archived to disk: usersuppsvcprofile (1 rows)
+INFO     Archived to disk: tdyrange (16 rows)
+INFO     Archived to disk: customzonemap (2 rows)
+INFO     Archived to disk: def-gateway (2 rows)
+INFO     Archived to disk: odrstrategy (11 rows)
+INFO     Archived to disk: util-direction (1 rows)
+INFO     Archived to disk: oproutingprofile (1 rows)
+INFO     Archived to disk: def-iss (1 rows)
+INFO     Archived to disk: resourcegroup (12 rows)
+INFO     Archived to disk: variant (1 rows)
+INFO     Archived to disk: util-dialplan (1 rows)
+INFO     Archived to disk: zonebyfacility (2 rows)
+INFO     Archived to disk: standardcosprofile (28 rows)
+INFO     Archived to disk: default (1 rows)
+INFO     Archived to disk: ntsannouncement (10 rows)
+INFO     Archived to disk: odrprofile (1 rows)
+INFO     Archived to disk: softswitchtable (2 rows)
+INFO     Archived to disk: odtprofile (2 rows)
+INFO     Archived to disk: coslist (28 rows)
+INFO     Archived to disk: doc-network-service-provider (1 rows)
+INFO     Archived to disk: doc-iss (1 rows)
+INFO     Archived to disk: ntscustomer (2 rows)
+INFO     Archived to disk: trunk (112 rows)
+INFO     Archived to disk: cosrulespec (15 rows)
+INFO     Archived to disk: pdrstrategy (3 rows)
+INFO     Archived to disk: trunkgroup (12 rows)
+INFO     Archived to disk: isupcircuit (112 rows)
+INFO     Archived to disk: usergroupmember (11 rows)
+INFO     Archived to disk: stdzonemap (3 rows)
+INFO     Archived to disk: ntsdestdn (34 rows)
+INFO     Archived to disk: route (18 rows)
+INFO     Archived to disk: treatment (1 rows)
+INFO     Archived to disk: xlastrategynode (71 rows)
+INFO     Archived to disk: doc-preferences (1 rows)
+INFO     Archived to disk: ss7gw (1 rows)
+INFO     Archived to disk: routeset (4 rows)
+INFO     Archived to disk: doyrange (8 rows)
+INFO     Archived to disk: useraccountdata (1 rows)
+INFO     Archived to disk: xlaroutelist (6 rows)
+INFO     Archived to disk: xlastrategy (17 rows)
+INFO     Archived to disk: natle164routing (25 rows)
+INFO     Archived to disk: gr394circuit (112 rows)
+INFO     Archived to disk: zonebyclirange (17 rows)
+INFO     Archived to disk: ntsprofile (4 rows)
+INFO     Archived to disk: isupcircuitgroup (4 rows)
+INFO     Archived to disk: ntspolicy (13 rows)
+INFO     Archived to disk: cosprofile (30 rows)
+INFO     Archived to disk: starsconfig (1 rows)
+INFO     Archived to disk: zonemap (5 rows)
+INFO     Archived to disk: suppserviceprofile (1 rows)
+INFO     Archived to disk: signalinggroup (4 rows)
+INFO     Archived to disk: util-selectionpolicy (1 rows)
+INFO     Archived to disk: endpointgroup (4 rows)
+INFO     Archived to disk: timezone (36 rows)
+INFO     Archived to disk: ntslogicnode (57 rows)
+INFO     Archived to disk: intle164routing (12 rows)
+INFO     Archived to disk: customcosprofile (2 rows)
+INFO     Read from disk: useraccountdata
+INFO     Executing .\templates\SS7_Network_ID_Configuration.jail
+INFO     Archived to disk: def-preferences (1 rows)
+INFO     Read from disk: def-preferences
+INFO     Archived to disk: localssp (2 rows)
+INFO     Read from disk: localssp
+INFO     Archived to disk: localssp (2 rows)
+INFO     Read from disk: localssp
+INFO     Archived to disk: def-preferences (1 rows)
+INFO     Read from disk: def-preferences
+INFO     Executing .\templates\Local_SSP.jail
+INFO     Read from disk: localssp
+INFO     Read from disk: def-preferences
+INFO     Executing .\templates\Remote_SSP.jail
+INFO     Read from disk: remotessp
+INFO     Executing .\templates\SS7_Gateway_Config.jail
+INFO     Read from disk: def-ss7gateway
+INFO     Executing .\templates\SS7_Pathset_Configuration.jail
+INFO     Read from disk: def-ss7pathset
+INFO     Read from disk: ss7path
+INFO     Executing .\templates\SS7_Routeset_Configuration.jail
+INFO     Archived to disk: localssp (2 rows)
+INFO     Archived to disk: def-ss7pathset (2 rows)
+INFO     Archived to disk: def-ss7gateway (2 rows)
+INFO     Archived to disk: routeset (4 rows)
+INFO     Archived to disk: def-preferences (1 rows)
+INFO     Archived to disk: ss7path (4 rows)
+INFO     Archived to disk: remotessp (3 rows)
+INFO     Read from disk: routeset
+INFO     Executing .\templates\ISUP_Circuit_Group_Configuration.jail
+INFO     Read from disk: isupcircuitgroup
+INFO     Executing .\templates\ETSI_V1_ISUP_Circuit_Group_Configuration.jail
+INFO     Executing .\templates\Trunk_Group_CLLI_Configuration.jail
+INFO     Read from disk: trunkgroup
+INFO     Executing .\templates\Subsystem_CLLI_Configuration.jail
+INFO     Executing .\templates\Language_Configuration.jail
+INFO     Archived to disk: language (9 rows)
+INFO     Archived to disk: isupcircuitgroup (4 rows)
+INFO     Archived to disk: trunkgroup (12 rows)
+INFO     Read from disk: language
+INFO     Executing .\templates\ISUP_Trunk_Group_Configuration.jail
+INFO     Read from disk: gr394trunkgroup
+INFO     Read from disk: trunkgroup
+INFO     Archived to disk: gr394trunkgroup (12 rows)
+INFO     Archived to disk: trunkgroup (12 rows)
+INFO     Archived to disk: isupcircuit (112 rows)
+INFO     Read from disk: isupcircuit
+INFO     Archived to disk: def-preferences (1 rows)
+INFO     Read from disk: def-preferences
+INFO     Archived to disk: util-direction (1 rows)
+INFO     Read from disk: util-direction
+INFO     Archived to disk: trunkgroup (12 rows)
+INFO     Read from disk: trunkgroup
+INFO     Read from disk: isuptrunkgroup
+INFO     Read from disk: def-preferences
+INFO     Read from disk: util-selectionpolicy
+INFO     Read from disk: trunkgroup
+INFO     Read from disk: isupcircuit
+INFO     Read from disk: util-direction
+INFO     Executing .\templates\ETSI_ISUP_Trunk_Group_Configuration.jail
+INFO     Executing .\templates\Tone_Announcement_Profile_Configuration.jail
+INFO     Read from disk: treatmentcode
+INFO     Executing .\templates\Gateway_Configuration.jail
+INFO     Read from disk: def-gateway
+INFO     Executing .\templates\Endpoint_Group_Configuration.jail
+INFO     Read from disk: endpointgroup
+INFO     Executing .\templates\ISUP_Circuit_Configuration.jail
+INFO     Read from disk: trunk
+INFO     Executing .\templates\ETSI_ISUP_Circuit_Configuration.jail
+INFO     Executing .\templates\Treatment_Code_Configuration.jail
+INFO     Executing .\templates\Service_Group_CLLI_Configuration.jail
+INFO     Executing .\templates\ISDN_Signalling_Gateway_Configuration.jail
+INFO     Executing .\templates\ISDN_D-Channel_Configuration.jail
+INFO     Executing .\templates\Default_Route_Configuration.jail
+INFO     Archived to disk: isuptrunkgroup (12 rows)
+INFO     Archived to disk: util-direction (1 rows)
+INFO     Archived to disk: def-gateway (2 rows)
+INFO     Archived to disk: def-preferences (1 rows)
+INFO     Archived to disk: trunkgroup (12 rows)
+INFO     Archived to disk: treatmentcode (7 rows)
+INFO     Archived to disk: defaultroute (2 rows)
+INFO     Archived to disk: isupcircuit (112 rows)
+INFO     Archived to disk: endpointgroup (4 rows)
+INFO     Archived to disk: trunk (112 rows)
+INFO     Archived to disk: util-selectionpolicy (1 rows)
+INFO     Read from disk: defaultroute
+INFO     Archived to disk: def-gateway (2 rows)
+INFO     Read from disk: def-gateway
+INFO     Archived to disk: def-gateway (2 rows)
+INFO     Read from disk: def-gateway
+INFO     Executing .\templates\SS7_Network_Appearance.jail
+INFO     Archived to disk: def-preferences (1 rows)
+INFO     Read from disk: def-preferences
+INFO     Archived to disk: localssp (2 rows)
+INFO     Read from disk: localssp
+INFO     Executing .\templates\Country_Configuration.jail
+INFO     Read from disk: country
+INFO     Read from disk: util-network-service-provider
+INFO     Read from disk: dart-spp-table
+INFO     Executing .\templates\Service_Provider_Profile_Configuration.jail
+INFO     Executing .\templates\STARS_Configuration.jail
+INFO     Archived to disk: country (2 rows)
+INFO     Archived to disk: dart-spp-table (4 rows)
+INFO     Archived to disk: starsconfig (1 rows)
+INFO     Archived to disk: util-network-service-provider (1 rows)
+INFO     Read from disk: starsconfig
+INFO     Archived to disk: dart-spp-table (4 rows)
+INFO     Read from disk: dart-spp-table
+INFO     Archived to disk: starsconfig (1 rows)
+INFO     Read from disk: starsconfig
+INFO     Archived to disk: dart-spp-table (4 rows)
+INFO     Read from disk: dart-spp-table
+INFO     Executing .\templates\Time_Zone_Configuration.jail
+INFO     Archived to disk: timezone (36 rows)
+INFO     Read from disk: timezone
+INFO     Executing .\templates\Facility_Configuration.jail
+INFO     Read from disk: facilityprofile
+INFO     Read from disk: dart-spp-table
+INFO     Archived to disk: resourcegroup (12 rows)
+INFO     Archived to disk: dart-spp-table (4 rows)
+INFO     Archived to disk: facilityprofile (14 rows)
+INFO     Read from disk: resourcegroup
+INFO     Archived to disk: dart-spp-table (4 rows)
+INFO     Read from disk: dart-spp-table
+INFO     Archived to disk: resourcegroup (12 rows)
+INFO     Read from disk: resourcegroup
+INFO     Archived to disk: dart-spp-table (4 rows)
+INFO     Read from disk: dart-spp-table
+INFO     Archived to disk: resourcegroup (12 rows)
+INFO     Read from disk: resourcegroup
+INFO     Archived to disk: dart-spp-table (4 rows)
+INFO     Read from disk: dart-spp-table
+INFO     Archived to disk: resourcegroup (12 rows)
+INFO     Read from disk: resourcegroup
+INFO     Archived to disk: dart-spp-table (4 rows)
+INFO     Read from disk: dart-spp-table
+INFO     Read from disk: resourcegroup
+INFO     Read from disk: dart-spp-table
+WARNING  Facility Configuration: SIMC7FGD520@GPSA.GPS does not exist in resourcegroup. 
+WARNING  Facility Configuration: SIMC7FGD521@GPSB.GPS does not exist in resourcegroup. 
+INFO     Executing .\templates\Route_List_Configuration.jail
+INFO     Read from disk: routelist
+INFO     Read from disk: route
+INFO     Read from disk: facilityprofile
+INFO     Executing .\templates\National_E164_Routing_Configuration.jail
+INFO     Archived to disk: resourcegroup (12 rows)
+INFO     Archived to disk: route (18 rows)
+INFO     Archived to disk: natle164routing (25 rows)
+INFO     Archived to disk: dart-spp-table (4 rows)
+INFO     Archived to disk: facilityprofile (14 rows)
+INFO     Archived to disk: routelist (14 rows)
+INFO     Read from disk: natle164routing
+INFO     Archived to disk: facilityprofile (14 rows)
+INFO     Read from disk: facilityprofile
+INFO     Archived to disk: route (18 rows)
+INFO     Read from disk: route
+INFO     Archived to disk: facilityprofile (14 rows)
+INFO     Read from disk: facilityprofile
+INFO     Archived to disk: route (18 rows)
+INFO     Read from disk: route
+INFO     Read from disk: facilityprofile
+INFO     Read from disk: route
+INFO     Executing .\templates\International_E164_Routing_Configuration.jail
+INFO     Read from disk: intle164routing
+INFO     Executing .\templates\Offnet_Routing_Configuration.jail
+INFO     Read from disk: dart-offnetspp-table
+INFO     Read from disk: offnetrouting
+INFO     Read from disk: dart-spp-table
+INFO     Read from disk: starsconfig
+INFO     Executing .\templates\Business_Group_Configuration.jail
+INFO     Executing .\templates\Remote_STP_Configuration.jail
+INFO     Read from disk: def-preferences
+INFO     Read from disk: localssp
+INFO     Read from disk: default
+INFO     Executing .\templates\GT_Routeset_Configuration.jail
+INFO     Read from disk: ss7pathset
+INFO     Executing .\templates\SCCP_Address_Configuration.jail
+INFO     Executing .\templates\SCCP_Subsystem_Configuration.jail
+INFO     Executing .\templates\NTS_Customer_Configuration.jail
+INFO     Read from disk: ntscustomer
+INFO     Executing .\templates\NTS_Custom_Time_Range_Configuration.jail
+INFO     Read from disk: standardtimerange
+INFO     Read from disk: customntstrange
+INFO     Executing .\templates\util_towrange.jail
+INFO     Read from disk: towrange
+INFO     Read from disk: timerange
+INFO     Executing .\templates\util_doyrange.jail
+INFO     Read from disk: doyrange
+INFO     Executing .\templates\util_todrange.jail
+INFO     Read from disk: todrange
+INFO     Executing .\templates\util_tdyrange.jail
+INFO     Read from disk: tdyrange
+INFO     Executing .\templates\NTS_Custom_Zone_Map_Configuration.jail
+INFO     Read from disk: customzonemap
+INFO     Read from disk: zonemap
+INFO     Executing .\templates\Zone_Configuration.jail
+INFO     Read from disk: stdzonemap
+WARNING  Zone Configuration: country Spain not supported. 
+WARNING  Zone Configuration: service provider DigiCom-USA not found. 
+WARNING  Zone Configuration: DigiCom-USA is a 1.6 offnet service provider. This is not supported. 
+INFO     Executing .\templates\Zone_Spec_Configuration.jail
+INFO     Read from disk: zonespec
+INFO     Executing .\templates\Operator_Routing_Configuration.jail
+INFO     Executing .\templates\Operator_Routing_Strategy.jail
+INFO     Read from disk: oproutingprofile
+INFO     Read from disk: odrstrategy
+INFO     Read from disk: odrselector
+INFO     Read from disk: xlaroutelist
+INFO     Read from disk: e164address
+INFO     Executing .\templates\ODT_Configuration.jail
+INFO     Executing .\templates\ODT_Strategy.jail
+INFO     Read from disk: odtprofile
+INFO     Executing .\templates\ODR_Configuration.jail
+INFO     Read from disk: odrprofile
+INFO     Executing .\templates\Call_Type_Configuration.jail
+INFO     Executing .\templates\util_criteriaList.jail
+INFO     Executing .\templates\util_routingaction.jail
+INFO     Executing .\templates\util_starsaction.jail
+INFO     Read from disk: calltype
+INFO     Read from disk: criteria
+INFO     Read from disk: criterialist
+INFO     Read from disk: routingaction
+INFO     Read from disk: staction
+INFO     Read from disk: parameter
+INFO     Read from disk: treatmentpolicy
+INFO     Executing .\templates\NTS_Profile_Configuration.jail
+INFO     Executing .\templates\NTS_Logic_Node.jail
+INFO     Executing .\templates\NTS_DestDN.jail
+INFO     Executing .\templates\NTS_Policy.jail
+INFO     Executing .\templates\NTS_XLAStrategy.jail
+INFO     Executing .\templates\NTS_ODRSelector.jail
+INFO     Executing .\templates\NTS_PDRSelector.jail
+INFO     Executing .\templates\NTS_TDRSelector.jail
+INFO     Executing .\templates\NTS_Announcement.jail
+INFO     Read from disk: ntsprofile
+INFO     Read from disk: country
+INFO     Read from disk: ntslogicnode
+INFO     Archived to disk: offnetrouting (2 rows)
+INFO     Archived to disk: ss7pathset (2 rows)
+INFO     Archived to disk: calltype (25 rows)
+INFO     Archived to disk: localssp (2 rows)
+INFO     Archived to disk: intle164routing (12 rows)
+INFO     Archived to disk: parameter (47 rows)
+INFO     Archived to disk: criterialist (25 rows)
+INFO     Archived to disk: doyrange (8 rows)
+INFO     Archived to disk: country (2 rows)
+INFO     Archived to disk: e164address (25 rows)
+INFO     Archived to disk: stdzonemap (3 rows)
+INFO     Archived to disk: odrprofile (1 rows)
+INFO     Archived to disk: def-preferences (1 rows)
+INFO     Archived to disk: standardtimerange (21 rows)
+INFO     Archived to disk: todrange (8 rows)
+INFO     Archived to disk: ntslogicnode (57 rows)
+INFO     Archived to disk: timerange (42 rows)
+INFO     Archived to disk: xlaroutelist (6 rows)
+INFO     Archived to disk: darttr (42 rows)
+INFO     Archived to disk: treatmentpolicy (2 rows)
+INFO     Archived to disk: towrange (10 rows)
+INFO     Archived to disk: zonemap (5 rows)
+INFO     Archived to disk: route (18 rows)
+INFO     Archived to disk: criteria (153 rows)
+INFO     Archived to disk: dart-map (5 rows)
+INFO     Archived to disk: ntsprofile (4 rows)
+INFO     Archived to disk: dart-spp-table (4 rows)
+INFO     Archived to disk: starsconfig (1 rows)
+INFO     Archived to disk: zonespec (12 rows)
+INFO     Archived to disk: customzonemap (2 rows)
+INFO     Archived to disk: odrstrategy (11 rows)
+INFO     Archived to disk: customntstrange (21 rows)
+INFO     Archived to disk: ntspolicy (13 rows)
+INFO     Archived to disk: facilityprofile (14 rows)
+INFO     Archived to disk: odtprofile (2 rows)
+INFO     Archived to disk: default (1 rows)
+INFO     Archived to disk: odrselector (38 rows)
+INFO     Archived to disk: staction (41 rows)
+INFO     Archived to disk: tdyrange (16 rows)
+INFO     Archived to disk: oproutingprofile (1 rows)
+INFO     Archived to disk: ntscustomer (2 rows)
+INFO     Archived to disk: dart-offnetspp-table (2 rows)
+INFO     Archived to disk: routingaction (23 rows)
+INFO     Read from disk: ntspolicy
+INFO     Read from disk: ntslogicnode
+INFO     Read from disk: xlastrategy
+INFO     Read from disk: ntsannouncement
+INFO     Read from disk: odrselector
+INFO     Read from disk: ntsdestdn
+INFO     Read from disk: zonemap
+INFO     Read from disk: odrstrategy
+INFO     Read from disk: zonespec
+INFO     Read from disk: ntspolicy
+INFO     Read from disk: tdrselector
+INFO     Read from disk: timerange
+INFO     Read from disk: pdrselector
+INFO     Read from disk: country
+INFO     Executing .\templates\LNP_Policy_Definition_Configuration.jail
+INFO     Executing .\templates\LNP_Home_Configuration.jail
+INFO     Executing .\templates\LNP_Translation_Map_Configuration.jail
+INFO     Executing .\templates\Error_Handling_Configuration.jail
+INFO     Read from disk: errorhandlerconfig
+INFO     Read from disk: parameter
+INFO     Executing .\templates\Time_Range_Configuration.jail
+INFO     Executing .\templates\Zone_By_CLI_Range_Configuration.jail
+INFO     Read from disk: zonebyclirange
+INFO     Executing .\templates\Zone_By_Facility_Configuration.jail
+INFO     Read from disk: zonebyfacility
+INFO     Executing .\templates\Zone_By_NOA_Configuration.jail
+INFO     Executing .\templates\VPN_Configuration.jail
+INFO     Bulk Import file gps\gps_db_20.out closed.
+INFO     Table count: 124 Empty: 0 Row count: 1838
+INFO     Logfile closed on 10/10/01 4:26:31 PM CDT

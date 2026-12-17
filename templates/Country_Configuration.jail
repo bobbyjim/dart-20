@@ -1,0 +1,17 @@
+(define $spptable (fetch util-network-service-provider 0 0))
+(define $col (fetch util-network-service-provider 0 1))
+(define $spp (fetch $spptable 0 $col))
+(define $Country (8th (1st (select $spptable (0) $spp))))
+
+(app "Country Configuration" add null,null
+
+    (build <Country Configuration>
+    (
+      (build <Country Code>
+      (
+       (q (2nd (1st (select country (0) $Country))))
+      ))
+      (build <Country Name> ( "$Country" ))
+      (if (equals (3rd (1st (select country (0) $Country))) 1) true false)
+     ))
+)

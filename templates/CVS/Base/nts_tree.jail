@@ -1,0 +1,12 @@
+(foreach $row (select ntslogicnode (5) 0)
+(
+   (define $ntsprofile (fetch ntsprofile (dec(index $row 1))))
+   (define #profile    $ntsprofile[1])
+   (define #customer   $ntsprofile[2])
+   (define #country    $ntsprofile[3]) 
+   (define $cc         (1st (select country (0) #country)))
+   (define #cc         $cc[1])
+   
+   (apply logicnode $row)
+   (join \ \n \n)
+))

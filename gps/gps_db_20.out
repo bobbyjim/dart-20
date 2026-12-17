@@ -1,0 +1,4054 @@
+<! File created on Wed Oct 10 16:25:17 CDT 2001 >
+
+
+
+
+ 
+
+@APP "User Administration"
+@OP  update
+@CTX null,null
+
+{ <User Administration> true 8 8 4 4 false false }
+
+
+ 
+
+@APP "User Account"
+@OP  add
+@CTX null,null
+
+{ <User Account> true null null "administrator" "Global Administrator" }
+
+
+ 
+
+@APP "SS7 Network ID Configuration"
+@OP  add
+@CTX null,null
+
+{ <SS7 Network ID Configuration>  "ANSI_NID_3"  
+   { <SS7 Network ID IND> "3" }
+   { <SS7 Network ID Variant> "ANSI" } }
+
+
+ 
+
+@APP "Local SSP"
+@OP  add
+@CTX null,null
+
+{ <Local SSP>  "GPSA_LSSP" 
+   { <SS7 Network ID Name>  "ANSI_NID_3"  } "1-64-1" }
+{ <Local SSP>  "GPSB_LSSP" 
+   { <SS7 Network ID Name>  "ANSI_NID_3"  } "1-64-2" }
+
+
+ 
+
+@APP "Remote SSP"
+@OP  add
+@CTX null,null
+
+{ <Remote SSP>  "TTF_GPS1_RSSP" 
+   { <SS7 Network ID Name>  "ANSI_NID_3"  } "6-64-1" }
+{ <Remote SSP>  "TTF_GPS2_RSSP" 
+   { <SS7 Network ID Name>  "ANSI_NID_3"  } "6-64-2" }
+{ <Remote SSP>  "DMS500_RSSP" 
+   { <SS7 Network ID Name>  "ANSI_NID_3"  } "0-129-0" }
+
+
+ 
+
+@APP "SS7 Gateway Config"
+@OP  add
+@CTX null,null
+
+{ <SS7 Gateway Config>
+   { <SS7 Gateway Data> "GPS_SS7GW" } null }
+{ <SS7 Gateway Config> null
+   { <SS7 Gateway Interface Data> "GPS_SS7GW" "47.104.27.16" 1 2905 } }
+{ <SS7 Gateway Config>
+   { <SS7 Gateway Data> "GPS_SS7GW" } null }
+{ <SS7 Gateway Config> null
+   { <SS7 Gateway Interface Data> "GPS_SS7GW" "47.104.27.17" 2 2905 } }
+
+
+ 
+
+@APP "SS7 Pathset Configuration"
+@OP  add
+
+@CTX "GPS","GPSA"
+{ <SS7 Pathset Configuration> null
+   { <SS7 Pathset EDO Data> 15042
+   { <SS7 Pathset ADO Data> "GPS_SS7GW" } "M3UA" "Version1" "SCTP" } }
+
+@CTX "GPS","GPSB"
+{ <SS7 Pathset Configuration> null
+   { <SS7 Pathset EDO Data> 15043
+   { <SS7 Pathset ADO Data> "GPS_SS7GW" } "M3UA" "Version1" "SCTP" } }
+
+@CTX "GPS","GPSA"
+{ <SS7 Pathset Configuration>
+   { <SS7 Path EDO Data>
+   { <SS7 Path Interface ID ADO Data> 1 "GPS_SS7GW" } 0 } null }
+
+@CTX "GPS","GPSA"
+{ <SS7 Pathset Configuration>
+   { <SS7 Path EDO Data>
+   { <SS7 Path Interface ID ADO Data> 2 "GPS_SS7GW" } 1 } null }
+
+@CTX "GPS","GPSB"
+{ <SS7 Pathset Configuration>
+   { <SS7 Path EDO Data>
+   { <SS7 Path Interface ID ADO Data> 1 "GPS_SS7GW" } 0 } null }
+
+@CTX "GPS","GPSB"
+{ <SS7 Pathset Configuration>
+   { <SS7 Path EDO Data>
+   { <SS7 Path Interface ID ADO Data> 2 "GPS_SS7GW" } 1 } null }
+
+
+ 
+
+@APP "SS7 Routeset Configuration"
+@OP  add
+
+@CTX "GPS","GPSA"
+{ <SS7 Routeset Configuration>
+   { <Routeset LSSP>  "GPSA_LSSP"  null }
+   { <Routeset RSSP>  "TTF_GPS1_RSSP"  null } "RS_TTFGPS1"
+   { <SS7 Gateway> "GPS_SS7GW" } }
+
+@CTX "GPS","GPSA"
+{ <SS7 Routeset Configuration>
+   { <Routeset LSSP>  "GPSA_LSSP"  null }
+   { <Routeset RSSP>  "DMS500_RSSP"  null } "RS_DMS500"
+   { <SS7 Gateway> "GPS_SS7GW" } }
+
+@CTX "GPS","GPSB"
+{ <SS7 Routeset Configuration>
+   { <Routeset LSSP>  "GPSB_LSSP"  null }
+   { <Routeset RSSP>  "TTF_GPS2_RSSP"  null } "RS_TTFGPS2"
+   { <SS7 Gateway> "GPS_SS7GW" } }
+
+@CTX "GPS","GPSB"
+{ <SS7 Routeset Configuration>
+   { <Routeset LSSP>  "GPSB_LSSP"  null }
+   { <Routeset RSSP>  "DMS500_RSSP"  null } "RS_DMS500"
+   { <SS7 Gateway> "GPS_SS7GW" } }
+
+
+ 
+
+@APP "ISUP Circuit Group Configuration"
+@OP  add
+
+@CTX "GPS","GPSA"
+{ <ISUP Circuit Group Configuration>
+   { <GR394 Circuit Group Data> "CG_TTFGPS1" "ISUP.ANSI.GR394"
+   { <RouteSet DB Data> "RS_TTFGPS1" }
+   { <Timer Profile DB Data> null } } }
+
+@CTX "GPS","GPSA"
+{ <ISUP Circuit Group Configuration>
+   { <GR394 Circuit Group Data> "CG_DMS500" "ISUP.ANSI.GR394"
+   { <RouteSet DB Data> "RS_DMS500" }
+   { <Timer Profile DB Data> null } } }
+
+@CTX "GPS","GPSB"
+{ <ISUP Circuit Group Configuration>
+   { <GR394 Circuit Group Data> "CG_TTFGPS2" "ISUP.ANSI.GR394"
+   { <RouteSet DB Data> "RS_TTFGPS2" }
+   { <Timer Profile DB Data> null } } }
+
+@CTX "GPS","GPSB"
+{ <ISUP Circuit Group Configuration>
+   { <GR394 Circuit Group Data> "CG_DMS500" "ISUP.ANSI.GR394"
+   { <RouteSet DB Data> "RS_DMS500" }
+   { <Timer Profile DB Data> null } } }
+
+
+ 
+
+@APP "ISUP Circuit Group Configuration"
+@OP  add
+
+
+ 
+
+@APP "Trunk Group CLLI Configuration"
+@OP  add
+@CTX null,null
+
+{ <Trunk Group CLLI Configuration>  "CVXISUP720"
+   { <CLLI Scope> "GPS" "GPSA" } }
+{ <Trunk Group CLLI Configuration>  "CVXISUP722"
+   { <CLLI Scope> "GPS" "GPSA" } }
+{ <Trunk Group CLLI Configuration>  "CVXISUP724"
+   { <CLLI Scope> "GPS" "GPSA" } }
+{ <Trunk Group CLLI Configuration>  "CVXISUP726"
+   { <CLLI Scope> "GPS" "GPSA" } }
+{ <Trunk Group CLLI Configuration>  "CVXISUP728"
+   { <CLLI Scope> "GPS" "GPSA" } }
+{ <Trunk Group CLLI Configuration>  "TG1_DMS500"
+   { <CLLI Scope> "GPS" "GPSA" } }
+{ <Trunk Group CLLI Configuration>  "CVXISUP721"
+   { <CLLI Scope> "GPS" "GPSB" } }
+{ <Trunk Group CLLI Configuration>  "CVXISUP723"
+   { <CLLI Scope> "GPS" "GPSB" } }
+{ <Trunk Group CLLI Configuration>  "CVXISUP725"
+   { <CLLI Scope> "GPS" "GPSB" } }
+{ <Trunk Group CLLI Configuration>  "CVXISUP727"
+   { <CLLI Scope> "GPS" "GPSB" } }
+{ <Trunk Group CLLI Configuration>  "CVXISUP729"
+   { <CLLI Scope> "GPS" "GPSB" } }
+{ <Trunk Group CLLI Configuration>  "TG2_DMS500"
+   { <CLLI Scope> "GPS" "GPSB" } }
+
+
+ 
+
+@APP "Subsystem CLLI Configuration"
+@OP  add
+@CTX null,null
+
+{ <Subsystem CLLI Configuration> "LNP" }
+
+
+ 
+
+@APP "Language Configuration"
+@OP  add
+@CTX null,null
+
+{ <Language Configuration> "Language description for US English." "E-English" }
+{ <Language Configuration> "Language description for US Spanish." "A-Spanish" }
+{ <Language Configuration> "Language description for US German." "B-German" }
+{ <Language Configuration> "Language description for US Russian." "C-Russian" }
+{ <Language Configuration> "Language description for US Korean." "D-Korean" }
+{ <Language Configuration> "Language description for Spanish Catalan." "F-Catalan" }
+{ <Language Configuration> "Language description for Spanish Gallego." "G-Gallego" }
+{ <Language Configuration> "Language description for Spanish Castellano." "H-Castellano" }
+{ <Language Configuration> "Language description for Spanish Eustkera." "I-Eustkera" }
+
+
+ 
+
+@APP "ISUP Trunk Group Configuration"
+@OP  add
+
+@CTX "GPS","GPSA"
+{ <ISUP Trunk Group Configuration>
+   { <GR394 Trunk Group Data>
+   { <Bearer Capability List>
+   [ <4>
+    { <Bearer Capability> "Speech" }
+
+    { <Bearer Capability> "64kbps UDI" }
+
+    { <Bearer Capability> "64kbps RDI" }
+
+    { <Bearer Capability> "3.1kHz Audio" }
+  ]  } "CG_TTFGPS1"
+   { <CLLI DB Data> "CVXISUP720" }
+   { <Companding Law DB Data> "MU_LAW" } false
+   { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+   { <Direction DB Data> "TWO_WAY" } true true
+   { <LNP Info> "123456" false }
+   { <Pass Thru Parameters> true true true true true true true true true true true true }
+   { <Preferred Language DB Data> "E-English" } false
+   { <Selection Policy DB Data> "ASEQ" } } }
+
+@CTX "GPS","GPSA"
+{ <ISUP Trunk Group Configuration>
+   { <GR394 Trunk Group Data>
+   { <Bearer Capability List>
+   [ <4>
+    { <Bearer Capability> "Speech" }
+
+    { <Bearer Capability> "64kbps UDI" }
+
+    { <Bearer Capability> "64kbps RDI" }
+
+    { <Bearer Capability> "3.1kHz Audio" }
+  ]  } "CG_TTFGPS1"
+   { <CLLI DB Data> "CVXISUP722" }
+   { <Companding Law DB Data> "MU_LAW" } false
+   { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+   { <Direction DB Data> "TWO_WAY" } true true
+   { <LNP Info> "123456" false }
+   { <Pass Thru Parameters> true true true true true true true true true true true true }
+   { <Preferred Language DB Data> "E-English" } false
+   { <Selection Policy DB Data> "DSEQ" } } }
+
+@CTX "GPS","GPSA"
+{ <ISUP Trunk Group Configuration>
+   { <GR394 Trunk Group Data>
+   { <Bearer Capability List>
+   [ <4>
+    { <Bearer Capability> "Speech" }
+
+    { <Bearer Capability> "64kbps UDI" }
+
+    { <Bearer Capability> "64kbps RDI" }
+
+    { <Bearer Capability> "3.1kHz Audio" }
+  ]  } "CG_TTFGPS1"
+   { <CLLI DB Data> "CVXISUP724" }
+   { <Companding Law DB Data> "MU_LAW" } false
+   { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+   { <Direction DB Data> "TWO_WAY" } true true
+   { <LNP Info> "123456" false }
+   { <Pass Thru Parameters> true true true true true true true true true true true true }
+   { <Preferred Language DB Data> "E-English" } false
+   { <Selection Policy DB Data> "DSEQ" } } }
+
+@CTX "GPS","GPSA"
+{ <ISUP Trunk Group Configuration>
+   { <GR394 Trunk Group Data>
+   { <Bearer Capability List>
+   [ <4>
+    { <Bearer Capability> "Speech" }
+
+    { <Bearer Capability> "64kbps UDI" }
+
+    { <Bearer Capability> "64kbps RDI" }
+
+    { <Bearer Capability> "3.1kHz Audio" }
+  ]  } "CG_TTFGPS1"
+   { <CLLI DB Data> "CVXISUP726" }
+   { <Companding Law DB Data> "MU_LAW" } false
+   { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+   { <Direction DB Data> "TWO_WAY" } true true
+   { <LNP Info> "123456" false }
+   { <Pass Thru Parameters> true true true true true true true true true true true true }
+   { <Preferred Language DB Data> "E-English" } false
+   { <Selection Policy DB Data> "DSEQ" } } }
+
+@CTX "GPS","GPSA"
+{ <ISUP Trunk Group Configuration>
+   { <GR394 Trunk Group Data>
+   { <Bearer Capability List>
+   [ <4>
+    { <Bearer Capability> "Speech" }
+
+    { <Bearer Capability> "64kbps UDI" }
+
+    { <Bearer Capability> "64kbps RDI" }
+
+    { <Bearer Capability> "3.1kHz Audio" }
+  ]  } "CG_TTFGPS1"
+   { <CLLI DB Data> "CVXISUP728" }
+   { <Companding Law DB Data> "MU_LAW" } false
+   { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+   { <Direction DB Data> "TWO_WAY" } true true
+   { <LNP Info> "123456" false }
+   { <Pass Thru Parameters> true true true true true true true true true true true true }
+   { <Preferred Language DB Data> "E-English" } false
+   { <Selection Policy DB Data> "DSEQ" } } }
+
+@CTX "GPS","GPSA"
+{ <ISUP Trunk Group Configuration>
+   { <GR394 Trunk Group Data>
+   { <Bearer Capability List>
+   [ <4>
+    { <Bearer Capability> "Speech" }
+
+    { <Bearer Capability> "64kbps UDI" }
+
+    { <Bearer Capability> "64kbps RDI" }
+
+    { <Bearer Capability> "3.1kHz Audio" }
+  ]  } "CG_DMS500"
+   { <CLLI DB Data> "TG1_DMS500" }
+   { <Companding Law DB Data> "MU_LAW" } false
+   { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+   { <Direction DB Data> "TWO_WAY" } true false
+   { <LNP Info> "123456" false }
+   { <Pass Thru Parameters> false false false false false false false false false false false false }
+   { <Preferred Language DB Data> "E-English" } false
+   { <Selection Policy DB Data> "MIDL" } } }
+
+@CTX "GPS","GPSB"
+{ <ISUP Trunk Group Configuration>
+   { <GR394 Trunk Group Data>
+   { <Bearer Capability List>
+   [ <4>
+    { <Bearer Capability> "Speech" }
+
+    { <Bearer Capability> "64kbps UDI" }
+
+    { <Bearer Capability> "64kbps RDI" }
+
+    { <Bearer Capability> "3.1kHz Audio" }
+  ]  } "CG_TTFGPS2"
+   { <CLLI DB Data> "CVXISUP721" }
+   { <Companding Law DB Data> "MU_LAW" } false
+   { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+   { <Direction DB Data> "TWO_WAY" } true true
+   { <LNP Info> "123456" false }
+   { <Pass Thru Parameters> true true true true true true true true true true true true }
+   { <Preferred Language DB Data> "E-English" } false
+   { <Selection Policy DB Data> "ASEQ" } } }
+
+@CTX "GPS","GPSB"
+{ <ISUP Trunk Group Configuration>
+   { <GR394 Trunk Group Data>
+   { <Bearer Capability List>
+   [ <4>
+    { <Bearer Capability> "Speech" }
+
+    { <Bearer Capability> "64kbps UDI" }
+
+    { <Bearer Capability> "64kbps RDI" }
+
+    { <Bearer Capability> "3.1kHz Audio" }
+  ]  } "CG_TTFGPS2"
+   { <CLLI DB Data> "CVXISUP723" }
+   { <Companding Law DB Data> "MU_LAW" } false
+   { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+   { <Direction DB Data> "TWO_WAY" } true true
+   { <LNP Info> "123456" false }
+   { <Pass Thru Parameters> true true true true true true true true true true true true }
+   { <Preferred Language DB Data> "E-English" } false
+   { <Selection Policy DB Data> "DSEQ" } } }
+
+@CTX "GPS","GPSB"
+{ <ISUP Trunk Group Configuration>
+   { <GR394 Trunk Group Data>
+   { <Bearer Capability List>
+   [ <4>
+    { <Bearer Capability> "Speech" }
+
+    { <Bearer Capability> "64kbps UDI" }
+
+    { <Bearer Capability> "64kbps RDI" }
+
+    { <Bearer Capability> "3.1kHz Audio" }
+  ]  } "CG_TTFGPS2"
+   { <CLLI DB Data> "CVXISUP725" }
+   { <Companding Law DB Data> "MU_LAW" } false
+   { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+   { <Direction DB Data> "TWO_WAY" } true true
+   { <LNP Info> "123456" false }
+   { <Pass Thru Parameters> true true true true true true true true true true true true }
+   { <Preferred Language DB Data> "E-English" } false
+   { <Selection Policy DB Data> "DSEQ" } } }
+
+@CTX "GPS","GPSB"
+{ <ISUP Trunk Group Configuration>
+   { <GR394 Trunk Group Data>
+   { <Bearer Capability List>
+   [ <4>
+    { <Bearer Capability> "Speech" }
+
+    { <Bearer Capability> "64kbps UDI" }
+
+    { <Bearer Capability> "64kbps RDI" }
+
+    { <Bearer Capability> "3.1kHz Audio" }
+  ]  } "CG_TTFGPS2"
+   { <CLLI DB Data> "CVXISUP727" }
+   { <Companding Law DB Data> "MU_LAW" } false
+   { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+   { <Direction DB Data> "TWO_WAY" } true true
+   { <LNP Info> "123456" false }
+   { <Pass Thru Parameters> true true true true true true true true true true true true }
+   { <Preferred Language DB Data> "E-English" } false
+   { <Selection Policy DB Data> "DSEQ" } } }
+
+@CTX "GPS","GPSB"
+{ <ISUP Trunk Group Configuration>
+   { <GR394 Trunk Group Data>
+   { <Bearer Capability List>
+   [ <4>
+    { <Bearer Capability> "Speech" }
+
+    { <Bearer Capability> "64kbps UDI" }
+
+    { <Bearer Capability> "64kbps RDI" }
+
+    { <Bearer Capability> "3.1kHz Audio" }
+  ]  } "CG_TTFGPS2"
+   { <CLLI DB Data> "CVXISUP729" }
+   { <Companding Law DB Data> "MU_LAW" } false
+   { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+   { <Direction DB Data> "TWO_WAY" } true true
+   { <LNP Info> "123456" false }
+   { <Pass Thru Parameters> true true true true true true true true true true true true }
+   { <Preferred Language DB Data> "E-English" } false
+   { <Selection Policy DB Data> "DSEQ" } } }
+
+@CTX "GPS","GPSB"
+{ <ISUP Trunk Group Configuration>
+   { <GR394 Trunk Group Data>
+   { <Bearer Capability List>
+   [ <4>
+    { <Bearer Capability> "Speech" }
+
+    { <Bearer Capability> "64kbps UDI" }
+
+    { <Bearer Capability> "64kbps RDI" }
+
+    { <Bearer Capability> "3.1kHz Audio" }
+  ]  } "CG_DMS500"
+   { <CLLI DB Data> "TG2_DMS500" }
+   { <Companding Law DB Data> "MU_LAW" } false
+   { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+   { <Direction DB Data> "TWO_WAY" } true false
+   { <LNP Info> "123456" false }
+   { <Pass Thru Parameters> false false false false false false false false false false false false }
+   { <Preferred Language DB Data> "E-English" } false
+   { <Selection Policy DB Data> "MIDL" } } }
+
+
+ 
+
+@APP "ISUP Trunk Group Configuration"
+@OP  add
+
+
+ 
+
+@APP "Tone/Announcement Profile Configuration"
+@OP  add
+@CTX null,null
+
+{ <Tone/Announcement Profile Configuration> null "Busy Tone for US." "011-US Busy" }
+{ <Tone/Announcement Profile Configuration> null "Fast Busy Tone for US." "012-US Fast Busy" }
+{ <Tone/Announcement Profile Configuration> null "Tone for vacant treatment." "013-US Vacant Treatment" }
+{ <Tone/Announcement Profile Configuration> null "Tone for annoucement treatment." "014-US Announcement Treatment" }
+{ <Tone/Announcement Profile Configuration> null "Tone for routing error treatment." "015-US Rtg Error Treatment" }
+{ <Tone/Announcement Profile Configuration> null "Tone for NTS Error treatment." "016-US NTS Error Treatment" }
+{ <Tone/Announcement Profile Configuration> null "User Bsy" "E001" }
+
+
+ 
+
+@APP "Gateway Configuration"
+@OP  add
+
+@CTX "GPS","GPSA"
+{ <Gateway Configuration> "G711" "GPSA_MGW"  "GPSA_Protocol"  "47.104.27.70" 8840 "011-US Busy" "Trunk Gateway" }
+
+@CTX "GPS","GPSB"
+{ <Gateway Configuration> "G711" "GPSB_MGW"  "GPSB_Protocol"  "47.104.28.70" 8840 "011-US Busy" "Trunk Gateway" }
+
+
+ 
+
+@APP "Endpoint Group Configuration"
+@OP  add
+
+@CTX "GPS","GPSA"
+{ <Endpoint Group Configuration> "GPSA_MGW" 1 "DS3" }
+
+@CTX "GPS","GPSA"
+{ <Endpoint Group Configuration> "GPSA_MGW" 1 "DS1" }
+
+@CTX "GPS","GPSB"
+{ <Endpoint Group Configuration> "GPSB_MGW" 1 "DS3" }
+
+@CTX "GPS","GPSB"
+{ <Endpoint Group Configuration> "GPSB_MGW" 1 "DS1" }
+
+
+
+
+@APP "ISUP Circuit Configuration"
+@OP  add
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 25
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.1"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 1 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 26
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.2"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 2 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 27
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.3"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 3 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 28
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.4"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 4 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 29
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.5"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 5 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 30
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.6"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 6 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 31
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.7"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 7 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 32
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.8"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 8 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 33
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.9"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 9 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 34
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.10"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 10 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 35
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.11"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 11 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 36
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.12"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 12 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 37
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.13"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 13 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 38
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.14"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 14 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 39
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.15"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 15 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 40
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.16"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 16 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 41
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.17"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 17 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 42
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.18"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 18 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 43
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.19"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 19 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 44
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.20"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 20 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 45
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.21"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 21 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 46
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.22"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 22 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 47
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.23"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 23 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 48
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.5.24"
+   { <Trunk Group DB Data> "CVXISUP720@GPSA.GPS" } 24 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 49
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.6.1"
+   { <Trunk Group DB Data> "CVXISUP722@GPSA.GPS" } 1 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 50
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.6.2"
+   { <Trunk Group DB Data> "CVXISUP722@GPSA.GPS" } 2 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 51
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.6.3"
+   { <Trunk Group DB Data> "CVXISUP722@GPSA.GPS" } 3 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 52
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.6.4"
+   { <Trunk Group DB Data> "CVXISUP724@GPSA.GPS" } 1 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 53
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.6.5"
+   { <Trunk Group DB Data> "CVXISUP724@GPSA.GPS" } 2 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 54
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.6.6"
+   { <Trunk Group DB Data> "CVXISUP726@GPSA.GPS" } 1 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 55
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.6.7"
+   { <Trunk Group DB Data> "CVXISUP728@GPSA.GPS" } 1 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 56
+   { <Signaling Group DB Data> "CG_TTFGPS1" } "GPSA_MGW.DS3_1.6.8"
+   { <Trunk Group DB Data> "CVXISUP728@GPSA.GPS" } 2 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 1
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.1"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 1 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 2
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.2"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 2 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 3
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.3"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 3 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 4
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.4"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 4 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 5
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.5"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 5 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 6
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.6"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 6 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 7
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.7"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 7 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 8
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.8"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 8 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 9
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.9"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 9 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 10
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.10"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 10 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 11
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.11"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 11 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 12
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.12"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 12 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 13
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.13"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 13 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 14
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.14"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 14 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 15
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.15"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 15 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 16
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.16"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 16 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 17
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.17"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 17 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 18
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.18"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 18 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 19
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.19"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 19 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 20
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.20"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 20 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 21
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.21"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 21 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 22
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.22"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 22 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 23
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.23"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 23 } }
+
+
+@CTX "GPS","GPSA"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 24
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSA_MGW.DS3_1.1.24"
+   { <Trunk Group DB Data> "TG1_DMS500@GPSA.GPS" } 24 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 25
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.1"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 1 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 26
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.2"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 2 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 27
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.3"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 3 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 28
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.4"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 4 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 29
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.5"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 5 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 30
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.6"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 6 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 31
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.7"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 7 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 32
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.8"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 8 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 33
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.9"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 9 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 34
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.10"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 10 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 35
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.11"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 11 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 36
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.12"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 12 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 37
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.13"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 13 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 38
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.14"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 14 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 39
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.15"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 15 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 40
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.16"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 16 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 41
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.17"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 17 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 42
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.18"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 18 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 43
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.19"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 19 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 44
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.20"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 20 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 45
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.21"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 21 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 46
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.22"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 22 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 47
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.23"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 23 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 48
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.5.24"
+   { <Trunk Group DB Data> "CVXISUP721@GPSB.GPS" } 24 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 49
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.6.1"
+   { <Trunk Group DB Data> "CVXISUP723@GPSB.GPS" } 1 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 50
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.6.2"
+   { <Trunk Group DB Data> "CVXISUP723@GPSB.GPS" } 2 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 51
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.6.3"
+   { <Trunk Group DB Data> "CVXISUP723@GPSB.GPS" } 3 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 52
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.6.4"
+   { <Trunk Group DB Data> "CVXISUP725@GPSB.GPS" } 1 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 53
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.6.5"
+   { <Trunk Group DB Data> "CVXISUP725@GPSB.GPS" } 2 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 54
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.6.6"
+   { <Trunk Group DB Data> "CVXISUP727@GPSB.GPS" } 1 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 55
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.6.7"
+   { <Trunk Group DB Data> "CVXISUP729@GPSB.GPS" } 1 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 56
+   { <Signaling Group DB Data> "CG_TTFGPS2" } "GPSB_MGW.DS3_1.6.8"
+   { <Trunk Group DB Data> "CVXISUP729@GPSB.GPS" } 2 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 25
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.1"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 1 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 26
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.2"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 2 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 27
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.3"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 3 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 28
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.4"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 4 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 29
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.5"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 5 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 30
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.6"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 6 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 31
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.7"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 7 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 32
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.8"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 8 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 33
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.9"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 9 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 34
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.10"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 10 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 35
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.11"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 11 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 36
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.12"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 12 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 37
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.13"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 13 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 38
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.14"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 14 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 39
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.15"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 15 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 40
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.16"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 16 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 41
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.17"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 17 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 42
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.18"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 18 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 43
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.19"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 19 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 44
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.20"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 20 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 45
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.21"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 21 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 46
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.22"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 22 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 47
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.23"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 23 } }
+
+
+@CTX "GPS","GPSB"
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data> 48
+   { <Signaling Group DB Data> "CG_DMS500" } "GPSB_MGW.DS3_1.1.24"
+   { <Trunk Group DB Data> "TG2_DMS500@GPSB.GPS" } 24 } }
+
+
+
+
+ 
+
+@APP "ISUP Circuit Configuration"
+@OP  add
+
+
+ 
+
+@APP "Treatment Code Configuration"
+@OP  add
+@CTX null,null
+
+{ <Treatment Code Configuration> "011-US Busy" "Busy Tone for US." }
+{ <Treatment Code Configuration> "012-US Fast Busy" "Fast Busy Tone for US." }
+{ <Treatment Code Configuration> "013-US Vacant Treatment" "Tone for vacant treatment." }
+{ <Treatment Code Configuration> "014-US Announcement Treatment" "Tone for annoucement treatment." }
+{ <Treatment Code Configuration> "015-US Rtg Error Treatment" "Tone for routing error treatment." }
+{ <Treatment Code Configuration> "016-US NTS Error Treatment" "Tone for NTS Error treatment." }
+{ <Treatment Code Configuration> "E001" "User Bsy" }
+
+
+ 
+
+@APP "Service Group CLLI Configuration"
+@OP  add
+@CTX null,null
+
+
+ 
+
+@APP "ISDN Signalling Gateway Configuration"
+@OP  add
+
+@CTX "GPS","GPSA"
+{ <ISDN Signalling Gateway Configuration> 9900 "47.104.27.70" 9901 "GPSA_MGW" }
+
+@CTX "GPS","GPSB"
+{ <ISDN Signalling Gateway Configuration> 9901 "47.104.28.70" 9900 "GPSB_MGW" }
+
+
+ 
+
+@APP "ISDN D-Channel Configuration"
+@OP  add
+
+@CTX "GPS","GPSA"
+{ <ISDN D-Channel Configuration> "DCH5" "GPSA_MGW.DS3_1.5.24"
+   { <ISDN SG-Ext Data> "GPSA_MGW" } }
+
+@CTX "GPS","GPSA"
+{ <ISDN D-Channel Configuration> "DCH1" "GPSA_MGW.DS3_1.1.24"
+   { <ISDN SG-Ext Data> "GPSA_MGW" } }
+
+@CTX "GPS","GPSB"
+{ <ISDN D-Channel Configuration> "DCH5" "GPSB_MGW.DS3_1.5.24"
+   { <ISDN SG-Ext Data> "GPSB_MGW" } }
+
+@CTX "GPS","GPSB"
+{ <ISDN D-Channel Configuration> "DCH1" "GPSB_MGW.DS3_1.1.24"
+   { <ISDN SG-Ext Data> "GPSB_MGW" } }
+
+
+ 
+
+@APP "Default Route Configuration"
+@OP  add
+
+@CTX "GPS","GPSA"
+{ <Default Route Configuration>
+   { <Clli> "CVXISUP722@GPSA.GPS" }
+   { <EndPointGrpGateway> "GPSA_MGW" } }
+
+@CTX "GPS","GPSB"
+{ <Default Route Configuration>
+   { <Clli> "CVXISUP723@GPSB.GPS" }
+   { <EndPointGrpGateway> "GPSB_MGW" } }
+
+
+ 
+
+@APP "SS7 Network Appearance"
+@OP  add
+@CTX null,null
+
+{ <SS7 Network Appearance> 0
+   { <SS7 Network ID Name>  "ANSI_NID_3"  } }
+
+
+ 
+
+@APP "Country Configuration"
+@OP  add
+@CTX null,null
+
+{ <Country Configuration>
+   { <Country Code> "1" }
+   { <Country Name> "United States" } true }
+
+
+ 
+
+@APP "Service Provider Profile Configuration"
+@OP  add
+@CTX null,null
+
+{ <Service Provider Profile Configuration> false 15 "288" true
+   { <Country Name> "United States" }
+   { <User Profile Name> "ATT-USA" }
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Service Provider Profile Configuration> false 15 "22" false
+   { <Country Name> "United States" }
+   { <User Profile Name> "MCI-USA" }
+   { <Service Provider Profile Name> "MCI-USA" } }
+{ <Service Provider Profile Configuration> false 4 "140" true
+   { <Country Name> "United States" }
+   { <User Profile Name> "SPRINT-USA" }
+   { <Service Provider Profile Name> "SPRINT-USA" } }
+
+
+ 
+
+@APP "STARS Configuration"
+@OP  add
+@CTX null,null
+
+{ <STARS Configuration>
+   { <Attribute> "Network Provider" "ATT-USA" } }
+
+
+ 
+
+@APP "Time Zone Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Zone Configuration> "London - Greenwich Mean Time" 0 0
+   { <Time Zone Name> "GMT+0:00" } }
+{ <Time Zone Configuration> "Australia" 10 0
+   { <Time Zone Name> "GMT+10:00" } }
+{ <Time Zone Configuration> "Australia" 10 30
+   { <Time Zone Name> "GMT+10:30" } }
+{ <Time Zone Configuration> "Magadan" 11 0
+   { <Time Zone Name> "GMT+11:00" } }
+{ <Time Zone Configuration> "Norfolk" 11 30
+   { <Time Zone Name> "GMT+11:30" } }
+{ <Time Zone Configuration> "Fiji" 12 0
+   { <Time Zone Name> "GMT+12:00" } }
+{ <Time Zone Configuration> "Enderbury" 13 0
+   { <Time Zone Name> "GMT+13:00" } }
+{ <Time Zone Configuration> "Kiritimati" 14 0
+   { <Time Zone Name> "GMT+14:00" } }
+{ <Time Zone Configuration> "Madrid - Central European Standard Time" 1 0
+   { <Time Zone Name> "GMT+1:00" } }
+{ <Time Zone Configuration> "Israel Standard Time, Eastern Europe Standard Time" 2 0
+   { <Time Zone Name> "GMT+2:00" } }
+{ <Time Zone Configuration> "Africa" 3 0
+   { <Time Zone Name> "GMT+3:00" } }
+{ <Time Zone Configuration> "Tehran" 3 30
+   { <Time Zone Name> "GMT+3:30" } }
+{ <Time Zone Configuration> "Baku" 4 0
+   { <Time Zone Name> "GMT+4:00" } }
+{ <Time Zone Configuration> "Kabul" 4 30
+   { <Time Zone Name> "GMT+4:30" } }
+{ <Time Zone Configuration> "Karachi" 5 0
+   { <Time Zone Name> "GMT+5:00" } }
+{ <Time Zone Configuration> "Calcutta" 5 30
+   { <Time Zone Name> "GMT+5:30" } }
+{ <Time Zone Configuration> "Mawson" 6 0
+   { <Time Zone Name> "GMT+6:00" } }
+{ <Time Zone Configuration> "Cocos" 6 30
+   { <Time Zone Name> "GMT+6:30" } }
+{ <Time Zone Configuration> "Saigon" 7 0
+   { <Time Zone Name> "GMT+7:00" } }
+{ <Time Zone Configuration> "China Standard Time" 8 0
+   { <Time Zone Name> "GMT+8:00" } }
+{ <Time Zone Configuration> "Japan Standard Time" 9 0
+   { <Time Zone Name> "GMT+9:00" } }
+{ <Time Zone Configuration> "Darwin" 9 30
+   { <Time Zone Name> "GMT+9:30" } }
+{ <Time Zone Configuration> "US Hawaii Standard Time" -10 0
+   { <Time Zone Name> "GMT-10:00" } }
+{ <Time Zone Configuration> "Pacific/Niue" -11 0
+   { <Time Zone Name> "GMT-11:00" } }
+{ <Time Zone Configuration> "Cape Verde" -1 0
+   { <Time Zone Name> "GMT-1:00" } }
+{ <Time Zone Configuration> "US South Georgia" -2 0
+   { <Time Zone Name> "GMT-2:00" } }
+{ <Time Zone Configuration> "NewFoundLand Standard Time" -3 0
+   { <Time Zone Name> "GMT-3:00" } }
+{ <Time Zone Configuration> "St Johns" -3 -30
+   { <Time Zone Name> "GMT-3:30" } }
+{ <Time Zone Configuration> "US Atlantic Standard Time" -4 0
+   { <Time Zone Name> "GMT-4:00" } }
+{ <Time Zone Configuration> "US Eastern Standard Time" -5 0
+   { <Time Zone Name> "GMT-5:00" } }
+{ <Time Zone Configuration> "US Central Standard Time" -6 0
+   { <Time Zone Name> "GMT-6:00" } }
+{ <Time Zone Configuration> "US Mountain Standard Time" -7 0
+   { <Time Zone Name> "GMT-7:00" } }
+{ <Time Zone Configuration> "US Pacific Standard Time" -8 0
+   { <Time Zone Name> "GMT-8:00" } }
+{ <Time Zone Configuration> "Pacific/Pitcairn" -8 -30
+   { <Time Zone Name> "GMT-8:30" } }
+{ <Time Zone Configuration> "Alaska Standard Time" -9 0
+   { <Time Zone Name> "GMT-9:00" } }
+{ <Time Zone Configuration> "Pacific/Marquesas" -9 -30
+   { <Time Zone Name> "GMT-9:30" } }
+
+
+ 
+
+@APP "Facility Configuration"
+@OP  add
+@CTX null,null
+
+{ <Facility Configuration>
+   { <Trunk Facility Profile> "United States" "ATT-USA" "CVXISUP720@GPSA.GPS" [ <1>
+   { <Facility Service Provider>  true "Normal" "ATT-USA" } ] }   }
+{ <Facility Configuration>
+   { <Trunk Facility Profile> "United States" "ATT-USA" "CVXISUP722@GPSA.GPS" [ <1>
+   { <Facility Service Provider>  true "Normal" "ATT-USA" } ] }   }
+{ <Facility Configuration>
+   { <Trunk Facility Profile> "United States" "ATT-USA" "CVXISUP724@GPSA.GPS" [ <1>
+   { <Facility Service Provider>  true "Normal" "ATT-USA" } ] }   }
+{ <Facility Configuration>
+   { <Trunk Facility Profile> "United States" "ATT-USA" "CVXISUP726@GPSA.GPS" [ <1>
+   { <Facility Service Provider>  true "Normal" "ATT-USA" } ] }   }
+{ <Facility Configuration>
+   { <Trunk Facility Profile> "United States" "ATT-USA" "CVXISUP728@GPSA.GPS" [ <1>
+   { <Facility Service Provider>  true "Normal" "ATT-USA" } ] }   }
+{ <Facility Configuration>
+   { <Trunk Facility Profile> "United States" "ATT-USA" "SIMC7FGD520@GPSA.GPS" [ <1>
+   { <Facility Service Provider>  true "Normal" "ATT-USA" } ] }   }
+{ <Facility Configuration>
+   { <Trunk Facility Profile> "United States" "ATT-USA" "CVXISUP721@GPSB.GPS" [ <1>
+   { <Facility Service Provider>  true "Normal" "ATT-USA" } ] }   }
+{ <Facility Configuration>
+   { <Trunk Facility Profile> "United States" "ATT-USA" "CVXISUP723@GPSB.GPS" [ <1>
+   { <Facility Service Provider>  true "Normal" "ATT-USA" } ] }   }
+{ <Facility Configuration>
+   { <Trunk Facility Profile> "United States" "ATT-USA" "CVXISUP725@GPSB.GPS" [ <1>
+   { <Facility Service Provider>  true "Normal" "ATT-USA" } ] }   }
+{ <Facility Configuration>
+   { <Trunk Facility Profile> "United States" "ATT-USA" "CVXISUP727@GPSB.GPS" [ <1>
+   { <Facility Service Provider>  true "Normal" "ATT-USA" } ] }   }
+{ <Facility Configuration>
+   { <Trunk Facility Profile> "United States" "ATT-USA" "CVXISUP729@GPSB.GPS" [ <1>
+   { <Facility Service Provider>  true "Normal" "ATT-USA" } ] }   }
+{ <Facility Configuration>
+   { <Trunk Facility Profile> "United States" "ATT-USA" "SIMC7FGD521@GPSB.GPS" [ <1>
+   { <Facility Service Provider>  true "Normal" "ATT-USA" } ] }   }
+{ <Facility Configuration>
+   { <Trunk Facility Profile> "United States" "ATT-USA" "TG1_DMS500@GPSA.GPS" [ <1>
+   { <Facility Service Provider>  true "Normal" "ATT-USA" } ] }   }
+{ <Facility Configuration>
+   { <Trunk Facility Profile> "United States" "ATT-USA" "TG2_DMS500@GPSB.GPS" [ <1>
+   { <Facility Service Provider>  true "Normal" "ATT-USA" } ] }   }
+
+
+ 
+
+@APP "Route List Configuration"
+@OP  add
+@CTX null,null
+
+{ <Route List Configuration>
+   { <Flex XLA Policy> [ <0> ] }
+   { <Route List Name> "RL_TTFTEST720" }       [ <1> { <Route EDO>
+   { <Facility Profile Name> "CVXISUP720@GPSA.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 1 1 }
+] 1
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Route List Configuration>
+   { <Flex XLA Policy> [ <0> ] }
+   { <Route List Name> "RL_TTFTEST722" }       [ <1> { <Route EDO>
+   { <Facility Profile Name> "CVXISUP722@GPSA.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 1 1 }
+] 1
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Route List Configuration>
+   { <Flex XLA Policy> [ <0> ] }
+   { <Route List Name> "RL_TTFTEST724" }       [ <1> { <Route EDO>
+   { <Facility Profile Name> "CVXISUP724@GPSA.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 1 1 }
+] 1
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Route List Configuration>
+   { <Flex XLA Policy> [ <0> ] }
+   { <Route List Name> "RL_TTFTEST726" }       [ <2> { <Route EDO>
+   { <Facility Profile Name> "CVXISUP726@GPSA.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 1 1 }
+{ <Route EDO>
+   { <Facility Profile Name> "CVXISUP728@GPSA.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 2 2 }
+] 1
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Route List Configuration>
+   { <Flex XLA Policy> [ <0> ] }
+   { <Route List Name> "RL_TTFTEST728" }       [ <1> { <Route EDO>
+   { <Facility Profile Name> "CVXISUP728@GPSA.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 1 1 }
+] 1
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Route List Configuration>
+   { <Flex XLA Policy> [ <0> ] }
+   { <Route List Name> "RL_TTFTEST520" }       [ <1> { <Route EDO>
+   { <Facility Profile Name> "SIMC7FGD520@GPSA.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 1 1 }
+] 1
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Route List Configuration>
+   { <Flex XLA Policy> [ <0> ] }
+   { <Route List Name> "RL_TTFTEST721" }       [ <1> { <Route EDO>
+   { <Facility Profile Name> "CVXISUP721@GPSB.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 1 1 }
+] 1
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Route List Configuration>
+   { <Flex XLA Policy> [ <0> ] }
+   { <Route List Name> "RL_TTFTEST723" }       [ <1> { <Route EDO>
+   { <Facility Profile Name> "CVXISUP723@GPSB.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 1 1 }
+] 1
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Route List Configuration>
+   { <Flex XLA Policy> [ <0> ] }
+   { <Route List Name> "RL_TTFTEST725" }       [ <1> { <Route EDO>
+   { <Facility Profile Name> "CVXISUP725@GPSB.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 1 1 }
+] 1
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Route List Configuration>
+   { <Flex XLA Policy> [ <0> ] }
+   { <Route List Name> "RL_TTFTEST727" }       [ <4> { <Route EDO>
+   { <Facility Profile Name> "CVXISUP727@GPSB.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 1 1 }
+{ <Route EDO>
+   { <Facility Profile Name> "CVXISUP725@GPSB.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 2 2 }
+{ <Route EDO>
+   { <Facility Profile Name> "CVXISUP723@GPSB.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 3 3 }
+{ <Route EDO>
+   { <Facility Profile Name> "CVXISUP721@GPSB.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 4 4 }
+] 1
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Route List Configuration>
+   { <Flex XLA Policy> [ <0> ] }
+   { <Route List Name> "RL_TTFTEST729" }       [ <1> { <Route EDO>
+   { <Facility Profile Name> "CVXISUP729@GPSB.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 1 1 }
+] 1
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Route List Configuration>
+   { <Flex XLA Policy> [ <0> ] }
+   { <Route List Name> "RL_TTFTEST521" }       [ <1> { <Route EDO>
+   { <Facility Profile Name> "SIMC7FGD521@GPSB.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 1 1 }
+] 1
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Route List Configuration>
+   { <Flex XLA Policy> [ <0> ] }
+   { <Route List Name> "RL_TG1_DMS500" }       [ <1> { <Route EDO>
+   { <Facility Profile Name> "TG1_DMS500@GPSA.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 1 1 }
+] 1
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Route List Configuration>
+   { <Flex XLA Policy> [ <0> ] }
+   { <Route List Name> "RL_TG2_DMS500" }       [ <1> { <Route EDO>
+   { <Facility Profile Name> "TG2_DMS500@GPSB.GPS" }
+   { <Flex XLA Policy> [ <0> ] } 0 1 1 }
+] 1
+   { <Service Provider Profile Name> "ATT-USA" } }
+
+
+ 
+
+@APP "National E164 Routing Configuration"
+@OP  add
+@CTX null,null
+
+{ <National E164 Routing Configuration> "302720"
+   { <Route List Name> "RL_TTFTEST720" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "720722"
+   { <Route List Name> "RL_TTFTEST722" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "720724"
+   { <Route List Name> "RL_TTFTEST724" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "720726"
+   { <Route List Name> "RL_TTFTEST726" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "720728"
+   { <Route List Name> "RL_TTFTEST728" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "303720"
+   { <Route List Name> "RL_TTFTEST720" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "303722"
+   { <Route List Name> "RL_TTFTEST722" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "303724"
+   { <Route List Name> "RL_TTFTEST724" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "303726"
+   { <Route List Name> "RL_TTFTEST726" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "303728"
+   { <Route List Name> "RL_TTFTEST728" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "720520"
+   { <Route List Name> "RL_TTFTEST520" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "303521"
+   { <Route List Name> "RL_TTFTEST521" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "303684"
+   { <Route List Name> "RL_TG2_DMS500" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "904262"
+   { <Route List Name> "RL_TG2_DMS500" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "904272"
+   { <Route List Name> "RL_TG1_DMS500" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "904271"
+   { <Route List Name> "RL_TG1_DMS500" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "904772"
+   { <Route List Name> "RL_TG1_DMS500" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "904771"
+   { <Route List Name> "RL_TG2_DMS500" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "302721"
+   { <Route List Name> "RL_TTFTEST721" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "302723"
+   { <Route List Name> "RL_TTFTEST723" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "302725"
+   { <Route List Name> "RL_TTFTEST725" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "302727"
+   { <Route List Name> "RL_TTFTEST727" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "302729"
+   { <Route List Name> "RL_TTFTEST729" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "303721"
+   { <Route List Name> "RL_TTFTEST721" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <National E164 Routing Configuration> "303727"
+   { <Route List Name> "RL_TTFTEST727" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+
+
+ 
+
+@APP "International E164 Routing Configuration"
+@OP  add
+@CTX null,null
+
+{ <International E164 Routing Configuration> "501"
+   { <Route List Name> "RL_TTFTEST722" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <International E164 Routing Configuration> "44"
+   { <Route List Name> "RL_TTFTEST723" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <International E164 Routing Configuration> "582720"
+   { <Route List Name> "RL_TTFTEST720" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <International E164 Routing Configuration> "582722"
+   { <Route List Name> "RL_TTFTEST722" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <International E164 Routing Configuration> "582724"
+   { <Route List Name> "RL_TTFTEST724" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <International E164 Routing Configuration> "582726"
+   { <Route List Name> "RL_TTFTEST726" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <International E164 Routing Configuration> "582728"
+   { <Route List Name> "RL_TTFTEST728" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <International E164 Routing Configuration> "5839721"
+   { <Route List Name> "RL_TTFTEST721" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <International E164 Routing Configuration> "583723"
+   { <Route List Name> "RL_TTFTEST723" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <International E164 Routing Configuration> "583725"
+   { <Route List Name> "RL_TTFTEST725" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <International E164 Routing Configuration> "583727"
+   { <Route List Name> "RL_TTFTEST727" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+{ <International E164 Routing Configuration> "583729"
+   { <Route List Name> "RL_TTFTEST729" }
+   { <Service Provider Profile Name>   "ATT-USA" } }
+
+
+ 
+
+@APP "Offnet Routing Configuration"
+@OP  add
+@CTX null,null
+
+{ <Offnet Routing Configuration> "6265"
+   { <Route List Name> "RL_TTFTEST724" }
+   { <Service Provider Profile Name>  "ATT-USA" } }
+{ <Offnet Routing Configuration> "924"
+   { <Route List Name> "RL_TTFTEST725" }
+   { <Service Provider Profile Name>  "ATT-USA" } }
+
+
+
+
+
+ 
+
+@APP "Remote STP Configuration"
+@OP  add
+@CTX null,null
+
+{ <Remote STP Configuration> "INET_SCP"
+   { <SS7 Network ID Name>  "ANSI_NID_3"  } "27-30-21" }
+
+
+ 
+
+@APP "GT Routeset Configuration"
+@OP  add
+
+@CTX "GPS","GPSA"
+{ <GT Routeset Configuration>  "GPSA_SCP" 
+   { <GT Routeset Local SSP>  "GPSA_LSSP"  null }
+   { <GT Routeset Remote STP> "INET_SCP" null }
+   { <SS7 Gateway> "GPS_SS7GW" } }
+
+@CTX "GPS","GPSB"
+{ <GT Routeset Configuration>  "GPSB_SCP" 
+   { <GT Routeset Local SSP>  "GPSB_LSSP"  null }
+   { <GT Routeset Remote STP> "INET_SCP" null }
+   { <SS7 Gateway> "GPS_SS7GW" } }
+
+
+ 
+
+@APP "SCCP Address Configuration"
+@OP  add
+
+@CTX "GPS","GPSA"
+{ <SCCP Address Configuration>
+   { <SCCP Address Local/Remote Ind> "Local" 0 } "1"
+   { <SCCP Address GT Routeset Data>  "GPSA_SCP"  null null }
+   { <SCCP Address Intl Ind> "National" 1 }
+   { <SCCP Address Routing Ind> "Point Code& SSN" 1 } "119" }
+{ <SCCP Address Configuration>
+   { <SCCP Address Local/Remote Ind> "Remote" 1 } "RemoteAddr"
+   { <SCCP Address GT Routeset Data>  "GPSA_SCP"  null null }
+   { <SCCP Address Intl Ind> "National" 1 }
+   { <SCCP Address Routing Ind> "Point Code& SSN" 1 } "119" }
+
+@CTX "GPS","GPSB"
+{ <SCCP Address Configuration>
+   { <SCCP Address Local/Remote Ind> "Local" 0 } "LocalAddr"
+   { <SCCP Address GT Routeset Data>  "GPSB_SCP"  null null }
+   { <SCCP Address Intl Ind> "National" 1 }
+   { <SCCP Address Routing Ind> "Point Code& SSN" 1 } "119" }
+{ <SCCP Address Configuration>
+   { <SCCP Address Local/Remote Ind> "Remote" 1 } "RemAddr"
+   { <SCCP Address GT Routeset Data>  "GPSB_SCP"  null null }
+   { <SCCP Address Intl Ind> "National" 1 }
+   { <SCCP Address Routing Ind> "Point Code& SSN" 1 } "119" }
+
+
+ 
+
+@APP "SCCP Subsystem Configuration"
+@OP  add
+
+@CTX "GPS","GPSA"
+{ <SCCP Subsystem Configuration>
+   { <SCCP Subsystem Local Address> "1" }
+   { <SCCP Subsystem Remote Address> "RemoteAddr" }
+   { <SCCP Subsystem CLLI Data> "LNP" } }
+
+@CTX "GPS","GPSB"
+{ <SCCP Subsystem Configuration>
+   { <SCCP Subsystem Local Address> "LocalAddr" }
+   { <SCCP Subsystem Remote Address> "RemAddr" }
+   { <SCCP Subsystem CLLI Data> "LNP" } }
+
+
+ 
+
+@APP "NTS Customer Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Customer Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <NTS Customer Configuration>
+   { <NTS Customer Name> "Sams Club" }
+   { <Service Provider Profile Name> "ATT-USA" } }
+
+
+  
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TOW Range> 1 "Standard TOW MF AM DR=T Time Range (TOWRange) for ATT GMT-6:00."
+   { <Hour> 18 }{ <Minute> 0 } 0
+   { <Hour> 12 }{ <Minute> 30 }
+   { <Time Range Name> 0 "STD TOW MF AM DR=T TR" } "TOWRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TOW Range> 0 "Standard TOW TWT AM DR=F Time Range (TOWRange) for ATT GMT-6:00."
+   { <Hour> 12 }{ <Minute> 30 } 0
+   { <Hour> 18 }{ <Minute> 0 }
+   { <Time Range Name> 0 "STD TOW TWT AM DR=F TR" } "TOWRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TOW Range> 0 "Standard TOW PM All Days DR=F Time Range (TOWRange) for ATT GMT-6:00."
+   { <Hour> 18 }{ <Minute> 1 } 0
+   { <Hour> 0 }{ <Minute> 30 }
+   { <Time Range Name> 0 "STD TOW PM All Days DR=F TR" } "TOWRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TOW Range> 0 "Standard TOW Evening All Days DR=F Time Range (TOWRange) for ATT GMT-6:00."
+   { <Hour> 0 }{ <Minute> 31 } 0
+   { <Hour> 5 }{ <Minute> 59 }
+   { <Time Range Name> 0 "STD TOW Evening AllDays DR=F TR" } "TOWRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TOW Range> 0 "Standard TOW Midnite All Days DR=F Time Range (TOWRange) for ATT GMT-6:00."
+   { <Hour> 6 }{ <Minute> 0 } 0
+   { <Hour> 12 }{ <Minute> 29 }
+   { <Time Range Name> 0 "STD TOW Mid All Days DR=F TR" } "TOWRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TOW Range> 1 "Custom TOW MF AM DR=T Time Range (TOWRange) for null GMT-6:00."
+   { <Hour> 18 }{ <Minute> 0 } 0
+   { <Hour> 12 }{ <Minute> 30 }
+   { <Time Range Name> 0 "BB TOW MF AM DR=T TR" } "TOWRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TOW Range> 0 "Custom TOW TWT AM DR=F Time Range (TOWRange) for null GMT-6:00."
+   { <Hour> 12 }{ <Minute> 30 } 0
+   { <Hour> 18 }{ <Minute> 0 }
+   { <Time Range Name> 0 "BB TOW TWT AM DR=F TR" } "TOWRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TOW Range> 0 "Custom TOW PM All Days DR=F Time Range (TOWRange) for null GMT-6:00."
+   { <Hour> 18 }{ <Minute> 10 } 0
+   { <Hour> 0 }{ <Minute> 30 }
+   { <Time Range Name> 0 "BB TOW PM All Days DR=F TR" } "TOWRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TOW Range> 0 "Custom TOW Evening All Days DR=F Time Range (TOWRange) for null GMT-6:00."
+   { <Hour> 0 }{ <Minute> 31 } 0
+   { <Hour> 5 }{ <Minute> 59 }
+   { <Time Range Name> 0 "BB TOW Evening AllDays DR=F TR" } "TOWRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TOW Range> 0 "Custom TOW Midnite All Days DR=F Time Range (TOWRange) for null GMT-6:00."
+   { <Hour> 6 }{ <Minute> 0 } 0
+   { <Hour> 12 }{ <Minute> 29 }
+   { <Time Range Name> 0 "BB TOW Mid All Days DR=F TR" } "TOWRange" "GMT-6:00" } }
+ 
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <DOY Range> 1 "Standard DOY Jan-Jun AM DR=T Time Range (DOYRange) for ATT GMT-6:00." 1 0 12 30 1 0 30 0 18 0 6 0
+   { <Time Range Name> 0 "STD DOY Jan-Jun AM DR=T TR" } "DOYRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <DOY Range> 0 "Standard DOY Jul-Dec AM DR=F Time Range (DOYRange) for ATT GMT-6:00." 1 0 12 30 7 0 31 0 18 0 12 0
+   { <Time Range Name> 0 "STD DOY Jul-Dec AM DR=F TR" } "DOYRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <DOY Range> 1 "Standard DOY Jan-Jun Midnite DR=T Time Range (DOYRange) for ATT GMT-6:00." 1 0 6 0 1 0 30 0 12 29 6 0
+   { <Time Range Name> 0 "STD DOY Jan-Jun Mid DR=T TR" } "DOYRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <DOY Range> 1 "Standard DOY Jul-Dec Midnight DR=T Time Range (DOYRange) for ATT GMT-6:00." 1 0 6 0 7 0 31 0 12 29 12 0
+   { <Time Range Name> 0 "STD DOY Jul-Dec Mid DR=T TR" } "DOYRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <DOY Range> 1 "Custom DOY Jan-Jun AM DR=T Time Range (DOYRange) for null GMT-6:00." 1 0 12 30 1 0 30 0 18 0 6 0
+   { <Time Range Name> 0 "BB DOY Jan-Jun AM DR=T TR" } "DOYRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <DOY Range> 0 "Custom DOY Jul-Dec AM DR=F Time Range (DOYRange) for null GMT-6:00." 1 0 12 30 7 0 31 0 18 0 12 0
+   { <Time Range Name> 0 "BB DOY Jul-Dec AM DR=F TR" } "DOYRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <DOY Range> 1 "Custom DOY Jan-Jun Midnite DR=T Time Range (DOYRange) for null GMT-6:00." 1 0 6 0 1 0 30 0 12 29 6 0
+   { <Time Range Name> 0 "BB DOY Jan-Jun Mid DR=T TR" } "DOYRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <DOY Range> 1 "Custom DOY Jul-Dec Midnight DR=T Time Range (DOYRange) for null GMT-6:00." 1 0 6 0 7 0 31 0 12 29 12 0
+   { <Time Range Name> 0 "BB DOY Jul-Dec Mid DR=T TR" } "DOYRange" "GMT-6:00" } }
+ 
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TOD Range> "Standard TOD AM Time Range (TODRange) for ATT GMT-6:00."
+   { <Hour> 18 }{ <Minute> 0 }
+   { <Hour> 12 }{ <Minute> 30 }
+   { <Time Range Name> 0 "STD TOD AM TR" } "TODRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TOD Range> "Standard TOD PM Time Range (TODRange) for ATT GMT-6:00."
+   { <Hour> 0 }{ <Minute> 31 }
+   { <Hour> 18 }{ <Minute> 1 }
+   { <Time Range Name> 0 "STD TOD PM TR" } "TODRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TOD Range> "Standard TOD Evening Time Range (TODRange) for ATT GMT-6:00."
+   { <Hour> 6 }{ <Minute> 0 }
+   { <Hour> 0 }{ <Minute> 32 }
+   { <Time Range Name> 0 "STD TOD Evening TR" } "TODRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TOD Range> "Standard TOD Midnite Time Range (TODRange) for ATT GMT-6:00."
+   { <Hour> 12 }{ <Minute> 29 }
+   { <Hour> 6 }{ <Minute> 0 }
+   { <Time Range Name> 0 "STD TOD Midnite TR" } "TODRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TOD Range> "Custom TOD AM Time Range (TODRange) for null GMT-6:00."
+   { <Hour> 18 }{ <Minute> 0 }
+   { <Hour> 12 }{ <Minute> 30 }
+   { <Time Range Name> 0 "BB TOD AM TR" } "TODRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TOD Range> "Custom TOD PM Time Range (TODRange) for null GMT-6:00."
+   { <Hour> 0 }{ <Minute> 31 }
+   { <Hour> 18 }{ <Minute> 1 }
+   { <Time Range Name> 0 "BB TOD PM TR" } "TODRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TOD Range> "Custom TOD Evening Time Range (TODRange) for null GMT-6:00."
+   { <Hour> 6 }{ <Minute> 0 }
+   { <Hour> 0 }{ <Minute> 32 }
+   { <Time Range Name> 0 "BB TOD Evening TR" } "TODRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TOD Range> "Custom TOD Midnite Time Range (TODRange) for null GMT-6:00."
+   { <Hour> 12 }{ <Minute> 29 }
+   { <Hour> 6 }{ <Minute> 0 }
+   { <Time Range Name> 0 "BB TOD Midnite TR" } "TODRange" "GMT-6:00" } }
+ 
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TDY Range> 1 "Standard TDY Dec99-Jun00 AM DR=T TR (TDYRange) for ATT GMT-6:00."
+   { <Day> 30 }
+   { <Hour> 18 }
+   { <Minute> 0 }
+   { <Month> 5 }
+   { <Year> 2000 }
+   { <Day> 15 }
+   { <Hour> 12 }
+   { <Minute> 30 }
+   { <Month> 11 }
+   { <Year> 1999 }
+   { <Time Range Name> 0 "STD TDY Dec99-Jun00 AM DR=T TR" } "TDYRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TDY Range> 1 "Standard TDY Dec99-Jun00 PM DR=T TR (TDYRange) for ATT GMT-6:00."
+   { <Day> 1 }
+   { <Hour> 0 }
+   { <Minute> 30 }
+   { <Month> 6 }
+   { <Year> 2000 }
+   { <Day> 15 }
+   { <Hour> 18 }
+   { <Minute> 1 }
+   { <Month> 11 }
+   { <Year> 1999 }
+   { <Time Range Name> 0 "STD TDY Dec99-Jun00 PM DR=T TR" } "TDYRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TDY Range> 1 "Standard TDY Dec99-Jun00 Evening DR=T TR (TDYRange) for ATT GMT-6:00."
+   { <Day> 1 }
+   { <Hour> 5 }
+   { <Minute> 59 }
+   { <Month> 6 }
+   { <Year> 2000 }
+   { <Day> 16 }
+   { <Hour> 0 }
+   { <Minute> 31 }
+   { <Month> 11 }
+   { <Year> 1999 }
+   { <Time Range Name> 0 "STD TDY Dec99-Jun00 Even DR=T TR" } "TDYRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TDY Range> 1 "Standard TDY Dec99-Jun00 Midnite DR=T TR (TDYRange) for ATT GMT-6:00."
+   { <Day> 30 }
+   { <Hour> 12 }
+   { <Minute> 29 }
+   { <Month> 5 }
+   { <Year> 2000 }
+   { <Day> 15 }
+   { <Hour> 6 }
+   { <Minute> 0 }
+   { <Month> 11 }
+   { <Year> 1999 }
+   { <Time Range Name> 0 "STD TDY Dec99-Jun00 Mid DR=T TR" } "TDYRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TDY Range> 0 "Standard TDY Jan00-Jun00 AM DR=F TR (TDYRange) for ATT GMT-6:00."
+   { <Day> 31 }
+   { <Hour> 18 }
+   { <Minute> 0 }
+   { <Month> 11 }
+   { <Year> 2000 }
+   { <Day> 30 }
+   { <Hour> 12 }
+   { <Minute> 30 }
+   { <Month> 5 }
+   { <Year> 2000 }
+   { <Time Range Name> 0 "STD TDY Jan00-Jun00 AM DR=F TR" } "TDYRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TDY Range> 0 "Standard TDY Jan00-Jun00 PM DR=F TR (TDYRange) for ATT GMT-6:00."
+   { <Day> 1 }
+   { <Hour> 0 }
+   { <Minute> 30 }
+   { <Month> 0 }
+   { <Year> 2001 }
+   { <Day> 30 }
+   { <Hour> 18 }
+   { <Minute> 1 }
+   { <Month> 5 }
+   { <Year> 2000 }
+   { <Time Range Name> 0 "STD TDY Jan00-Jun00 PM DR=F TR" } "TDYRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TDY Range> 0 "Standard TDY Jan00-Jun00 Evening DR=F TR (TDYRange) for ATT GMT-6:00."
+   { <Day> 1 }
+   { <Hour> 5 }
+   { <Minute> 59 }
+   { <Month> 0 }
+   { <Year> 2001 }
+   { <Day> 1 }
+   { <Hour> 0 }
+   { <Minute> 31 }
+   { <Month> 6 }
+   { <Year> 2000 }
+   { <Time Range Name> 0 "STD TDY Jan00-Jun00 Even DR=F TR" } "TDYRange" "GMT-6:00" } }
+
+@APP "Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Range Configuration>
+   { <Service Provider Profile Name> "ATT-USA" }
+   { <TDY Range> 0 "Standard TDY Jan00-Jun00 Midnite DR=F TR (TDYRange) for ATT GMT-6:00."
+   { <Day> 31 }
+   { <Hour> 12 }
+   { <Minute> 29 }
+   { <Month> 11 }
+   { <Year> 2000 }
+   { <Day> 30 }
+   { <Hour> 6 }
+   { <Minute> 0 }
+   { <Month> 5 }
+   { <Year> 2000 }
+   { <Time Range Name> 0 "STD TDY Jan00-Jun00 Mid DR=F TR" } "TDYRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TDY Range> 1 "Custom TDY Dec99-Jun00 AM DR=T TR (TDYRange) for null GMT-6:00."
+   { <Day> 30 }
+   { <Hour> 18 }
+   { <Minute> 0 }
+   { <Month> 5 }
+   { <Year> 2000 }
+   { <Day> 15 }
+   { <Hour> 12 }
+   { <Minute> 30 }
+   { <Month> 11 }
+   { <Year> 1999 }
+   { <Time Range Name> 0 "BB TDY Dec99-Jun00 AM DR=T TR" } "TDYRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TDY Range> 1 "Custom TDY Dec99-Jun00 PM DR=T TR (TDYRange) for null GMT-6:00."
+   { <Day> 1 }
+   { <Hour> 0 }
+   { <Minute> 30 }
+   { <Month> 6 }
+   { <Year> 2000 }
+   { <Day> 15 }
+   { <Hour> 18 }
+   { <Minute> 1 }
+   { <Month> 11 }
+   { <Year> 1999 }
+   { <Time Range Name> 0 "BB TDY Dec99-Jun00 PM DR=T TR" } "TDYRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TDY Range> 1 "Custom TDY Dec99-Jun00 Evening DR=T TR (TDYRange) for null GMT-6:00."
+   { <Day> 1 }
+   { <Hour> 5 }
+   { <Minute> 59 }
+   { <Month> 6 }
+   { <Year> 2000 }
+   { <Day> 16 }
+   { <Hour> 0 }
+   { <Minute> 31 }
+   { <Month> 11 }
+   { <Year> 1999 }
+   { <Time Range Name> 0 "BB TDY Dec99-Jun00 Even DR=T TR" } "TDYRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TDY Range> 1 "Custom TDY Dec99-Jun00 Midnite DR=T TR (TDYRange) for null GMT-6:00."
+   { <Day> 30 }
+   { <Hour> 12 }
+   { <Minute> 29 }
+   { <Month> 5 }
+   { <Year> 2000 }
+   { <Day> 15 }
+   { <Hour> 6 }
+   { <Minute> 0 }
+   { <Month> 11 }
+   { <Year> 1999 }
+   { <Time Range Name> 0 "BB TDY Dec99-Jun00 Mid DR=T TR" } "TDYRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TDY Range> 0 "Custom TDY Jan00-Jun00 AM DR=F TR (TDYRange) for null GMT-6:00."
+   { <Day> 31 }
+   { <Hour> 18 }
+   { <Minute> 0 }
+   { <Month> 11 }
+   { <Year> 2000 }
+   { <Day> 30 }
+   { <Hour> 12 }
+   { <Minute> 30 }
+   { <Month> 5 }
+   { <Year> 2000 }
+   { <Time Range Name> 0 "BB TDY Jan00-Jun00 AM DR=F TR" } "TDYRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TDY Range> 0 "Custom TDY Jan00-Jun00 PM DR=F TR (TDYRange) for null GMT-6:00."
+   { <Day> 1 }
+   { <Hour> 0 }
+   { <Minute> 30 }
+   { <Month> 0 }
+   { <Year> 2001 }
+   { <Day> 30 }
+   { <Hour> 18 }
+   { <Minute> 1 }
+   { <Month> 5 }
+   { <Year> 2000 }
+   { <Time Range Name> 0 "BB TDY Jan00-Jun00 PM DR=F TR" } "TDYRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TDY Range> 0 "Custom TDY Jan00-Jun00 Evening DR=F TR (TDYRange) for null GMT-6:00."
+   { <Day> 1 }
+   { <Hour> 5 }
+   { <Minute> 59 }
+   { <Month> 0 }
+   { <Year> 2001 }
+   { <Day> 1 }
+   { <Hour> 0 }
+   { <Minute> 31 }
+   { <Month> 6 }
+   { <Year> 2000 }
+   { <Time Range Name> 0 "BB TDY Jan00-Jun00 Even DR=F TR" } "TDYRange" "GMT-6:00" } }
+
+@APP "NTS Custom Time Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Time Range Configuration>
+   { <NTS Customer Name> "Best Buy" }
+   { <TDY Range> 0 "Custom TDY Jan00-Jun00 Midnite DR=F TR (TDYRange) for null GMT-6:00."
+   { <Day> 31 }
+   { <Hour> 12 }
+   { <Minute> 29 }
+   { <Month> 11 }
+   { <Year> 2000 }
+   { <Day> 30 }
+   { <Hour> 6 }
+   { <Minute> 0 }
+   { <Month> 5 }
+   { <Year> 2000 }
+   { <Time Range Name> 0 "BB TDY Jan00-Jun00 Mid DR=F TR" } "TDYRange" "GMT-6:00" } }
+
+
+
+ 
+
+@APP "NTS Custom Zone Map Configuration"
+@OP  add
+@CTX null,null
+
+{ <NTS Custom Zone Map Configuration>
+   { <NTS Customer Name> "Best Buy" }   "Custom zone map 1 for Best Buy of the United States."
+   { <Country Name> "United States" }
+   { <Zone Map Name> "BB Zone Map1" } }
+{ <NTS Custom Zone Map Configuration>
+   { <NTS Customer Name> "Best Buy" }   "Custom zone map 2 for Best Buy of the United States."
+   { <Country Name> "United States" }
+   { <Zone Map Name> "BB Zone Map2" } }
+
+
+ 
+
+@APP "Zone Configuration"
+@OP  add
+@CTX null,null
+
+{ <Zone Configuration>   "Standard zone map for ATT of the United States."
+   { <Country Name> "United States" } ""
+   { <Service Provider Profile Name> "ATT-USA" }    
+   { <Zone Map Name> "ATT Zone Map" } }
+{ <Zone Configuration>   "Standard zone map for BTTel of the Spain."
+   { <Country Name> "Spain" } 
+   { <Service Provider Profile Name> "BTTel-Spain" }    
+   { <Zone Map Name> "BTTel Zone Map" } }
+{ <Zone Configuration>   "Standard zone map for DigiCom of the United States."
+   { <Country Name> "United States" } ""
+   { <Service Provider Profile Name> "DigiCom-USA" }    
+   { <Zone Map Name> "Qwest Zone Map" } }
+
+
+ 
+
+@APP "Zone Spec Configuration"
+@OP  add
+@CTX null,null
+
+{ <Zone Spec Configuration> 
+   { <Country Name> "United States" }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> "The Northern zone spec for ATTs Standard ATT Zone Map." "North" } }
+{ <Zone Spec Configuration> 
+   { <Country Name> "United States" }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> "The Southern zone spec for ATTs Standard ATT Zone Map." "South" } }
+{ <Zone Spec Configuration> 
+   { <Country Name> "United States" }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> "The Eastern zone spec for ATTs Standard ATT Zone Map." "East" } }
+{ <Zone Spec Configuration> 
+   { <Country Name> "United States" }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> "The Western zone spec for ATTs Standard ATT Zone Map." "West" } }
+{ <Zone Spec Configuration> 
+   { <Country Name> "United States" }
+   { <Zone Map Name> "BB Zone Map1" }
+   { <Zone Spec Name> "The Region A zone spec for Best Buys Custom Zone Map 1." "Region A" } }
+{ <Zone Spec Configuration> 
+   { <Country Name> "United States" }
+   { <Zone Map Name> "BB Zone Map1" }
+   { <Zone Spec Name> "The Region B zone spec for Best Buys Custom Zone Map 1." "Region B" } }
+{ <Zone Spec Configuration> 
+   { <Country Name> "United States" }
+   { <Zone Map Name> "BB Zone Map1" }
+   { <Zone Spec Name> "The Region C zone spec for Best Buys Custom Zone Map 1." "Region C" } }
+{ <Zone Spec Configuration> 
+   { <Country Name> "United States" }
+   { <Zone Map Name> "BB Zone Map2" }
+   { <Zone Spec Name> "The Area One zone spec for Best Buys Custom Zone Map 2." "Area One" } }
+{ <Zone Spec Configuration> 
+   { <Country Name> "United States" }
+   { <Zone Map Name> "BB Zone Map2" }
+   { <Zone Spec Name> "The Area Two zone spec for Best Buys Custom Zone Map 2." "Area Two" } }
+{ <Zone Spec Configuration> 
+   { <Country Name> "United States" }
+   { <Zone Map Name> "Qwest Zone Map" }
+   { <Zone Spec Name> "The Qwest-North zone spec for offnet SP Qwests Standard Qwest Zone Map." "Qwest-North" } }
+{ <Zone Spec Configuration> 
+   { <Country Name> "United States" }
+   { <Zone Map Name> "Qwest Zone Map" }
+   { <Zone Spec Name> "The Qwest-Central zone spec for offnet SP Qwests Standard Qwest Zone Map." "Qwest-Central" } }
+{ <Zone Spec Configuration> 
+   { <Country Name> "United States" }
+   { <Zone Map Name> "Qwest Zone Map" }
+   { <Zone Spec Name> "The Qwest-South zone spec for offnet SP Qwests Standard Qwest Zone Map." "Qwest-South" } }
+
+
+ 
+
+@APP "Operator Routing Configuration"
+@OP  add
+@CTX null,null
+
+ 
+{ <Operator Routing Configuration> "01"
+   { <BaseSPP Name EDO> "ATT-USA" } "Op Rtg Profile 1"
+   { <ODR Strategy>  
+   { <Country Name> "United States" } null null  [ <4> { <ODR Selector> null
+   { <Operator Routing Strategy> "RL_TTFTEST723" "North" } null null }
+{ <ODR Selector> null
+   { <Operator Routing Strategy> "RL_TTFTEST727" "South" } null null }
+{ <ODR Selector> null
+   { <Operator Routing Strategy> "RL_TTFTEST723" "East" } null null }
+{ <ODR Selector> null
+   { <Operator Routing Strategy> "RL_TTFTEST721" "West" } null null }
+]
+   { <Zone Map Name> "ATT Zone Map" } }
+   { <E164Address EDO> 
+   { <Country Code> "1" } 1 1
+   { <NSN> "3037211234" } } }
+
+
+ 
+
+@APP "ODT Configuration"
+@OP  add
+@CTX null,null
+
+ 
+{ <ODT Configuration>
+   { <ODR Strategy>  
+   { <Country Name> "United States" } null null  [ <4> { <ODR Selector> null
+   { <ODT Strategy>  "1" "Unique National Number" "ISDN Telephony" "3037271111" "North" } null null }
+{ <ODR Selector> null
+   { <ODT Strategy>  "1" "Unique National Number" "ISDN Telephony" "3037211111" "South" } null null }
+{ <ODR Selector> null
+   { <ODT Strategy>  "1" "Unique National Number" "ISDN Telephony" "3037231111" "East" } null null }
+{ <ODR Selector> null
+   { <ODT Strategy>  "1" "Unique National Number" "ISDN Telephony" "3037211111" "West" } null null }
+]
+   { <Zone Map Name> "ATT Zone Map" } }
+   { <ODT Profile Name> "ODT Profile 1" }   "ATT-USA" }
+{ <ODT Configuration>
+   { <ODR Strategy>  
+   { <Country Name> "United States" } null null  [ <4> { <ODR Selector> null
+   { <ODT Strategy>  "1" "Unique National Number" "ISDN Telephony" "3037211111" "North" } null null }
+{ <ODR Selector> null
+   { <ODT Strategy>  "1" "Unique National Number" "ISDN Telephony" "3037291111" "South" } null null }
+{ <ODR Selector> null
+   { <ODT Strategy>  "1" "Unique National Number" "ISDN Telephony" "3037271111" "East" } null null }
+{ <ODR Selector> null
+   { <ODT Strategy>  "1" "Unique National Number" "ISDN Telephony" "3037231111" "West" } null null }
+]
+   { <Zone Map Name> "ATT Zone Map" } }
+   { <ODT Profile Name> "ODT Police/Emergency Profile" }   "ATT-USA" }
+
+
+ 
+
+@APP "ODR Configuration"
+@OP  add
+@CTX null,null
+
+{ <ODR Configuration>
+   { <ODR Profile Name> "ODR Rtg Profile 1" }
+   { <ODR Strategy>  
+   { <Country Name> "United States" } null null  [ <2> { <ODR Selector> null
+   { <Operator Routing Strategy> "RL_TTFTEST722" "South" } null null }
+{ <ODR Selector> null
+   { <Operator Routing Strategy> "RL_TTFTEST726" "West" } null null }
+]
+   { <Zone Map Name> "ATT Zone Map" } }   "ATT-USA" }
+
+
+ 
+
+@APP "Call Type Configuration"
+@OP  add
+@CTX null,null
+
+ 
+ 
+ 
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "Local Fire Services" }
+   { <Country Name> "United States" }   [ <6> { <Call Type Criteria> "Local Fire Services CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Local Fire Services CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Local Fire Services CL" "Dialled Digits"  "080" }
+{ <Call Type Criteria> "Local Fire Services CL" "Called Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Local Fire Services CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Local Fire Services CL" "Incoming Facility Type"  "Normal" }
+] "Local Fire Services CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "Local Fire Services" }
+   { <Routing Action>
+   { <Call Type Name> "Local Fire Services" }  0 [ <0> ] "E164 Routing" } [ <1> { <Screening/Translation Action>
+   { <Call Type Name> "Local Fire Services" }  "Origin Dependent Translation-1" 
+   [ <1>
+    { <Parameter> "ODT Profile" "ODT Profile 1" }
+  ]  1 "Origin Dependent Translation" }
+] } "Local Fire Services" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "Local Police/Emergency" }
+   { <Country Name> "United States" }   [ <6> { <Call Type Criteria> "Local Police/Emergency CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Local Police/Emergency CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Local Police/Emergency CL" "Dialled Digits"  "911" }
+{ <Call Type Criteria> "Local Police/Emergency CL" "Called Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Local Police/Emergency CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Local Police/Emergency CL" "Incoming Facility Type"  "Normal" }
+] "Local Police/Emergency CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "Local Police/Emergency" }
+   { <Routing Action>
+   { <Call Type Name> "Local Police/Emergency" }  0 [ <0> ] "E164 Routing" } [ <3> { <Screening/Translation Action>
+   { <Call Type Name> "Local Police/Emergency" }  "CLI Screening-1" 
+   [ <1>
+    { <Parameter> "AllowSuspendedUsers" "true" }
+  ]  1 "CLI Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "Local Police/Emergency" }  "Call Screening-2" 
+   [ <1>
+    { <Parameter> "Screen Special Numbers" "True" }
+  ]  2 "Call Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "Local Police/Emergency" }  "Origin Dependent Translation-3" 
+   [ <1>
+    { <Parameter> "ODT Profile" "ODT Police/Emergency Profile" }
+  ]  3 "Origin Dependent Translation" }
+] } "Local Police/Emergency" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "Info/Operator" }
+   { <Country Name> "United States" }   [ <6> { <Call Type Criteria> "Info/Operator CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Info/Operator CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Info/Operator CL" "Dialled Digits"  "01" }
+{ <Call Type Criteria> "Info/Operator CL" "Called Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Info/Operator CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Info/Operator CL" "Incoming Facility Type"  "Normal" }
+] "Info/Operator CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "Info/Operator" }
+   { <Routing Action>
+   { <Call Type Name> "Info/Operator" }  0 [ <0> ] "Operator Routing" } [ <2> { <Screening/Translation Action>
+   { <Call Type Name> "Info/Operator" }  "CLI Screening-1" 
+   [ <1>
+    { <Parameter> "AllowSuspendedUsers" "true" }
+  ]  1 "CLI Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "Info/Operator" }  "Call Screening-2" 
+   [ <1>
+    { <Parameter> "Screen Special Numbers" "True" }
+  ]  2 "Call Screening" }
+] } "Info/Operator" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "US SAC - 800" }
+   { <Country Name> "United States" }   [ <7> { <Call Type Criteria> "US SAC - 800 CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "US SAC - 800 CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "US SAC - 800 CL" "Dialled Digits"  "800*" }
+{ <Call Type Criteria> "US SAC - 800 CL" "Called Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "US SAC - 800 CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "US SAC - 800 CL" "Carrier Selection Code"  "Absent" }
+{ <Call Type Criteria> "US SAC - 800 CL" "Incoming Facility Type"  "Normal" }
+] "US SAC - 800 CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "US SAC - 800" }
+   { <Routing Action>
+   { <Call Type Name> "US SAC - 800" }  0 [ <0> ] "E164 Routing" } [ <1> { <Screening/Translation Action>
+   { <Call Type Name> "US SAC - 800" }  "NTS-1"  [ <0> ] 1 "NTS" }
+] } "US SAC - 800" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "Spain Freephone - 90x" }
+   { <Country Name> "United States" }   [ <7> { <Call Type Criteria> "Spain Freephone - 90x CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Spain Freephone - 90x CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Spain Freephone - 90x CL" "Dialled Digits"  "909*" }
+{ <Call Type Criteria> "Spain Freephone - 90x CL" "Called Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Spain Freephone - 90x CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Spain Freephone - 90x CL" "Carrier Selection Code"  "Absent" }
+{ <Call Type Criteria> "Spain Freephone - 90x CL" "Incoming Facility Type"  "Normal" }
+] "Spain Freephone - 90x CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "Spain Freephone - 90x" }
+   { <Routing Action>
+   { <Call Type Name> "Spain Freephone - 90x" }  0 [ <0> ] "E164 Routing" } [ <3> { <Screening/Translation Action>
+   { <Call Type Name> "Spain Freephone - 90x" }  "LNP Check-1" 
+   [ <1>
+    { <Parameter> "LNP Check" "Special Number" }
+  ]  1 "LNP Check" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "Spain Freephone - 90x" }  "NTS-2"  [ <0> ] 2 "NTS" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "Spain Freephone - 90x" }  "LNP Check-3" 
+   [ <1>
+    { <Parameter> "LNP Check" "Post NTS" }
+  ]  3 "LNP Check" }
+] } "Spain Freephone - 90x" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "US SAC - 888350 W/LNP" }
+   { <Country Name> "United States" }   [ <7> { <Call Type Criteria> "US SAC - 888350 W/LNP CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "US SAC - 888350 W/LNP CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "US SAC - 888350 W/LNP CL" "Dialled Digits"  "888350xxxx" }
+{ <Call Type Criteria> "US SAC - 888350 W/LNP CL" "Called Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "US SAC - 888350 W/LNP CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "US SAC - 888350 W/LNP CL" "Carrier Selection Code"  "Served" }
+{ <Call Type Criteria> "US SAC - 888350 W/LNP CL" "Incoming Facility Type"  "Normal" }
+] "US SAC - 888350 W/LNP CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "US SAC - 888350 W/LNP" }
+   { <Routing Action>
+   { <Call Type Name> "US SAC - 888350 W/LNP" }  0 [ <0> ] "E164 Routing" } [ <3> { <Screening/Translation Action>
+   { <Call Type Name> "US SAC - 888350 W/LNP" }  "LNP Check-1" 
+   [ <1>
+    { <Parameter> "LNP Check" "Special Number" }
+  ]  1 "LNP Check" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "US SAC - 888350 W/LNP" }  "NTS-2"  [ <0> ] 2 "NTS" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "US SAC - 888350 W/LNP" }  "LNP Check-3" 
+   [ <1>
+    { <Parameter> "LNP Check" "Post NTS" }
+  ]  3 "LNP Check" }
+] } "US SAC - 888350 W/LNP" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "US SAC - 800222 W/LNP" }
+   { <Country Name> "United States" }   [ <7> { <Call Type Criteria> "US SAC - 800222 W/LNP CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "US SAC - 800222 W/LNP CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "US SAC - 800222 W/LNP CL" "Dialled Digits"  "800222XXXX" }
+{ <Call Type Criteria> "US SAC - 800222 W/LNP CL" "Called Nature Of Address"  "Ported Number (Spain)" }
+{ <Call Type Criteria> "US SAC - 800222 W/LNP CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "US SAC - 800222 W/LNP CL" "Carrier Selection Code"  "Absent" }
+{ <Call Type Criteria> "US SAC - 800222 W/LNP CL" "Incoming Facility Type"  "Normal" }
+] "US SAC - 800222 W/LNP CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "US SAC - 800222 W/LNP" }
+   { <Routing Action>
+   { <Call Type Name> "US SAC - 800222 W/LNP" }  0 [ <0> ] "E164 Routing" } [ <3> { <Screening/Translation Action>
+   { <Call Type Name> "US SAC - 800222 W/LNP" }  "CLI Screening-1" 
+   [ <1>
+    { <Parameter> "AllowSuspendedUsers" "false" }
+  ]  1 "CLI Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "US SAC - 800222 W/LNP" }  "Call Screening-2" 
+   [ <1>
+    { <Parameter> "Screen Special Numbers" "False" }
+  ]  2 "Call Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "US SAC - 800222 W/LNP" }  "NTS-3"  [ <0> ] 3 "NTS" }
+] } "US SAC - 800222 W/LNP" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "US SAC - 800333 W/LNP" }
+   { <Country Name> "United States" }   [ <7> { <Call Type Criteria> "US SAC - 800333 W/LNP CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "US SAC - 800333 W/LNP CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "US SAC - 800333 W/LNP CL" "Dialled Digits"  "800333*" }
+{ <Call Type Criteria> "US SAC - 800333 W/LNP CL" "Called Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "US SAC - 800333 W/LNP CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "US SAC - 800333 W/LNP CL" "Carrier Selection Code"  "Absent" }
+{ <Call Type Criteria> "US SAC - 800333 W/LNP CL" "Incoming Facility Type"  "Normal" }
+] "US SAC - 800333 W/LNP CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "US SAC - 800333 W/LNP" }
+   { <Routing Action>
+   { <Call Type Name> "US SAC - 800333 W/LNP" }  0 [ <0> ] "E164 Routing" } [ <2> { <Screening/Translation Action>
+   { <Call Type Name> "US SAC - 800333 W/LNP" }  "LNP Check-1" 
+   [ <1>
+    { <Parameter> "LNP Check" "Special Number" }
+  ]  1 "LNP Check" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "US SAC - 800333 W/LNP" }  "NTS-2"  [ <0> ] 2 "NTS" }
+] } "US SAC - 800333 W/LNP" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "Virtual Private Network" }
+   { <Country Name> "United States" }   [ <1> { <Call Type Criteria> "Virtual Private Network CL" "Incoming Facility Type"  "Private" }
+] "Virtual Private Network CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "Virtual Private Network" }
+   { <Routing Action>
+   { <Call Type Name> "Virtual Private Network" }  0 [ <0> ] "VPN Routing" } [ <1> { <Screening/Translation Action>
+   { <Call Type Name> "Virtual Private Network" }  "VPN Screening and Translations-1"  [ <0> ] 1 "VPN Screening and Translations" }
+] } "Virtual Private Network" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "DAL to International" }
+   { <Country Name> "United States" }   [ <6> { <Call Type Criteria> "DAL to International CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "DAL to International CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "DAL to International CL" "Called Nature Of Address"  "Unique International Number" }
+{ <Call Type Criteria> "DAL to International CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "DAL to International CL" "Carrier Selection Code"  "Absent" }
+{ <Call Type Criteria> "DAL to International CL" "Incoming Facility Type"  "Normal" }
+] "DAL to International CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "DAL to International" }
+   { <Routing Action>
+   { <Call Type Name> "DAL to International" }  0 [ <0> ] "E164 Routing" } [ <2> { <Screening/Translation Action>
+   { <Call Type Name> "DAL to International" }  "CLI Screening-1" 
+   [ <1>
+    { <Parameter> "AllowSuspendedUsers" "false" }
+  ]  1 "CLI Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "DAL to International" }  "Call Screening-2" 
+   [ <1>
+    { <Parameter> "Screen Special Numbers" "True" }
+  ]  2 "Call Screening" }
+] } "DAL to International" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "DAL to International DATA" }
+   { <Country Name> "United States" }   [ <7> { <Call Type Criteria> "DAL to International DATA CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "DAL to International DATA CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "DAL to International DATA CL" "Called Nature Of Address"  "Unique International Number" }
+{ <Call Type Criteria> "DAL to International DATA CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "DAL to International DATA CL" "Carrier Selection Code"  "Absent" }
+{ <Call Type Criteria> "DAL to International DATA CL" "Incoming Facility Type"  "Normal" }
+{ <Call Type Criteria> "DAL to International DATA CL" "Bearer Capability"  "64kbps udi" }
+] "DAL to International DATA CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "DAL to International DATA" }
+   { <Routing Action>
+   { <Call Type Name> "DAL to International DATA" }  0 [ <0> ] "E164 Routing" } [ <2> { <Screening/Translation Action>
+   { <Call Type Name> "DAL to International DATA" }  "CLI Screening-1" 
+   [ <1>
+    { <Parameter> "AllowSuspendedUsers" "false" }
+  ]  1 "CLI Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "DAL to International DATA" }  "Call Screening-2" 
+   [ <1>
+    { <Parameter> "Screen Special Numbers" "True" }
+  ]  2 "Call Screening" }
+] } "DAL to International DATA" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "National" }
+   { <Country Name> "United States" }   [ <4> { <Call Type Criteria> "National CL" "Called Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "National CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "National CL" "Carrier Selection Code"  "Absent" }
+{ <Call Type Criteria> "National CL" "Incoming Facility Type"  "Normal" }
+] "National CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "National" }
+   { <Routing Action>
+   { <Call Type Name> "National" }  0 [ <0> ] "E164 Routing" } [ <3> { <Screening/Translation Action>
+   { <Call Type Name> "National" }  "CLI Screening-1" 
+   [ <1>
+    { <Parameter> "AllowSuspendedUsers" "false" }
+  ]  1 "CLI Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "National" }  "Call Screening-2" 
+   [ <1>
+    { <Parameter> "Screen Special Numbers" "True" }
+  ]  2 "Call Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "National" }  "LNP Check-3" 
+   [ <1>
+    { <Parameter> "LNP Check" "Subscriber Number" }
+  ]  3 "LNP Check" }
+] } "National" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "National DATA" }
+   { <Country Name> "United States" }   [ <5> { <Call Type Criteria> "National DATA CL" "Called Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "National DATA CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "National DATA CL" "Carrier Selection Code"  "Absent" }
+{ <Call Type Criteria> "National DATA CL" "Incoming Facility Type"  "Normal" }
+{ <Call Type Criteria> "National DATA CL" "Bearer Capability"  "64kbps udi" }
+] "National DATA CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "National DATA" }
+   { <Routing Action>
+   { <Call Type Name> "National DATA" }  0 [ <0> ] "E164 Routing" } [ <3> { <Screening/Translation Action>
+   { <Call Type Name> "National DATA" }  "CLI Screening-1" 
+   [ <1>
+    { <Parameter> "AllowSuspendedUsers" "false" }
+  ]  1 "CLI Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "National DATA" }  "Call Screening-2" 
+   [ <1>
+    { <Parameter> "Screen Special Numbers" "True" }
+  ]  2 "Call Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "National DATA" }  "LNP Check-3" 
+   [ <1>
+    { <Parameter> "LNP Check" "Subscriber Number" }
+  ]  3 "LNP Check" }
+] } "National DATA" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "Call to Previously Ported Nbr" }
+   { <Country Name> "United States" }   [ <5> { <Call Type Criteria> "Call to Previously Ported Nbr CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Call to Previously Ported Nbr CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Call to Previously Ported Nbr CL" "Called Nature Of Address"  "Ported Number (Spain)" }
+{ <Call Type Criteria> "Call to Previously Ported Nbr CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Call to Previously Ported Nbr CL" "Incoming Facility Type"  "Normal" }
+] "Call to Previously Ported Nbr CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "Call to Previously Ported Nbr" }
+   { <Routing Action>
+   { <Call Type Name> "Call to Previously Ported Nbr" }  0 [ <0> ] "E164 Routing" } [ <0> ] } "Call to Previously Ported Nbr" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "Call to Prev Ported Nbr DATA" }
+   { <Country Name> "United States" }   [ <6> { <Call Type Criteria> "Call to Prev Ported Nbr DATA CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Call to Prev Ported Nbr DATA CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Call to Prev Ported Nbr DATA CL" "Called Nature Of Address"  "Ported Number (Spain)" }
+{ <Call Type Criteria> "Call to Prev Ported Nbr DATA CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Call to Prev Ported Nbr DATA CL" "Incoming Facility Type"  "Normal" }
+{ <Call Type Criteria> "Call to Prev Ported Nbr DATA CL" "Bearer Capability"  "64kbps udi" }
+] "Call to Prev Ported Nbr DATA CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "Call to Prev Ported Nbr DATA" }
+   { <Routing Action>
+   { <Call Type Name> "Call to Prev Ported Nbr DATA" }  0 [ <0> ] "E164 Routing" } [ <0> ] } "Call to Prev Ported Nbr DATA" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "IAS to International" }
+   { <Country Name> "United States" }   [ <6> { <Call Type Criteria> "IAS to International CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "IAS to International CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "IAS to International CL" "Called Nature Of Address"  "Unique International Number" }
+{ <Call Type Criteria> "IAS to International CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "IAS to International CL" "Carrier Selection Code"  "Served" }
+{ <Call Type Criteria> "IAS to International CL" "Incoming Facility Type"  "Normal" }
+] "IAS to International CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "IAS to International" }
+   { <Routing Action>
+   { <Call Type Name> "IAS to International" }  0 [ <0> ] "E164 Routing" } [ <2> { <Screening/Translation Action>
+   { <Call Type Name> "IAS to International" }  "CLI Screening-1" 
+   [ <1>
+    { <Parameter> "AllowSuspendedUsers" "false" }
+  ]  1 "CLI Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "IAS to International" }  "Call Screening-2" 
+   [ <1>
+    { <Parameter> "Screen Special Numbers" "True" }
+  ]  2 "Call Screening" }
+] } "IAS to International" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "IAS to International DATA" }
+   { <Country Name> "United States" }   [ <7> { <Call Type Criteria> "IAS to International DATA CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "IAS to International DATA CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "IAS to International DATA CL" "Called Nature Of Address"  "Unique International Number" }
+{ <Call Type Criteria> "IAS to International DATA CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "IAS to International DATA CL" "Carrier Selection Code"  "Served" }
+{ <Call Type Criteria> "IAS to International DATA CL" "Incoming Facility Type"  "Normal" }
+{ <Call Type Criteria> "IAS to International DATA CL" "Bearer Capability"  "64kbps udi" }
+] "IAS to International DATA CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "IAS to International DATA" }
+   { <Routing Action>
+   { <Call Type Name> "IAS to International DATA" }  0 [ <0> ] "E164 Routing" } [ <2> { <Screening/Translation Action>
+   { <Call Type Name> "IAS to International DATA" }  "CLI Screening-1" 
+   [ <1>
+    { <Parameter> "AllowSuspendedUsers" "false" }
+  ]  1 "CLI Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "IAS to International DATA" }  "Call Screening-2" 
+   [ <1>
+    { <Parameter> "Screen Special Numbers" "True" }
+  ]  2 "Call Screening" }
+] } "IAS to International DATA" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "IAS to National" }
+   { <Country Name> "United States" }   [ <6> { <Call Type Criteria> "IAS to National CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "IAS to National CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "IAS to National CL" "Called Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "IAS to National CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "IAS to National CL" "Carrier Selection Code"  "Served" }
+{ <Call Type Criteria> "IAS to National CL" "Incoming Facility Type"  "Normal" }
+] "IAS to National CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "IAS to National" }
+   { <Routing Action>
+   { <Call Type Name> "IAS to National" }  0 [ <0> ] "E164 Routing" } [ <3> { <Screening/Translation Action>
+   { <Call Type Name> "IAS to National" }  "CLI Screening-1" 
+   [ <1>
+    { <Parameter> "AllowSuspendedUsers" "false" }
+  ]  1 "CLI Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "IAS to National" }  "Call Screening-2" 
+   [ <1>
+    { <Parameter> "Screen Special Numbers" "True" }
+  ]  2 "Call Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "IAS to National" }  "LNP Check-3" 
+   [ <1>
+    { <Parameter> "LNP Check" "Subscriber Number" }
+  ]  3 "LNP Check" }
+] } "IAS to National" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "IAS to National DATA" }
+   { <Country Name> "United States" }   [ <7> { <Call Type Criteria> "IAS to National DATA CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "IAS to National DATA CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "IAS to National DATA CL" "Called Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "IAS to National DATA CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "IAS to National DATA CL" "Carrier Selection Code"  "Served" }
+{ <Call Type Criteria> "IAS to National DATA CL" "Incoming Facility Type"  "Normal" }
+{ <Call Type Criteria> "IAS to National DATA CL" "Bearer Capability"  "64kbps udi" }
+] "IAS to National DATA CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "IAS to National DATA" }
+   { <Routing Action>
+   { <Call Type Name> "IAS to National DATA" }  0 [ <0> ] "E164 Routing" } [ <3> { <Screening/Translation Action>
+   { <Call Type Name> "IAS to National DATA" }  "CLI Screening-1" 
+   [ <1>
+    { <Parameter> "AllowSuspendedUsers" "false" }
+  ]  1 "CLI Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "IAS to National DATA" }  "Call Screening-2" 
+   [ <1>
+    { <Parameter> "Screen Special Numbers" "True" }
+  ]  2 "Call Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "IAS to National DATA" }  "LNP Check-3" 
+   [ <1>
+    { <Parameter> "LNP Check" "Subscriber Number" }
+  ]  3 "LNP Check" }
+] } "IAS to National DATA" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "Switched Reseller National" }
+   { <Country Name> "United States" }   [ <6> { <Call Type Criteria> "Switched Reseller National CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Switched Reseller National CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Switched Reseller National CL" "Called Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Switched Reseller National CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Switched Reseller National CL" "Carrier Selection Code"  "Offnet" }
+{ <Call Type Criteria> "Switched Reseller National CL" "Incoming Facility Type"  "Normal" }
+] "Switched Reseller National CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "Switched Reseller National" }
+   { <Routing Action>
+   { <Call Type Name> "Switched Reseller National" }  0 [ <0> ] "CSC Routing" } [ <0> ] } "Switched Reseller National" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "Switched Reseller National DATA" }
+   { <Country Name> "United States" }   [ <7> { <Call Type Criteria> "Switched Reseller Natl DATA CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Switched Reseller Natl DATA CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Switched Reseller Natl DATA CL" "Called Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Switched Reseller Natl DATA CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Switched Reseller Natl DATA CL" "Carrier Selection Code"  "Offnet" }
+{ <Call Type Criteria> "Switched Reseller Natl DATA CL" "Incoming Facility Type"  "Normal" }
+{ <Call Type Criteria> "Switched Reseller Natl DATA CL" "Bearer Capability"  "64kbps udi" }
+] "Switched Reseller Natl DATA CL" }
+  ] 
+   { <Treatment Policy>
+   { <Call Type Name> "Switched Reseller National DATA" } "015-US Rtg Error Treatment" } "Switched Reseller National DATA" "Treatment" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "Switched Reseller Intl" }
+   { <Country Name> "United States" }   [ <6> { <Call Type Criteria> "Switched Reseller Intl CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Switched Reseller Intl CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Switched Reseller Intl CL" "Called Nature Of Address"  "Unique International Number" }
+{ <Call Type Criteria> "Switched Reseller Intl CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Switched Reseller Intl CL" "Carrier Selection Code"  "Offnet" }
+{ <Call Type Criteria> "Switched Reseller Intl CL" "Incoming Facility Type"  "Normal" }
+] "Switched Reseller Intl CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "Switched Reseller Intl" }
+   { <Routing Action>
+   { <Call Type Name> "Switched Reseller Intl" }  0 [ <0> ] "CSC Routing" } [ <0> ] } "Switched Reseller Intl" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "Switched Reseller Intl DATA" }
+   { <Country Name> "United States" }   [ <7> { <Call Type Criteria> "Switched Reseller Intl DATA CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "Switched Reseller Intl DATA CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Switched Reseller Intl DATA CL" "Called Nature Of Address"  "Unique International Number" }
+{ <Call Type Criteria> "Switched Reseller Intl DATA CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "Switched Reseller Intl DATA CL" "Carrier Selection Code"  "Offnet" }
+{ <Call Type Criteria> "Switched Reseller Intl DATA CL" "Incoming Facility Type"  "Normal" }
+{ <Call Type Criteria> "Switched Reseller Intl DATA CL" "Bearer Capability"  "64kbps udi" }
+] "Switched Reseller Intl DATA CL" }
+  ] 
+   { <Treatment Policy>
+   { <Call Type Name> "Switched Reseller Intl DATA" } "014-US Announcement Treatment" } "Switched Reseller Intl DATA" "Treatment" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "DAL to Mobile" }
+   { <Country Name> "United States" }   [ <7> { <Call Type Criteria> "DAL to Mobile CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "DAL to Mobile CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "DAL to Mobile CL" "Called Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "DAL to Mobile CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "DAL to Mobile CL" "Carrier Selection Code"  "Absent" }
+{ <Call Type Criteria> "DAL to Mobile CL" "Incoming Facility Type"  "Normal" }
+{ <Call Type Criteria> "DAL to Mobile CL" "Dialled Digits"  "6*" }
+] "DAL to Mobile CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "DAL to Mobile" }
+   { <Routing Action>
+   { <Call Type Name> "DAL to Mobile" }  0
+   [ <1>
+    { <Parameter> "Routelist" "RL_TTFTEST721" }
+  ]  "Direct Routing" } [ <0> ] } "DAL to Mobile" "STARS" null }
+{ <Call Type Configuration> "United States"
+   [ <1>
+    { <Call Type Criteria List>
+   { <Call Type Name> "IAS to Mobile" }
+   { <Country Name> "United States" }   [ <7> { <Call Type Criteria> "IAS to Mobile CL" "Calling Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "IAS to Mobile CL" "Calling Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "IAS to Mobile CL" "Called Nature Of Address"  "Unique National Number" }
+{ <Call Type Criteria> "IAS to Mobile CL" "Called Numbering Plan"  "ISDN Telephony" }
+{ <Call Type Criteria> "IAS to Mobile CL" "Carrier Selection Code"  "Served" }
+{ <Call Type Criteria> "IAS to Mobile CL" "Incoming Facility Type"  "Normal" }
+{ <Call Type Criteria> "IAS to Mobile CL" "Dialled Digits"  "6*" }
+] "IAS to Mobile CL" }
+  ] 
+   { <STaRS Policy>
+   { <Call Type Name> "IAS to Mobile" }
+   { <Routing Action>
+   { <Call Type Name> "IAS to Mobile" }  0
+   [ <1>
+    { <Parameter> "Routelist" "RL_TTFTEST723" }
+  ]  "Direct Routing" } [ <2> { <Screening/Translation Action>
+   { <Call Type Name> "IAS to Mobile" }  "CLI Screening-1" 
+   [ <1>
+    { <Parameter> "AllowSuspendedUsers" "true" }
+  ]  1 "CLI Screening" }
+{ <Screening/Translation Action>
+   { <Call Type Name> "IAS to Mobile" }  "Call Screening-2" 
+   [ <1>
+    { <Parameter> "Screen Special Numbers" "False" }
+  ]  2 "Call Screening" }
+] } "IAS to Mobile" "STARS" null }
+
+
+ 
+
+@APP "NTS Profile Configuration"
+@OP  add
+@CTX null,null
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+{ <NTS Profile Configuration>
+   { <Country Name> "United States" }
+   { <NTS Customer Name> "Best Buy" }
+   [ <1>
+    { <NSN> "8005551111" }
+  ] 
+   { <Language Name> "A-Spanish" }
+   { <NTS Profile Name> "BB Profile 1" } }
+{ <NTS Policy>
+   { <NTS Customer Name> "Best Buy" }   "ODR-1" "Policy" "ODR-1" "ODR Policy"
+   { <NTS Profile Name> "BB Profile 1" }
+   { <ODR Strategy>
+   { <Country Name> "United States" }
+   { <NTS Announcement>   "020-ODR Annc"
+   { <NTS Customer Name> "Best Buy" } "ANN-1" "Announcement" "ODR-1"
+   { <NTS Profile Name> "BB Profile 1" } 2 } null [ <4> { <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-1" "Destination"
+   { <NSN>  "3037210000" } "ODR-1"
+   { <NTS Profile Name> "BB Profile 1" } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "North" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Policy>
+   { <NTS Customer Name> "Best Buy" }   "TDR-1" "Policy" "ODR-1" "TDR Policy"
+   { <NTS Profile Name> "BB Profile 1" }
+   { <TDR Strategy>
+   { <NTS Announcement>   "030-TDR Annc"
+   { <NTS Customer Name> "Best Buy" } "ANN-2" "Announcement" "TDR-1"
+   { <NTS Profile Name> "BB Profile 1" } 0 } null [ <3> { <TDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-3" "Destination"
+   { <NSN>  "3037212222" } "TDR-1"
+   { <NTS Profile Name> "BB Profile 1" } }
+   { <Time Range Name> 0 "STD TOD AM TR" } }
+{ <TDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-5" "Destination"
+   { <NSN>  "3037214444" } "TDR-1"
+   { <NTS Profile Name> "BB Profile 1" } }
+   { <Time Range Name> 0 "STD TOD Midnite TR" } }
+{ <TDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-4" "Destination"
+   { <NSN>  "3037213333" } "TDR-1"
+   { <NTS Profile Name> "BB Profile 1" } }
+   { <Time Range Name> 0 "BB TOD PM TR" } }
+] } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "South" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-2" "Destination"
+   { <NSN>  "3037211111" } "ODR-1"
+   { <NTS Profile Name> "BB Profile 1" } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "East" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Policy>
+   { <NTS Customer Name> "Best Buy" }   "ODR-2" "Policy" "ODR-1" "ODR Policy"
+   { <NTS Profile Name> "BB Profile 1" }
+   { <ODR Strategy>
+   { <Country Name> "United States" }
+   { <NTS Announcement>   "020-ODR Annc"
+   { <NTS Customer Name> "Best Buy" } "ANN-3" "Announcement" "ODR-2"
+   { <NTS Profile Name> "BB Profile 1" } 0 } null [ <3> { <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-6" "Destination"
+   { <NSN>  "3037215555" } "ODR-2"
+   { <NTS Profile Name> "BB Profile 1" } }
+   { <Zone Map Name> "BB Zone Map1" }
+   { <Zone Spec Name> null "Region A" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Policy>
+   { <NTS Customer Name> "Best Buy" }   "%CD-1" "Policy" "ODR-2" "PDR Policy"
+   { <NTS Profile Name> "BB Profile 1" }
+   { <PDR Strategy> null null [ <3> { <PDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-8" "Destination"
+   { <NSN>  "3037217777" } "%CD-1"
+   { <NTS Profile Name> "BB Profile 1" } } 15 }
+{ <PDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-9" "Destination"
+   { <NSN>  "3037218888" } "%CD-1"
+   { <NTS Profile Name> "BB Profile 1" } } 30 }
+{ <PDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-10" "Destination"
+   { <NSN>  "3037219999" } "%CD-1"
+   { <NTS Profile Name> "BB Profile 1" } } 55 }
+] } }
+   { <Zone Map Name> "BB Zone Map1" }
+   { <Zone Spec Name> null "Region B" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-7" "Destination"
+   { <NSN>  "3037216666" } "ODR-2"
+   { <NTS Profile Name> "BB Profile 1" } }
+   { <Zone Map Name> "BB Zone Map1" }
+   { <Zone Spec Name> null "Region C" } }
+]{ <Zone Map Name> "BB Zone Map1" }
+ } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "West" } }
+]{ <Zone Map Name> "ATT Zone Map" }
+ } }
+{ <NTS Profile Configuration>
+   { <Country Name> "United States" }
+   { <NTS Customer Name> "Best Buy" }
+   [ <1>
+    { <NSN> "8883501111" }
+  ] 
+   { <Language Name> "C-Russian" }
+   { <NTS Profile Name> "BB Profile 2" } }
+{ <NTS Policy>
+   { <NTS Customer Name> "Best Buy" }   "ODR-3" "Policy" "ODR-3" "ODR Policy"
+   { <NTS Profile Name> "BB Profile 2" }
+   { <ODR Strategy>
+   { <Country Name> "United States" }
+   { <NTS Announcement>   "020-ODR Annc"
+   { <NTS Customer Name> "Best Buy" } "ANN-5" "Announcement" "ODR-3"
+   { <NTS Profile Name> "BB Profile 2" } 0 } null [ <4> { <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-11" "Destination"
+   { <NSN>  "3037210000" } "ODR-3"
+   { <NTS Profile Name> "BB Profile 2" } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "North" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Policy>
+   { <NTS Customer Name> "Best Buy" }   "%CD-2" "Policy" "ODR-3" "PDR Policy"
+   { <NTS Profile Name> "BB Profile 2" }
+   { <PDR Strategy> null null [ <3> { <PDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-12" "Destination"
+   { <NSN>  "3037211111" } "%CD-2"
+   { <NTS Profile Name> "BB Profile 2" } } 33 }
+{ <PDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-13" "Destination"
+   { <NSN>  "3037212222" } "%CD-2"
+   { <NTS Profile Name> "BB Profile 2" } } 33 }
+{ <PDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-14" "Destination"
+   { <NSN>  "3037213333" } "%CD-2"
+   { <NTS Profile Name> "BB Profile 2" } } 34 }
+] } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "South" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-19" "Destination"
+   { <NSN>  "3037218888" } "ODR-3"
+   { <NTS Profile Name> "BB Profile 2" } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "East" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Policy>
+   { <NTS Customer Name> "Best Buy" }   "TDR-2" "Policy" "ODR-3" "TDR Policy"
+   { <NTS Profile Name> "BB Profile 2" }
+   { <TDR Strategy>
+   { <NTS Announcement>   "030-TDR Annc"
+   { <NTS Customer Name> "Best Buy" } "ANN-4" "Announcement" "TDR-2"
+   { <NTS Profile Name> "BB Profile 2" } 0 } null [ <4> { <TDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-17" "Destination"
+   { <NSN>  "3037216666" } "TDR-2"
+   { <NTS Profile Name> "BB Profile 2" } }
+   { <Time Range Name> 0 "STD TOW PM All Days DR=F TR" } }
+{ <TDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-18" "Destination"
+   { <NSN>  "3037217777" } "TDR-2"
+   { <NTS Profile Name> "BB Profile 2" } }
+   { <Time Range Name> 0 "STD TDY Dec99-Jun00 Mid DR=T TR" } }
+{ <TDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-16" "Destination"
+   { <NSN>  "3037215555" } "TDR-2"
+   { <NTS Profile Name> "BB Profile 2" } }
+   { <Time Range Name> 0 "BB TOD Evening TR" } }
+{ <TDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-15" "Destination"
+   { <NSN>  "3037214444" } "TDR-2"
+   { <NTS Profile Name> "BB Profile 2" } }
+   { <Time Range Name> 0 "BB DOY Jul-Dec AM DR=F TR" } }
+] } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "West" } }
+]{ <Zone Map Name> "ATT Zone Map" }
+ } }
+{ <NTS Profile Configuration>
+   { <Country Name> "United States" }
+   { <NTS Customer Name> "Best Buy" }
+   [ <1>
+    { <NSN> "8002221234" }
+  ] 
+   { <Language Name> "D-Korean" }
+   { <NTS Profile Name> "BB Profile 3" } }
+{ <NTS Policy>
+   { <NTS Customer Name> "Best Buy" }   "ODR-4" "Policy" "ODR-4" "ODR Policy"
+   { <NTS Profile Name> "BB Profile 3" }
+   { <ODR Strategy>
+   { <Country Name> "United States" }
+   { <NTS Announcement>   "020-ODR Annc"
+   { <NTS Customer Name> "Best Buy" } "ANN-6" "Announcement" "ODR-4"
+   { <NTS Profile Name> "BB Profile 3" } 0 } null [ <2> { <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Policy>
+   { <NTS Customer Name> "Best Buy" }   "ODR-5" "Policy" "ODR-4" "ODR Policy"
+   { <NTS Profile Name> "BB Profile 3" }
+   { <ODR Strategy>
+   { <Country Name> "United States" }
+   { <NTS Announcement>   "020-ODR Annc"
+   { <NTS Customer Name> "Best Buy" } "ANN-7" "Announcement" "ODR-5"
+   { <NTS Profile Name> "BB Profile 3" } 0 } null [ <4> { <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-25" "Destination"
+   { <NSN>  "3037215555" } "ODR-5"
+   { <NTS Profile Name> "BB Profile 3" } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "West" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-24" "Destination"
+   { <NSN>  "3037214444" } "ODR-5"
+   { <NTS Profile Name> "BB Profile 3" } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "East" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-23" "Destination"
+   { <NSN>  "3037213333" } "ODR-5"
+   { <NTS Profile Name> "BB Profile 3" } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "South" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-22" "Destination"
+   { <NSN>  "3037212222" } "ODR-5"
+   { <NTS Profile Name> "BB Profile 3" } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "North" } }
+]{ <Zone Map Name> "ATT Zone Map" }
+ } }
+   { <Zone Map Name> "BB Zone Map2" }
+   { <Zone Spec Name> null "Area Two" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-21" "Destination"
+   { <NSN>  "3037211111" } "ODR-4"
+   { <NTS Profile Name> "BB Profile 3" } }
+   { <Zone Map Name> "BB Zone Map2" }
+   { <Zone Spec Name> null "Area One" } }
+]{ <Zone Map Name> "BB Zone Map2" }
+ } }
+{ <NTS Profile Configuration>
+   { <Country Name> "United States" }
+   { <NTS Customer Name> "Best Buy" }
+   [ <1>
+    { <NSN> "90081011" }
+  ] 
+   { <Language Name> "A-Spanish" }
+   { <NTS Profile Name> "BB Profile 8" } }
+{ <NTS Policy>
+   { <NTS Customer Name> "Best Buy" }   "ODR-26" "Policy" "ODR-26" "ODR Policy"
+   { <NTS Profile Name> "BB Profile 8" }
+   { <ODR Strategy>
+   { <Country Name> "United States" }
+   { <NTS Announcement>   "020-ODR Annc"
+   { <NTS Customer Name> "Best Buy" } "ANN-23" "Announcement" "ODR-26"
+   { <NTS Profile Name> "BB Profile 8" } 0 } null [ <4> { <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Policy>
+   { <NTS Customer Name> "Best Buy" }   "ODR-27" "Policy" "ODR-26" "ODR Policy"
+   { <NTS Profile Name> "BB Profile 8" }
+   { <ODR Strategy>
+   { <Country Name> "United States" }
+   { <NTS Announcement>   "020-ODR Annc"
+   { <NTS Customer Name> "Best Buy" } "ANN-25" "Announcement" "ODR-27"
+   { <NTS Profile Name> "BB Profile 8" } 0 } null [ <3> { <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-62" "Destination"
+   { <NSN>  "3037216666" } "ODR-27"
+   { <NTS Profile Name> "BB Profile 8" } }
+   { <Zone Map Name> "BB Zone Map1" }
+   { <Zone Spec Name> null "Region C" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Policy>
+   { <NTS Customer Name> "Best Buy" }   "%CD-5" "Policy" "ODR-27" "PDR Policy"
+   { <NTS Profile Name> "BB Profile 8" }
+   { <PDR Strategy> null null [ <3> { <PDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-63" "Destination"
+   { <NSN>  "3037217777" } "%CD-5"
+   { <NTS Profile Name> "BB Profile 8" } } 15 }
+{ <PDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-64" "Destination"
+   { <NSN>  "3037218888" } "%CD-5"
+   { <NTS Profile Name> "BB Profile 8" } } 30 }
+{ <PDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-65" "Destination"
+   { <NSN>  "3037219999" } "%CD-5"
+   { <NTS Profile Name> "BB Profile 8" } } 55 }
+] } }
+   { <Zone Map Name> "BB Zone Map1" }
+   { <Zone Spec Name> null "Region B" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-61" "Destination"
+   { <NSN>  "3037215555" } "ODR-27"
+   { <NTS Profile Name> "BB Profile 8" } }
+   { <Zone Map Name> "BB Zone Map1" }
+   { <Zone Spec Name> null "Region A" } }
+]{ <Zone Map Name> "BB Zone Map1" }
+ } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "West" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-57" "Destination"
+   { <NSN>  "3037211111" } "ODR-26"
+   { <NTS Profile Name> "BB Profile 8" } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "East" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Policy>
+   { <NTS Customer Name> "Best Buy" }   "TDR-4" "Policy" "ODR-26" "TDR Policy"
+   { <NTS Profile Name> "BB Profile 8" }
+   { <TDR Strategy>
+   { <NTS Announcement>   "030-TDR Annc"
+   { <NTS Customer Name> "Best Buy" } "ANN-24" "Announcement" "TDR-4"
+   { <NTS Profile Name> "BB Profile 8" } 0 } null [ <3> { <TDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-60" "Destination"
+   { <NSN>  "3037214444" } "TDR-4"
+   { <NTS Profile Name> "BB Profile 8" } }
+   { <Time Range Name> 0 "STD TOD Midnite TR" } }
+{ <TDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-59" "Destination"
+   { <NSN>  "3037213333" } "TDR-4"
+   { <NTS Profile Name> "BB Profile 8" } }
+   { <Time Range Name> 0 "BB TOD PM TR" } }
+{ <TDR Selector>
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-58" "Destination"
+   { <NSN>  "3037212222" } "TDR-4"
+   { <NTS Profile Name> "BB Profile 8" } }
+   { <Time Range Name> 0 "STD TOD AM TR" } }
+] } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "South" } }
+{ <ODR Selector>
+   { <Country Name> "United States" }
+   { <NTS Destination> 
+   { <Country Code> "1" }
+   { <NTS Customer Name> "Best Buy" } "DN-56" "Destination"
+   { <NSN>  "3037210000" } "ODR-26"
+   { <NTS Profile Name> "BB Profile 8" } }
+   { <Zone Map Name> "ATT Zone Map" }
+   { <Zone Spec Name> null "North" } }
+]{ <Zone Map Name> "ATT Zone Map" }
+ } }
+
+
+ 
+
+@APP "LNP Policy Definition Configuration"
+@OP  add
+@CTX null,null
+
+{ <LNP Policy Definition Configuration> "United States" "SubSystem" "LNP" }
+{ <LNP Policy Definition Configuration> "United States" "OffBoard Trigger Criteria Type" "ICC" }
+{ <LNP Policy Definition Configuration> "Spain" "SubSystem" "LNP" }
+{ <LNP Policy Definition Configuration> "Spain" "OffBoard Trigger Criteria Type" "ICC" }
+
+
+ 
+
+@APP "LNP Home Configuration"
+@OP  add
+@CTX null,null
+
+
+
+
+@APP "LNP Translation Map Configuration"
+@OP  add
+@CTX null,null
+
+
+
+ 
+
+@APP "Error Handling Configuration"
+@OP  add
+@CTX null,null
+
+{ <Error Handling Configuration> "Speech"
+   { <Error and Policy> "Screening Error" "Local Treatment" }
+   [ <1>
+    { <Parameter>  "Treatment Code" "014-US Announcement Treatment" }
+  ] 
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Error Handling Configuration> "Speech"
+   { <Error and Policy> "Translations Error" "Route to Destination" }
+   [ <1>
+    { <Parameter>  "Routelist" "RL_TTFTEST728" }
+  ] 
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Error Handling Configuration> "Speech"
+   { <Error and Policy> "Routing Error" "Local Treatment" }
+   [ <1>
+    { <Parameter>  "Treatment Code" "015-US Rtg Error Treatment" }
+  ] 
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Error Handling Configuration> "Speech"
+   { <Error and Policy> "Unsubscribed User Error" "Route to Customer Center" }
+   [ <1>
+    { <Parameter>  "Operator Routing Profile" "Op Rtg Profile 1" }
+  ] 
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Error Handling Configuration> "Speech"
+   { <Error and Policy> "Suspended User Error" "Route to Customer Center" }
+   [ <1>
+    { <Parameter>  "Operator Routing Profile" "Op Rtg Profile 1" }
+  ] 
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Error Handling Configuration> "Speech"
+   { <Error and Policy> "COS Screening Error" "Release with Cause" } null
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Error Handling Configuration> "Speech"
+   { <Error and Policy> "NTS Error" "Route to Customer Center" }
+   [ <1>
+    { <Parameter>  "Operator Routing Profile" "Op Rtg Profile 1" }
+  ] 
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Error Handling Configuration> "Speech"
+   { <Error and Policy> "LNP Routing Error" "Default Route" } null
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Error Handling Configuration> "Speech"
+   { <Error and Policy> "Invalid Operator Access Code" "Local Treatment" }
+   [ <1>
+    { <Parameter>  "Treatment Code" "016-US NTS Error Treatment" }
+  ] 
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Error Handling Configuration> "Speech"
+   { <Error and Policy> "Unallocated Number" "Local Treatment" }
+   [ <1>
+    { <Parameter>  "Treatment Code" "013-US Vacant Treatment" }
+  ] 
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Error Handling Configuration> "Speech"
+   { <Error and Policy> "Unallocated Service Access Code" "Local Treatment" }
+   [ <1>
+    { <Parameter>  "Treatment Code" "016-US NTS Error Treatment" }
+  ] 
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Error Handling Configuration> "Speech"
+   { <Error and Policy> "Operator Routing Error" "Release with Cause" } null
+   { <Service Provider Profile Name> "ATT-USA" } }
+{ <Error Handling Configuration> "Speech"
+   { <Error and Policy> "Vacant Operator Route List Error" "Local Treatment" }
+   [ <1>
+    { <Parameter>  "Treatment Code" "013-US Vacant Treatment" }
+  ] 
+   { <Service Provider Profile Name> "ATT-USA" } }
+
+
+
+
+
+ 
+
+@APP "Zone By CLI Range Configuration"
+@OP  add
+@CTX null,null
+
+{ <Zone By CLI Range Configuration> "720"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "ATT Zone Map" } "North" }
+{ <Zone By CLI Range Configuration> "303"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "ATT Zone Map" } "South" }
+{ <Zone By CLI Range Configuration> "617"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "ATT Zone Map" } "West" }
+{ <Zone By CLI Range Configuration> "212"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "ATT Zone Map" } "West" }
+{ <Zone By CLI Range Configuration> "401"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "ATT Zone Map" } "West" }
+{ <Zone By CLI Range Configuration> "413"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "ATT Zone Map" } "West" }
+{ <Zone By CLI Range Configuration> "617"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "BB Zone Map1" } "Region A" }
+{ <Zone By CLI Range Configuration> "413"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "BB Zone Map1" } "Region B" }
+{ <Zone By CLI Range Configuration> "212"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "BB Zone Map1" } "Region C" }
+{ <Zone By CLI Range Configuration> "970"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "BB Zone Map2" } "Area One" }
+{ <Zone By CLI Range Configuration> "720"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "BB Zone Map2" } "Area Two" }
+{ <Zone By CLI Range Configuration> "303"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "BB Zone Map2" } "Area Two" }
+{ <Zone By CLI Range Configuration> "617"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "BB Zone Map2" } "Area Two" }
+{ <Zone By CLI Range Configuration> "512"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "BB Zone Map2" } "Area Two" }
+{ <Zone By CLI Range Configuration> "720"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "Qwest Zone Map" } "Qwest-North" }
+{ <Zone By CLI Range Configuration> "303"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "Qwest Zone Map" } "Qwest-Central" }
+{ <Zone By CLI Range Configuration> "617"
+   { <Country Name> "United States" }
+   { <Zone Map Name> "Qwest Zone Map" } "Qwest-South" }
+
+
+ 
+
+@APP "Zone By Facility Configuration"
+@OP  add
+@CTX null,null
+
+{ <Zone By Facility Configuration>
+   { <Facility Profile Name> "CVXISUP722@GPSA.GPS" }
+   { <Country Name> "United States" }
+   { <Zone Map Name> "ATT Zone Map" } "East" }
+{ <Zone By Facility Configuration>
+   { <Facility Profile Name> "CVXISUP724@GPSA.GPS" }
+   { <Country Name> "United States" }
+   { <Zone Map Name> "ATT Zone Map" } "North" }
+
+
+
+
+
+ 
+
+@APP "VPN Configuration"
+@OP  add
+@CTX null,null
+

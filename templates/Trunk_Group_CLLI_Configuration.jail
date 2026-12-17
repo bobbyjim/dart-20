@@ -1,0 +1,16 @@
+(app "Trunk Group CLLI Configuration" add null,null
+
+   (foreach $trunk (fetch trunkgroup)
+   (
+      (build <Trunk Group CLLI Configuration>
+      (
+         (define $clli (split \@ $trunk[0]))
+         "$clli[0]"
+         (build <CLLI Scope>
+         (
+            "$trunk[7]"
+            "$trunk[8]"
+         ))
+      ))
+   ))
+)

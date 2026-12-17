@@ -1,0 +1,215 @@
+<!======================================================================>
+<! Tst1Base_napri_trks_6.txt - PRI  
+<!   
+<! Author:  Christine Torres (hern) 
+<! Release: CS3K 3.0 (Mgc 2.0/2.1)
+<! Lab:     TST1                   
+<!======================================================================>
+<! Date         | Update Author         | Reason Comments    
+<!======================================================================>
+<! 02 May 01    | hern                  | creation
+<! 10 May 01	| hern			| Updates to B-Channel Configuration
+<! 20 May 01	| hern			| Updated Trunk Group Configuration
+<!					| CNIS data to include boolean for Redirecting #
+<! 25 May 01	| hern			| Updated ME names
+<! 30 May 01	| taharms   		| updated ME names to less than 6 chars
+<! 01 Jun 01	| hern			| added CVXPRI842 B-Channel
+<! 04 Jun 01	| hern			| Updated Timer Profile
+<!======================================================================>
+
+
+@APP "Timer Profile Configuration"
+@OP add
+@CTX null, null
+
+{ <Timer Profile Configuration>
+  { <NI2 Timer Profile Data>
+    300
+    300
+    30
+    10
+    10
+    60
+    "ANSI PRI"
+    3600
+    4
+    100
+    120
+    4
+    3
+    4
+    "ANSI_PRI_timer_prof"
+  }
+}
+
+
+@APP "Trunk Group CLLI Configuration"
+@OP add
+@CTX null, null
+
+<!====================================>
+<! Site South MGC Austin CVXPRI820
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI820"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI822
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI822"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI824
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI824"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI826
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI826"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI828
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI828"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI830
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI830"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI832
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI832"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI834
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI834"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI836
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI836"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI838
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI838"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI840
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI840"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXPRI842
+<!====================================>
+
+{ <Trunk Group CLLI Configuration>
+  "CVXPRI842"
+  { <CLLI Scope>
+    "South"
+    "Aus"
+  }
+}
+
+ <!=============================================>
+ <!						>
+ <! ISDN Signalling Gateway Configuration	>
+ <! 1.  Local Port				>
+ <! 2.  "Remote Host"				>
+ <! 3.  Remote Port				>
+ <! 4.  "SG Name"				>
+ <!						>
+ <!=============================================>
+
+@APP "ISDN Signalling Gateway Configuration"
+@OP add
+@CTX "South", "Aus"
+
+{ <ISDN Signalling Gateway Configuration>
+  9900
+  "47.104.27.70"
+  9900
+  "AUS_SG1"
+}
+
+

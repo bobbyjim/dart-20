@@ -1,0 +1,480 @@
+<!======================================================================>
+<! Route Services - Operator Routing Profiles
+<!======================================================================>
+<!
+<! Application Name: Operator Routing Configuration
+<!
+<! Depends On: Country and Route List
+<!
+<! 1. Access Code:               <Decimal Varchar:1..4 length>
+<! 2. BaseSPP Name:              <Varchar:32> (from BaseSPP table)
+<! 3. Operator Rtg Profile Name: <Varchar:32>
+<!
+<! EDO: ODR Strategy
+<! 4. Country:          <Varchar:32> (from Country table)
+<! 5.
+<! 6. 
+<! Array of EDOs: ODR Selector
+<!    7. 
+<!
+<!    EDO: Operator Routing Strategy
+<!       8. Route List:     <Varchar:32> (from Route List table)
+<!       9. Zone Spec Name: <Varchar:16> (from Zone Spec Configration table)
+<!    10. ??
+<!    11. ??
+<!
+<! Note: May provision [1..7] Operator Routing Strategy (#8-#11).
+<!
+<! 12. Zone Map Name: <Varchar:32> (from Zone Configuration table)
+<! 13. SPP Name:      <Varchar:32> (from Service Provider Profile table)
+<!
+<! EDO: E164Address
+<! 14. CC:            <Decimal Varchar:1..4 length>
+<! 15. NOA:           <Varchar: Unknown
+<!                              Unique Subscriber Number
+<!                              Unique National Number
+<!	                        Unique International Number
+<!	                        Ported Number (Spain)>
+<! 16. NPI:           <Varchar: Unknown
+<!	                        ISDN Telephony
+<!	                        Private
+<! 17. NSN:           <Decimal Varchar:15>
+<! 
+<!======================================================================>
+
+@APP "Operator Routing Configuration"
+@OP add
+@CTX null, null
+
+{ <Operator Routing Configuration>
+  "01"
+  { <BaseSPP Name EDO> "ATT" }
+  "Op Rtg Profile 1"
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    null
+    null
+    [ <4>
+      { <ODR Selector>
+        null
+        { <Operator Routing Strategy>
+          "RL_TTFTEST723"
+          "North"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <Operator Routing Strategy>
+          "RL_TTFTEST727"
+          "South"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <Operator Routing Strategy>
+          "RL_TTFTEST524"
+          "East"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <Operator Routing Strategy>
+          "RL_TTFTEST721"
+          "West"
+        }
+        null
+        null
+      }
+    ]
+    { <Zone Map Name> "ATT Zone Map" }
+  }
+  { <E164Address EDO>
+    { <Country Code> "1" }
+    0
+    1
+    { <NSN> "3037211234" }
+  }
+}
+
+<!======================================================================>
+<! Route Services - Origin Dependent Routing Profiles
+<!======================================================================>
+<!
+<! Application Name: ODR Configuration
+<!
+<! Depends On: Country, Route List, Zone Spec Configration, Zone 
+<!             Configuration, and Service Provider Profile
+<!
+<! 1. ODR Profile Name: <Varchar:32>
+<!
+<! EDO: ODR Strategy
+<! 2. Country:          <Varchar:32> (from Country table)
+<! 3.
+<! 4. 
+<! Array of EDOs: ODR Selector
+<!    5. 
+<!
+<!    EDO: Operator Routing Strategy
+<!       6. Route List:     <Varchar:32> (from Route List table)
+<!       7. Zone Spec Name: <Varchar:16> (from Zone Spec Configration table)
+<!    8. ??
+<!    9. ??
+<!
+<! Note: May provision [1..7] Operator Routing Selector (#5-#9).
+<!
+<! 10. Zone Map Name: <Varchar:32> (from Zone Configuration table)
+<! 11. SPP Name:      <Varchar:32> (from Service Provider Profile table)
+<!
+<!======================================================================>
+
+@APP "ODR Configuration"
+@OP add
+@CTX null, null
+
+{ <ODR Configuration>
+  { <ODR Profile Name> "ODR Rtg Profile 1" }
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    null
+    null
+    [ <2>
+      { <ODR Selector>
+        null
+        { <Operator Routing Strategy>
+          "RL_TTFTEST723"
+          "South"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <Operator Routing Strategy>
+          "RL_TTFTEST726"
+          "West"
+        }
+        null
+        null
+      }
+    ]
+    { <Zone Map Name> "ATT Zone Map" }
+  }
+  "ATT"
+}
+
+
+<!======================================================================>
+<! Error Handling
+<!======================================================================>
+<!
+<! Application Name: Error Handling Configuration
+<!
+<! Depends On: Service Provider Profile, Route, and Treatment Code
+<!
+<! 1. Bearer Capability List: <Varchar: Speech
+<!                                      3.1kHz Audio
+<!                                      64kbps udi
+<!                                      64kbps rdi>
+<! EDO: Error and Policy
+<! 2. Error Code: <Varchar: Screening Error
+<!                          Translations Error
+<!                          Routing Error
+<!                          Unsubscribed User Error
+<!                          Suspended User Error
+<!                          COS Screening Error
+<!                          NTS Error
+<!                          LNP Routing Error
+<!                          Unallocated Number
+<!                          Unallocated Service Access Code
+<!                          Operator Routing Error
+<!                          Vacant Operator Route List Error
+<!                          Invalid Operator Access Code>
+<!
+<! 3. Error Handling Policy: <Varchar: Release with Cause
+<!                                     Route to Customer Center
+<!                                     Route to Destination
+<!                                     Local Treatment
+<!                                     Default Route>
+<! EDO: Parameter
+<! 4. Error Handling Policy Parameter: <Varchar: 32>
+<! 5. Error Handling Policy Parameter Value: <Varchar: 32> 
+<!           
+<!    Note: - Parameter tags depend on the error handling policy:
+<!            For Route to Customer Center use Operator Routing Profile=<op rtg profile>
+<!            For Route to Destination use Routelist=<routelist>
+<!            For Local Treatment use Treatment Code=<treatment>
+<!
+<!            <op rtg profile> is from OperatorRoutingProfileData table
+<!            <routelist> is from RouteData table
+<!            <treatment> is from TreatmentCodeData table
+<!
+<!          - For policies that have no parameters specify 'null' (no quotes).
+<!
+<! 6. Service Provider Profile Name: <Varchar:32> (from Service Provider Profile table)
+<!
+<!======================================================================>
+
+@APP "Error Handling Configuration"
+@OP add
+@CTX null, null
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "Screening Error"
+    "Local Treatment"
+  }
+  [ <1>
+    { <Parameter>
+      "Treatment Code"
+      "014-US Announcement Treatment"
+    }
+  ]
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "Translations Error"
+    "Route to Destination"
+  }
+  [ <1>
+    { <Parameter>
+      "Routelist"
+      "RL_TTFTEST728"
+    }
+  ]
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "Routing Error"
+    "Local Treatment"
+  }
+  [ <1>
+    { <Parameter>
+      "Treatment Code"
+      "015-US Rtg Error Treatment"
+    }
+  ]
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "Unsubscribed User Error"
+    "Route to Customer Center"
+  }
+  [ <1>
+    { <Parameter>
+      "Operator Routing Profile"
+      "Op Rtg Profile 1"
+    }
+  ]
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <Error Handling Configuration>
+  "Speech"
+  { <Error and Policy>
+    "Suspended User Error"
+    "Route to Customer Center"
+  }
+  [ <1>
+    { <Parameter>
+      "Operator Routing Profile"
+      "Op Rtg Profile 1"
+    }
+  ]
+  { <Service Provider Profile Name> "ATT" }
+}
+
+
+<!======================================================================>
+<! Translation Profiles - Origin Dependent Translation
+<!======================================================================>
+<!
+<! Application Name: ODT Configuration
+<!
+<! Depends On: Country, Zone Configuration, Zone Spec Configuration, and
+<!             Service Provider Profile
+<!
+<! EDO: ODR Strategy
+<! 1. Country: <Varchar:16> (from Country table)
+<! 2. ??
+<! 3. ??
+<!
+<! Zone Spec Name to Address Range Mappings (#4-#11)
+<!
+<! EDO: ODR Selector
+<! 4. ??
+<!
+<!    EDO: ODT Selector
+<!    5. CC:             <Decimal Varchar:4>
+<!    6. NOA:            <Varchar: Unknown
+<!                                 Unique Subscriber Number
+<!                                 Unique National Number
+<!	                           Unique International Number
+<!	                           Ported Number (Spain)>
+<!    7. NPI:            <Varchar: Unknown
+<!	                           ISDN Telephony
+<!	                           Private
+<!    8. NSN:            <Decimal Varchar:15>
+<!    9. Zone Spec Name: <Varchar:16> (from Zone Spec Configuration table)
+<!
+<! 10. ??
+<! 11. ??
+<!
+<! Note: May provision [1..7] Zone Spec Name to Address Range Mappings (#4-#11).
+<!
+<! 12. Zone Map Name:    <Varchar:16> (from Zone Configuration table)
+<! 13. ODT Profile Name: <Varchar:32>
+<! 14. SSP Name:         <Varchar:32> (from Service Provider Profile table)
+<!
+<!======================================================================>
+
+@APP "ODT Configuration"
+@OP add
+@CTX null, null
+
+<!====================================>
+<! ODT Profile 1
+<!====================================>
+
+{ <ODT Configuration>
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    null
+    null
+    [ <4>
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037211111"
+          "South"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037271111"
+          "North"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037231111"
+          "East"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037211111"
+          "West"
+        }
+        null
+        null
+      }
+    ]
+    { <Zone Map Name> "ATT Zone Map" }
+  }
+  { <ODT Profile Name> "ODT Profile 1" }
+  "ATT"
+}
+
+<!====================================>
+<! ODT Police/Emergency Profile
+<!====================================>
+
+{ <ODT Configuration>
+  { <ODR Strategy>
+    { <Country Name> "United States" }
+    null
+    null
+    [ <4>
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037291111"
+          "South"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037211111"
+          "North"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037271111"
+          "East"
+        }
+        null
+        null
+      }
+      { <ODR Selector>
+        null
+        { <ODT Strategy>
+          "1"
+          "Unique National Number"
+          "ISDN Telephony"
+          "3037231111"
+          "West"
+        }
+        null
+        null
+      }
+    ]
+    { <Zone Map Name> "ATT Zone Map" }
+  }
+  { <ODT Profile Name> "ODT Police/Emergency Profile" }
+  "ATT"
+}
+
+

@@ -1,0 +1,8 @@
+(define nts_odr
+
+   (build <ODR Strategy>
+   (
+      Zonemap ID
+      "$argv[1]"
+   ))
+)

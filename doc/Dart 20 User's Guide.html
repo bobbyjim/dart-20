@@ -1,0 +1,149 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+<TITLE>Dart 2</TITLE>
+</HEAD>
+<BODY>
+
+<center>
+<table COLS=1 width="600">
+<tr>
+<td>
+
+<FONT SIZE=5><P ALIGN="CENTER">Dart 2.0 User’s Guide</P>
+</FONT><P ALIGN="CENTER"></P>
+<P ALIGN="CENTER">Christine Buyang</P>
+<P ALIGN="CENTER">Robert Eaglestone</P>
+<P ALIGN="CENTER"></P>
+<P>&nbsp;</P>
+<B><P>About Dart 2.</B>  Dart 2 converts Informix tables from the 1.6 MGC load into Oracle-importable 2.0 MGC tables.  It attempts to salvage as much relevant datafill as possible and reformat it into the latest schema.  The Dart 2 suite consists of an Informix preprocessor script (written in perl), a default values editor (Java), and the main conversion engine (Java).</P>
+
+<B><P>The Conversion Process in a Nutshell.</B>  To run Dart, the user must dump the Informix database to disk and run Dart’s perl preprocessor on it.  Next, the user should run the Dart defaults manager and validate the field values enumerated therein.  After that, the user runs the conversion engine (Dart), monitors the conversion process, and examines the resulting HTML log file.  When the conversion is complete the user bulk imports the .dmp files generated for large tables, and finally directs Oracle to read the SQL commands file Dart generated (which will contain INSERT statements for all remaining tables).</P>
+<P>&nbsp;</P>
+<B><FONT FACE="Arial" SIZE=4><P>&nbsp;</P>
+<P>Step 1: The Informix Preprocessor.  </P>
+</FONT>
+</B><P>The directory holding the dumped Informix database looks something like the image below.  Copy the Informix preprocessor script (<FONT FACE="Courier New" SIZE=3>infdbparser.perl</FONT>) into this directory and run it, then copy the resulting file to Dart’s home directory.</P>
+
+<I><FONT SIZE=5><P>[ Insert Image of Informix Datafill Directory here ]</P>
+</I></FONT>
+<P>Important Notes: You must have DBA privileges or log in as user informix to use dbexport. </P>
+
+<P>Steps: </P>
+
+<P>1. Use dbaccess to obtain your Informix database name. </P>
+
+<P>2. <FONT FACE="Courier New" SIZE=3>dbexport</FONT> &lt;database name&gt; </P>
+
+<P>3. You should see a new directory called &lt;database name&gt;.<FONT FACE="Courier New" SIZE=3>exp</FONT> after the <I>dbexport</I> process is done </P>
+
+<P>4. <FONT FACE="Courier New" SIZE=3>cd</FONT> &lt;database name&gt;.<FONT FACE="Courier New" SIZE=3>exp</FONT> directory </P>
+
+<P>5. put <FONT FACE="Courier New" SIZE=3>infdbparser.perl</FONT> in this directory, where should have one &lt;database name&gt;.<FONT FACE="Courier New" SIZE=3>sql</FONT> and a lot of .<FONT FACE="Courier New" SIZE=3>unl</FONT> files. </P>
+
+<P>6. run <FONT FACE="Courier New" SIZE=3>infdbparser.perl,</FONT> paying attention to any instructions described in the script’s output. </P>
+
+<P>7. You should see the output file once the script has finished.<B> </P>
+<FONT FACE="Arial" SIZE=4><P>&nbsp;</P>
+<P>Step 2: The Defaults Manager.  </P>
+</B></FONT>
+<P>Run the Defaults Manager and validate the default values there.</P>
+<FONT FACE="Courier New"><DIR>
+<DIR>
+
+<P>C:\&gt;java tools.dart2.defaults.DefaultsManager</P>
+</DIR>
+</DIR>
+
+</FONT><P>The Defaults Manager GUI will look like this:</P>
+
+<P><IMG SRC="Image1.gif" WIDTH=600 HEIGHT=275></P>
+<P>Default values are constants which Dart uses to fill some fields in the database.  Since these fields may change without notice, they have been stored in a properties file rather than hardcoded into Dart.  The user may change any of these values as necessary.  The fields available (as of 30 March 2001) are:</P>
+
+<B><P>Input File. </B> The name of the 1.6 datafill file prepared by the preprocessor script (<FONT FACE="Courier New" SIZE=3>infdbparser.perl</FONT>).</P>
+
+<B><P>Data Type File.</B>  The name of a Dart auxiliary file which contains all data types for all fields in the 2.0 tables.</P>
+
+<B><P>CODEC.</B>  The default CODEC name.</P>
+
+<B><P>Gateway Type.</B>  The default gateway type.</P>
+
+<B><P>Gateway Profile.</B>  The default gateway profile.</P>
+
+<B><P>Protocol Transport.</B>  The default protocol transport.</P>
+
+<B><P>Protocol Transport Type.</B>  The default protocol transport type.</P>
+
+<B><P>Protocol Buffer Size.</B>  The default protocol buffer size (in kbytes).</P>
+
+<B><P>Protocol Timer.</B>  The default protocol timer interval (in seconds).</P>
+
+<B><P>Protocol Retry.</B>  The default protocol timer retry interval (in seconds).</P>
+
+<B><P>Heart Beat Interval.</P>
+</B>
+<B><P>SS7 Protocol ID.</B>  The name of the default SS7 Protocol.</P>
+
+<B><P>SS7 Protocol Version.</B> </P>
+
+<B><P>M3UA Network Appearance value.</P>
+
+<P>Billable announcement treatment.</P>
+
+<P>Default Timer Profile.</P>
+
+<P>Trunk MTC State.</P>
+
+<P>No. of AMs.</B>  This is the <B><FONT COLOR="#ff0000">exact</B></FONT> number of AMs planned for provisioning on this network.  This number must be correct or else much of the converted datafill will be useless.</P>
+<B>
+<P>No. of FPMs. </B>This is the <B><FONT COLOR="#ff0000">exact</B></FONT> number of AMs planned for provisioning on this network.  This number must be correct or else much of the converted datafill will be useless.</P>
+
+<B><P>&nbsp;</P>
+</B><P>&nbsp;</P>
+<P>&nbsp;</P>
+<B><FONT FACE="Arial" SIZE=4><P>&nbsp;</P>
+<P>Step 3:  Running the Dart conversion engine</P>
+</B></FONT><FONT SIZE=2>
+</FONT><P>Now you are ready to convert the 1.6 datafill with Dart.  Invoke Dart with no arguments:</P>
+
+
+<UL>
+<FONT FACE="Courier New"><LI>java tools.dart2.Dart</LI></UL>
+
+</FONT><P><IMG SRC="Image2.gif" WIDTH=600 HEIGHT=432></P>
+<P>Progress will be printed to stdout, and a number of files will be created in the executing directory:</P>
+
+
+<UL>
+<LI>An HTML-formatted log file.</LI>
+<LI>Oracle-importable <FONT FACE="Courier New">.dmp</FONT> files, such as <FONT FACE="Courier New">cli.dmp</FONT>, for direct import into the database using Oracle’s <FONT FACE="Courier New">imp</FONT> utility.</LI>
+<LI>An SQL command file containing INSERT statements for all other converted tables.</LI></UL>
+
+
+<P>&nbsp;</P>
+<P>When Dart completes, examine the log file to see if there were any processing errors.  Also, monitor Dart’s output to stdout: if there ever are any exceptions thrown, any and all information available will speed up the correction process.</P>
+
+<P>&nbsp;</P>
+<FONT SIZE=2><P>&nbsp;</P>
+</FONT><P>An example of what the log file looks like:</P>
+<B><FONT FACE="Arial" SIZE=4><P><IMG SRC="Image3.gif" WIDTH=600 HEIGHT=690></P>
+<P>Step 4: Importing the Converted Datafill</P>
+</B></FONT><FONT SIZE=2>
+</FONT><P>When the user has converted the datafill, then it may be imported into Oracle.</P>
+
+<OL>
+
+<LI>Use Oracle’s <FONT FACE="Courier New" SIZE=3>imp</FONT> utility to import the Dart-generated <FONT FACE="Courier New">.dmp</FONT> files.  Make a note of any Oracle logs resulting from this process.</LI>
+<LI>Use Oracle’s SQLPLUS interface to read the Dart-generated SQL commands file.  Be sure to log the session for later analysis.</LI></OL>
+
+
+<P>If there are no problems with import, the converted datafill is now in Oracle and should be visible to the CS3K Call Engine.</P>
+
+</td>
+</tr>
+</table>
+
+
+</BODY>
+</HTML>

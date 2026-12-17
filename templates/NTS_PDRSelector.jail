@@ -1,0 +1,17 @@
+(define pdrselector ($id)
+(join \
+
+   (define $rows (select pdrselector (0) $id))
+   (array $rows
+      (foreach $row $rows
+      (
+         (define $nextnode   (select ntslogicnode (6) $row[2]))
+         
+         (build <PDR Selector>
+         ( 
+            (apply logicnode (1st $nextnode))
+            $row[1]
+         ))
+      ))  
+   )
+))

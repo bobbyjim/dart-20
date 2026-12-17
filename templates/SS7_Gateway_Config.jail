@@ -1,0 +1,23 @@
+(app "SS7 Gateway Config" add null,null
+
+   (foreach $gw (fetch def-ss7gateway)
+   (
+      (build <SS7 Gateway Config>
+      (
+         (build <SS7 Gateway Data> ( "$gw[0]" ))
+         null
+      ))
+      
+      (build <SS7 Gateway Config> 
+      (  
+         null
+         (build <SS7 Gateway Interface Data> 
+         (
+            "$gw[0]"
+            "$gw[1]"
+            $gw[2]
+            $gw[3]
+         ))
+      ))
+   ))
+)

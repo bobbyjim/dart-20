@@ -1,0 +1,40 @@
+(app "SS7 Pathset Configuration" add -
+
+   (foreach $row (fetch def-ss7pathset)
+   (
+      (context $row[3] $row[4])
+      (build <SS7 Pathset Configuration>
+      (
+         null
+         (build <SS7 Pathset EDO Data>
+         (
+            $row[2]
+            (build <SS7 Pathset ADO Data>
+            (
+               "$row[0]"
+            ))
+            "M3UA"
+            "Version1"
+            "SCTP"
+         ))
+      ))
+   ))
+   
+   (foreach $row (fetch ss7path)
+   (
+      (context $row[3] $row[4])
+      (build <SS7 Pathset Configuration>
+      (
+         (build <SS7 Path EDO Data>
+         (
+            (build <SS7 Path Interface ID ADO Data>
+            (
+               $row[2]
+               "$row[1]"
+            ))
+            $row[0]
+         ))
+         null
+      ))
+   ))
+)

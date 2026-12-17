@@ -1,0 +1,57 @@
+(foreach $row (fetch doyrange)
+(
+   (define $i (dec(index $row 0)))
+   (define $customer (q(2nd (index $darttr $i))))
+   (define $desc (index $tr $i))
+      
+   (define $begindate (splitdate (index $row 3)))
+   (define $enddate   (splitdate (index $row 1)))
+      
+   (define $type (index (index $darttr $i) 2))
+      
+   (define $body
+   (
+      $row[5]
+      (q(index $tr $i 3))
+      
+      $enddate[0]
+      0
+      (div $row[2] 60)
+      (mod $row[2] 60)
+      $enddate[1]
+      0
+      $begindate[0]
+      0
+      (div $row[4] 60)
+      (mod $row[4] 60)
+      $begindate[1]
+      0
+      (build <Time Range Name>
+      (
+         0
+         (q(index $tr $i 1))               
+      ))
+      "DOYRange"
+      (q(index $tr $i 2))      
+   ))
+   
+   (if (equals $type standard)
+       (app "Time Range Configuration" add null,null
+       
+          (build <Time Range Configuration>
+          (
+             (build <Service Provider Profile Name>( $customer ))
+             (build <DOY Range> $body )
+          ))   
+       )
+       
+       (app "NTS Custom Time Range Configuration" add null,null
+       
+          (build <NTS Custom Time Range Configuration>
+          (
+             (build <NTS Customer Name>( $customer ))
+             (build <DOY Range> $body )
+          ))
+       ) 
+   )
+))

@@ -1,0 +1,17 @@
+(app "Offnet Routing Configuration" add null,null
+
+   (foreach $row (fetch dart-offnetspp-table)
+   (
+      (define $routelist (2nd (1st (select offnetrouting (0) $row[0]))))
+      (build <Offnet Routing Configuration>
+      (
+         "$row[2]"
+         (build <Route List Name> ( "$routelist" ))
+         (build <Service Provider Profile Name> 
+         ( 
+            (define $spp (2nd (1st (select starsconfig (0) (join \s Network Provider)))))
+            (q (1st (1st (select dart-spp-table (6) $spp))))
+         ))
+      )) 
+   ))
+)

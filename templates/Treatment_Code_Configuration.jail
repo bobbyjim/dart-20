@@ -1,0 +1,7 @@
+(app "Treatment Code Configuration" add null,null
+
+  (foreach $row (fetch treatmentcode)
+   (
+      (build <Treatment Code Configuration>( "$row[0]" "$row[1]" ))
+   ))
+)

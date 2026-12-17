@@ -1,0 +1,11 @@
+(app "Language Configuration" add null,null
+
+   (foreach $lang (fetch language)
+   (
+      (build <Language Configuration> 
+      ( 
+         "$lang[2]"
+         "$lang[0]"
+      ))
+   ))
+)

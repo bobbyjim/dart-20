@@ -1,0 +1,28 @@
+(app "SCCP Subsystem Configuration" add -
+   (define $ct 0)
+   (define $cnt $ct)
+   (foreach $row (fetch ss7pathset)
+   (
+      (context $row[3] $row[4])
+      (build <SCCP Subsystem Configuration>
+      (
+         (build <SCCP Subsystem Local Address> 
+         ( 
+           (if (equals $cnt 0) "1" "LocalAddr") 
+         ))
+         
+         (build <SCCP Subsystem Remote Address>
+         (
+           (if (equals $cnt 0) "RemoteAddr" "RemAddr")
+         
+         ))
+         
+         (build <SCCP Subsystem CLLI Data>
+         ( 
+           "LNP"
+         ))
+         
+      ))
+      (define $cnt (inc $ct))
+   ))
+)

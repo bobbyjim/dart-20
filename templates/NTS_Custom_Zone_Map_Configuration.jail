@@ -1,0 +1,28 @@
+(app "NTS Custom Zone Map Configuration" add null,null
+
+   (foreach $row (fetch customzonemap)
+   (
+      (build <NTS Custom Zone Map Configuration>
+      (
+         (build <NTS Customer Name> 
+         ( 
+            "$row[0]"
+         ))
+         
+         (define $zoneid (dec $row[1]))
+         (define $zone   (fetch zonemap $zoneid))
+         
+         "$zone[3]"
+         
+         (build <Country Name>  
+         (
+            "$zone[2]"
+         ))
+         
+         (build <Zone Map Name> 
+         ( 
+            "$zone[1]"
+         ))
+      ))
+   ))
+)

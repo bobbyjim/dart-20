@@ -1,0 +1,31 @@
+(app "Facility Configuration" add null,null
+
+(foreach $row (fetch facilityprofile)
+(
+      (build <Facility Configuration>
+      (
+   	   (build <Trunk Facility Profile>
+   	   (
+   	     "$row[1]"
+   	     "$row[3]"
+   	     "$row[0]"
+   	     [ <1>
+	           (build <Facility Service Provider>
+	           (
+                (define $spp (1st (select dart-spp-table (0) $row[3])))
+                (if (equals $spp[1] 1) true false)
+	             "Normal"
+	             "$row[3]"
+	           ))
+             ]   
+   	  
+         ))
+         
+         (define $resource (selectFirst resourcegroup (0) $row[0]))
+         
+         (if (equals 0 (size $resource)) 
+             (warn Facility Configuration: $row[0] does not exist in resourcegroup.)
+         )
+      ))
+ ))
+)

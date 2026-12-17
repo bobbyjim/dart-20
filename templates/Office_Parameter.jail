@@ -1,0 +1,14 @@
+(app "Office Parameter" add -
+
+   (foreach $parm (fetch softswitch_parms)
+   ( 
+      (context $parm[3] $parm[4] )
+      (build <Office Parameter> 
+      ( 
+         "$parm[0]" 
+         "$parm[1]"
+         $parm[2]
+      ))
+   ))
+)
+

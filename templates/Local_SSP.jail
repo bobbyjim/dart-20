@@ -1,0 +1,12 @@
+(app "Local SSP" add null,null
+
+   (foreach $lssp (fetch localssp)
+   (
+      (build <Local SSP> 
+      ( 
+         (qjoin \ $lssp[0] _LSSP)
+         (build <SS7 Network ID Name>( $NIDname ))
+         (q(convertPointCode $lssp[3] (fetch <SS7 Network ID Variant> 0 0) ))
+      ))
+   ))
+)

@@ -1,0 +1,17 @@
+(build darttr 
+   (fetch standardtimerange)
+)
+
+(build darttr 
+   (fetch customntstrange)
+)
+
+(define $darttr (fetch darttr))
+(define $tr     (fetch timerange))
+
+(join \
+   (apply util_towrange.jail)
+   (apply util_doyrange.jail)
+   (apply util_todrange.jail)
+   (apply util_tdyrange.jail)
+)

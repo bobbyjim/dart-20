@@ -1,0 +1,31 @@
+(write (app "ISUP Circuit Configuration" add - ))
+
+(do   
+   (foreach $ckt (fetch isupcircuit)
+   (
+      (define $cktkey (join \ $ckt[0] $ckt[1]))
+      (define $gwkey  (join \ $ckt[4] $ckt[5]))
+         
+      (define $trunk (selectFirst trunk (1 0) $cktkey))
+      (define $oldep (split \. $trunk[3]))      
+      (define $gw (selectFirst def-gateway (5 6) $gwkey))
+          
+      (define $newep (join \ $gw[0] . $oldep[1] _ 1 . $oldep[2] . $oldep[3] ))
+      
+      (write
+         (context $ckt[4] $ckt[5])
+      
+         (build <ISUP Circuit Configuration>
+         (         
+            (build <GR394 Circuit Data>
+            (
+               $ckt[2]
+               (build <Signaling Group DB Data>( "$ckt[3]" ))
+               "$newep"
+               (build <Trunk Group DB Data>( "$ckt[1]" ))
+               $ckt[0]
+            ))
+         ))         
+      )
+   ))
+)

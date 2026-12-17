@@ -1,0 +1,40 @@
+(app "Route List Configuration" add null,null
+
+   (foreach $route (fetch routelist)
+   (
+      (build <Route List Configuration>
+      (
+         { <Flex XLA Policy> [ <0> ] }
+
+         (build <Route List Name>( "$route[1]" ))
+
+         (define $routes (select route (0) $route[1]))
+         (define $first  $routes[0])
+         (define $trunk  $first[1])
+         
+         (define $id     (if (equals (size $routes) 1) 1 0))
+         (define $priority $facility[2])
+         (define $spp    (4th (selectFirst facilityprofile (0) $trunk)))
+         
+         (array $routes
+         
+            (foreach $facility $routes
+            (
+               (build <Route EDO>
+               (
+                  (build <Facility Profile Name>
+                  (
+                     "$facility[1]"
+                  ))
+                  { <Flex XLA Policy> [ <0> ] }         
+                  $facility[3]
+                  $priority
+                  $facility[2]
+               ))
+            ))
+         )
+         1
+         (build <Service Provider Profile Name>( "$spp" ))
+      ))
+   ))
+)

@@ -1,0 +1,22 @@
+(app "SS7 Routeset Configuration" add -
+
+   (foreach $row (fetch routeset)
+   (
+      (context $row[5] $row[6])
+      (build <SS7 Routeset Configuration>
+      (
+         (build <Routeset LSSP>
+         (
+            (qjoin \ $row[1] _LSSP )
+            null
+         ))
+         (build <Routeset RSSP>
+         (
+            (qjoin \ $row[2] _RSSP )
+            null
+         ))
+         "$row[0]"
+         (build <SS7 Gateway>( "$row[3]" ))
+      ))
+   ))
+)

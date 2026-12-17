@@ -1,0 +1,545 @@
+<!======================================================================>
+<! Tst1STaRS_nalnp_13.txt - STaRS North American LNP Datafill 
+<!   
+<! Author:  Tish Harms (taharms) 
+<! Release: CS3K 3.0 (Mgc 2.0/2.1)
+<! Lab:     TST1                   
+<!======================================================================>
+<! Date         | Update Author         | Reason Comments    
+<!======================================================================>
+<! 02 Dec 01    | taharms               | creation          
+<! 10 Apr 01    | taharms               | added alpha bucket 2 datafill 
+<! 23 Apr 01    | taharms               | removed LNPRtNumLength datafill
+<! 29 Apr 01    | taharms               | updated Remote STP Configuration
+<! 29 Apr 01    | taharms               | updated GT Routeset Configuration
+<! 29 Apr 01    | taharms               | updated SCCP Address Configuration
+<! 29 Apr 01    | taharms               | updated SCCP Subsystem Configuration
+<! 29 Apr 01    | taharms               | updated LNP Policy Definition 
+<!              |                       |      Configuration
+<! 06 May 01    | taharms               | updated SCCP Subsystem Configuration
+<! 10 May 01    | taharms               | updated Remote STP Configuration
+<!              |                       |      point code change to 27-20-1
+<! 11 May 01    | taharms               | remove LNP Policy Definition parameter
+<! 25 May 01    | taharms               | updated trigger nbrs per gmull request
+<! 25 May 01	| taharms   		| updated ME names to less than 8 chars
+<! 29 May 01	| hern			| updated STP point code per Gerald's request
+<!======================================================================>
+
+<!======================================================================>
+<! North American LNP (Mgc Release 2.0)
+<!======================================================================>
+<!
+<! Application Name: Remote STP Configuration
+<!
+<! Depends On: Subsystem CLLI Configuration
+<!
+<! 1. Country Name: <Varchar:16>
+<!
+<! Subsystem name must be datafilled in the "Subsystem CLLI Configuration"
+<! table (see file "Tst1STaRS_lnp_13.txt).
+<!
+<!======================================================================>
+
+@APP "Remote STP Configuration"
+@OP add
+@CTX null, null
+
+{ <Remote STP Configuration>
+  "INET_SCP"
+  { <SS7 Network ID Name> "ANSI_NID_3" }
+  "27-30-21"
+}
+
+<!======================================================================>
+<! North American LNP (Mgc Release 2.0)
+<!======================================================================>
+<!
+<! Application Name: GT Routeset Configuration
+<!
+<!======================================================================>
+
+@APP "GT Routeset Configuration"
+@OP add
+@CTX "South", "Aus"
+
+{ <GT Routeset Configuration>
+  "AUS_SCP"
+  { <GT Routeset Local SSP>
+    "AUS_LSSP"
+    null
+  }
+  { <GT Routeset Remote STP>
+    "INET_SCP"
+    null
+  }
+  { <SS7 Gateway> "TST1_USP" }
+}
+
+@APP "GT Routeset Configuration"
+@OP add
+@CTX "South", "Hou"
+
+{ <GT Routeset Configuration>
+  "Hou_SCP"
+  { <GT Routeset Local SSP>
+    "HOU_LSSP"
+    null
+  }
+  { <GT Routeset Remote STP>
+    "INET_SCP"
+    null
+  }
+  { <SS7 Gateway> "TST1_USP" }
+}
+
+<!======================================================================>
+<! North American LNP (Mgc Release 2.0)
+<!======================================================================>
+<!
+<! Application Name: SCCP Address Configuration
+<!
+<!======================================================================>
+
+@APP "SCCP Address Configuration"
+@OP add
+@CTX "South", "Aus"
+
+{ <SCCP Address Configuration>
+  { <SCCP Address Local/Remote Ind>
+    "Local"
+    0
+  }
+  "1"
+  { <SCCP Address GT Routeset Data>
+    "AUS_SCP"
+    null
+    null
+  }
+  { <SCCP Address Intl Ind>
+    "National"
+    1
+  }
+  { <SCCP Address Routing Ind>
+    "Point Code & SSN"
+    1
+  }
+  119
+}
+
+{ <SCCP Address Configuration>
+  { <SCCP Address Local/Remote Ind>
+    "Remote"
+    1
+  }
+  "RemoteAddr"
+  { <SCCP Address GT Routeset Data>
+    "AUS_SCP"
+    null
+    null
+  }
+  { <SCCP Address Intl Ind>
+    "National"
+    1
+  }
+  { <SCCP Address Routing Ind>
+    "Point Code & SSN"
+    1
+  }
+  119
+}
+
+@APP "SCCP Address Configuration"
+@OP add
+@CTX "South", "Hou"
+
+{ <SCCP Address Configuration>
+  { <SCCP Address Local/Remote Ind>
+    "Local"
+    0
+  }
+  "LocalAddr"
+  { <SCCP Address GT Routeset Data>
+    "Hou_SCP"
+    null
+    null
+  }
+  { <SCCP Address Intl Ind>
+    "National"
+    1
+  }
+  { <SCCP Address Routing Ind>
+    "Point Code & SSN"
+    1
+  }
+  119
+}
+
+{ <SCCP Address Configuration>
+  { <SCCP Address Local/Remote Ind>
+    "Remote"
+    1
+  }
+  "RemAddr"
+  { <SCCP Address GT Routeset Data>
+    "Hou_SCP"
+    null
+    null
+  }
+  { <SCCP Address Intl Ind>
+    "National"
+    1
+  }
+  { <SCCP Address Routing Ind>
+    "Point Code & SSN"
+    1
+  }
+  119
+}
+
+<!======================================================================>
+<! North American LNP (Mgc Release 2.0)
+<!======================================================================>
+<!
+<! Application Name: SCCP Subsystem Configuration
+<!
+<!======================================================================>
+
+@APP "SCCP Subsystem Configuration"
+@OP add
+@CTX "South", "Aus"
+
+{ <SCCP Subsystem Configuration>
+  { <SCCP Subsystem Local Address> "1" }
+  { <SCCP Subsystem Remote Address> "RemoteAddr" }
+  { <SCCP Subsystem CLLI Data> "LNP" }
+}
+
+@APP "SCCP Subsystem Configuration"
+@OP add
+@CTX "South", "Hou"
+
+{ <SCCP Subsystem Configuration>
+  { <SCCP Subsystem Local Address> "LocalAddr" }
+  { <SCCP Subsystem Remote Address> "RemAddr" }
+  { <SCCP Subsystem CLLI Data> "LNP" }  
+}
+
+
+
+<!======================================================================>
+<! North American LNP (Mgc Release 2.0)
+<!======================================================================>
+<!
+<! Application Name: LNP Policy Definition Configuration
+<!
+<! Depends On: Country and Subsystem CLLI Configuration
+<!
+<! 1. Country Name: <Varchar:16>
+<! 2. Parmeter Name: SubSystem
+<!                   OffBoard Trigger Criteria Type
+<! 3. Parameter Value: SubSystem                        <Varchar:32>
+<!                     OffBoard Trigger Criteria Type   <Varchar:ICC|ANSI>
+<!
+<! Subsystem name must be datafilled in the "Subsystem CLLI Configuration"
+<! table (see file "Tst1STaRS_lnp_13.txt).
+<!
+<!======================================================================>
+
+@APP "LNP Policy Definition Configuration"
+@OP add
+@CTX null, null
+
+{ <LNP Policy Definition Configuration>
+  "United States"
+  "SubSystem"
+  "LNP"
+}
+
+{ <LNP Policy Definition Configuration>
+  "United States"
+  "OffBoard Trigger Criteria Type"
+  "ICC"
+}
+
+<!======================================================================>
+<! North American LNP (Mgc Release 2.0)
+<!======================================================================>
+<!
+<! Application Name: LNP Home Configuration
+<!
+<! Depends On: Country
+<!
+<! 1. Country Name:   <Varchar:16>
+<! 2. Routing Number: <Varchar:6..10 digits>
+<!
+<!======================================================================>
+
+@APP "LNP Home Configuration"
+@OP add
+@CTX null, null
+
+{ <LNP Home Configuration>
+  "United States"
+  { <Routing Number> "332" }
+}
+
+{ <LNP Home Configuration>
+  "United States"
+  { <Routing Number> "333" }
+}
+
+{ <LNP Home Configuration>
+  "United States"
+  { <Routing Number> "432722" }
+}
+
+{ <LNP Home Configuration>
+  "United States"
+  { <Routing Number> "433721" }
+}
+
+{ <LNP Home Configuration>
+  "United States"
+  { <Routing Number> "5327221234" }
+}
+
+{ <LNP Home Configuration>
+  "United States"
+  { <Routing Number> "5337211234" }
+}
+
+{ <LNP Home Configuration>
+  "United States"
+  { <Routing Number> "8004091234" }
+}
+
+<!======================================================================>
+<! North American LNP (Mgc Release 2.0)
+<!======================================================================>
+<!
+<! Application Name: LNP Off Board Trigger Map Configuration
+<!
+<! Depends On: Country
+<!
+<! 1. Country Name: <Varchar:16>
+<! 2. Office Code : <Varchar:1..10 digits>
+<!
+<!======================================================================>
+
+@APP "LNP Off Board Trigger Map Configuration"
+@OP add
+@CTX null, null
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "330" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "331" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "430722" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "4307221" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "43072233" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "430722444" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "431721" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "4317212" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "43172133" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "431721444" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "433" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "433333" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "4333333" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "43333333" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "433333333" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "4333333333" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "5307221234" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "5317211234" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "8883500000" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "8883503333" }
+}
+
+{ <LNP Off Board Trigger Map Configuration>
+  "United States"
+  { <Office Code> "8883505555" }
+}
+
+<!======================================================================>
+<! North American LNP (Mgc Release 2.0)
+<!======================================================================>
+<!
+<! Application Name: LNP Translation Map Configuration
+<!
+<! Depends On: Country and Route List
+<!
+<! 1. Country Name:    <Varchar:16>
+<! 2. Route List Name: <Varchar:32>
+<! 3. Routing Number:  <Varachar:1..10 digits>
+<!
+<! Non - homed LRNs
+<!======================================================================>
+
+@APP "LNP Translation Map Configuration"
+@OP add
+@CTX null, null
+
+{ <LNP Translation Map Configuration>
+  "United States"
+  { <Route List Name> "RL_TTFTEST722" }
+  { <Routing Number> "330" }
+}
+
+{ <LNP Translation Map Configuration>
+  "United States"
+  { <Route List Name> "RL_TTFTEST721" }
+  { <Routing Number> "331" }
+}
+
+{ <LNP Translation Map Configuration>
+  "United States"
+  { <Route List Name> "RL_TTFTEST722" }
+  { <Routing Number> "430722" }
+}
+
+{ <LNP Translation Map Configuration>
+  "United States"
+  { <Route List Name> "RL_TTFTEST721" }
+  { <Routing Number> "431721" }
+}
+
+{ <LNP Translation Map Configuration>
+  "United States"
+  { <Route List Name> "RL_TTFTEST722" }
+  { <Routing Number> "5307221234" }
+}
+
+{ <LNP Translation Map Configuration>
+  "United States"
+  { <Route List Name> "RL_TTFTEST721" }
+  { <Routing Number> "5317211234" }
+}
+
+<!======================================================================>
+<! Routing Profiles - National E164 Routing
+<!======================================================================>
+<!
+<! Application Name: National E164 Routing Configuration
+<!
+<! Depends On: Service Provider Profile and Route List
+<!
+<! 1. NSN Range:       <Decimal Varchar:16> 
+<! 2. Route List Name: <Varchar:32> (from Route List table)
+<! 3. SSP Name:        <Varchar:16> (from Service Provider Profile table) 
+<!
+<!======================================================================>
+
+@APP "National E164 Routing Configuration"
+@OP add
+@CTX null, null
+
+{ <National E164 Routing Configuration>
+  "332"
+  { <Route List Name> "RL_TTFTEST722" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "333"
+  { <Route List Name> "RL_TTFTEST721" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "432722"
+  { <Route List Name> "RL_TTFTEST722" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "433721"
+  { <Route List Name> "RL_TTFTEST721" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "5327221234"
+  { <Route List Name> "RL_TTFTEST722" }
+  { <Service Provider Profile Name> "ATT" }
+}
+
+{ <National E164 Routing Configuration>
+  "5337211234"
+  { <Route List Name> "RL_TTFTEST721" }
+  { <Service Provider Profile Name> "ATT" }
+}

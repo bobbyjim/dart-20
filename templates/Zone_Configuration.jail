@@ -1,0 +1,44 @@
+(app "Zone Configuration" add null,null
+
+   (foreach $row (fetch stdzonemap)
+   (   
+      (build <Zone Configuration>
+      (
+         (define $zoneid  $row[1])
+         (define $zone    (selectFirst zonemap (0) $zoneid))
+                  
+         "$zone[3]"
+         
+         (build <Country Name>
+         (
+            "$zone[2]"
+         ))
+
+         (if (equals $zone[2] (fetch def-preferences 0 1))
+             ""
+             (warn Zone Configuration: country $zone[2] not supported.)
+         )
+         
+         (build <Service Provider Profile Name>
+         (
+            "$row[0]"
+         ))
+         
+         (define $spp (selectFirst dart-spp-table (0) $row[0]))
+         (if (equals 0 (size $spp))
+            (warn Zone Configuration: service provider $row[0] not found.)
+         )
+         
+         (define $spp (selectFirst dart-offnetspp-table (0) $row[0]))
+         (if (gt (size $spp) 0)
+            (warn Zone Configuration: $row[0] is a 1.6 offnet service provider.  This is not supported.)
+         )
+         
+         (build <Zone Map Name>
+         (
+            "$zone[1]"
+         ))
+         
+      ))   
+   ))
+)

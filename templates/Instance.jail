@@ -1,0 +1,19 @@
+(app Instance add -
+
+   (foreach $instance (fetch def-instance)
+   (
+      (context $instance[0] $instance[1])
+      
+      (build <Instance>
+      (
+         "NOCProfile"
+         (build <MEInstanceNo>( $instance[2] ))
+         (build <LicenseKey>( "-1" ))
+         
+         "$instance[3]"
+         "$instance[4]"
+         "$instance[5]"
+      ))
+   ))
+)
+

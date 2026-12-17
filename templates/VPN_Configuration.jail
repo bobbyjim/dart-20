@@ -1,0 +1,102 @@
+(app "VPN Configuration" add null,null
+
+   (foreach $customer (fetch vpncustomer)
+   (
+      (build <VPN Customer>
+      (
+         "Public"
+         "$customer[1]"
+         
+         (if (equals $customer[4] 1)   
+            (build <VPN Prefixed Dial Plan>
+            (
+               (define $pfx (1st (select vpnprefixeddp (0) $customer[4])))
+               
+               "Prefixed"
+               "$pfx[1]"
+               "$pfx[2]"
+            ))
+            (build <VPN NonPrefixed Dial Plan>
+            ( 
+               (define $npfx (1st (select vpnnonprefixeddp (0) $customer[4])))
+
+               "NonPrefixed"
+               (q (join , (split $npfx[1])))
+               (q (join , (split $npfx[2])))
+            ))
+         )
+         (build <Service Provider Profile Name>( $customer[2] ))
+         $customer[3]
+      ))
+   ))
+   
+   (foreach $site (fetch vpnsite)
+   (
+      (define $customer (1st (select vpncustomer (0) $site[1])))
+      (define $map      (1st (select vpncoordnumbermap (0) $site[4])))
+      
+      (build <VPN Site>
+      (
+         "$site[2]"
+         (build <VPN Coordinated Number Map>
+         (
+            "$map[1]"
+            "VPN Coordinated"
+            "$map[2]"
+         ))
+         "$site[3]"
+         "$customer"  
+      ))
+   ))
+   
+   (foreach $fac (fetch vpnfacility)
+   (
+      (define $customer (1st (select vpncustomer (0) $fac[1])))
+      (define $site     (1st (select vpnsite     (0) $fac[2])))
+      
+      (build <VPN Facility>
+      (
+         "$fac[0]"
+         "$customer"
+         "$site"
+      ))
+   ))
+   
+   (foreach $ug (fetch vpnusergroup)
+   (
+      (define $customer (1st (select vpncustomer (0) $ug[2])))
+      (define $profile  (1st (select vpnprofile  (0) $ug[3])))
+
+      (build <VPN User Group>
+      (
+         "$ug[1]"
+         "$customer"
+         (build <VPN Profile>
+         (
+            "$profile[1]"
+            "$profile[3]"
+            null
+            $profile[2]
+         ))
+      ))
+   ))
+   
+   (foreach $usr (fetch vpnuser)
+   (
+      (define $custrow  (select vpncustomer 0 2 vpnusergroup 0 3 vpnuser))
+      (define $site     (1st (select vpnsite     (0) $usr[1])))
+      (define $customer (1st (select vpncustomer (0) $site[1])))
+      (define $profile  (1st (select vpnprofile  (0) $usr[4])))
+      
+      (build <VPN User>
+      (
+         "$usr[2]"
+         "$usr[0]"
+         "$customer"
+         null
+         "$site"
+         "$profile[3]"
+      ))
+   ))
+   
+)

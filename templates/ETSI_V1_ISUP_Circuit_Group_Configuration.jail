@@ -1,0 +1,25 @@
+(app "ISUP Circuit Group Configuration" add -
+
+   
+   (foreach $row (fetch etsiv1circuitgroup)
+   (   
+      (context $row[1] $row[2])
+      (define  $cg (1st (select isupcircuitgroup (0) $row[0])))
+      (build <ISUP Circuit Group Configuration>
+      (
+         (build <ETSI ISUP CircuitGroup Data>
+         (
+            "$row[0]"
+            "ISUP.ETSI.V1"
+            (build <RouteSet DB Data>
+            (
+               "$cg[1]"
+            ))
+            (build <Timer Profile DB Data>
+            (
+               $timer
+            ))
+         ))
+      ))
+   ))
+)

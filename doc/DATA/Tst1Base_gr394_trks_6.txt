@@ -1,0 +1,3447 @@
+<!======================================================================>
+<! Tst1Base_gr394_trks_5.txt - ANSI ISUP (GR-394) Trunk Datafill 
+<!   
+<! Author:  Christine Torres (hern) 
+<! Release: CS3K 3.0 (Mgc 2.0/2.1)
+<! Lab:     TST1                   
+<!======================================================================>
+<! Date         | Update Author         | Reason Comments    
+<!======================================================================>
+<! 19 Feb 01    | hern                  | creation          
+<! 16 Apr 01    | taharms               | updated Comments, etc. 
+<! 29 Apr 01    | taharms               | updated ISUP Trunk Group Configuration
+<! 10 May 01	| hern			| updated ISUP Circuit Configuration
+<! 25 May 01	| taharms   		| updated ME names to less than 8 chars
+<! 25 May 01	| hern			| added new SIM trunks
+<! 30 May 01	| taharms   		| updated ME names to less than 6 chars
+<! 30 May 01	| taharms		| updated site/mgc North/Dallas datafill
+<! 04 Jun 01	| hern			| removed reference to trunk CVXISUP735
+<!======================================================================>
+    
+<!======================================================================>
+<!
+<! Application Name: ISUP Circuit Group Configuration
+<!
+<! 1. "ISUP Circuit Group Name"				
+<! 2. "Protocol"						
+<! 3. "Routeset" [from SS7 Routeset]				
+<! 4. "Timer Profile"						
+<!		[from Timer Profile Configuration]/Default	
+<!								
+<!======================================================================>
+
+<!====================================>
+<! Site South MGC Austin
+<!====================================>
+
+@APP "ISUP Circuit Group Configuration"
+@OP add
+@CTX "South", "Aus"
+
+{ <ISUP Circuit Group Configuration>
+  { <GR394 Circuit Group Data>
+    "TTF_AUS_CG"
+    "ANSI ISUP"
+    { <RouteSet DB Data> "TTF_AUS_RS" }
+    { <Timer Profile DB Data> "ANSI_ISUP_timer_prof" }
+  }
+}
+
+<!====================================>
+<! Site South MGC Houston
+<!====================================>
+
+@APP "ISUP Circuit Group Configuration"
+@OP add
+@CTX "South", "Hou"
+
+{ <ISUP Circuit Group Configuration>
+  { <GR394 Circuit Group Data>
+    "TTF_HOU_CG"
+    "ANSI ISUP"
+    { <RouteSet DB Data> "TTF_HOU_RS" }
+    { <Timer Profile DB Data> "ANSI_ISUP_timer_prof" }
+  }
+}
+
+<!====================================>
+<! Site North MGC Dallas
+<!====================================>
+
+@APP "ISUP Circuit Group Configuration"
+@OP add
+@CTX "North", "Dal"
+
+{ <ISUP Circuit Group Configuration>
+  { <GR394 Circuit Group Data>
+    "TTF_DAL_CG"
+    "ANSI ISUP"
+    { <RouteSet DB Data> "TTF_DAL_RS" }
+    { <Timer Profile DB Data> "ANSI_ISUP_timer_prof" }
+  }
+}
+
+
+<!======================================================================>
+<!
+<! Application Name: ISUP Trunk Group Configuration
+<!
+<! Access Transport					 
+<! Bearer Capability List:				
+<!	<Number of defined bearer capabilities		
+<!	"Speech|64kbps UDI|3.1 kHz Audio"		
+<! Calling Party Number				
+<! Carrier ID					
+<! Charge Number And Originating Line Info		
+<! "Circuit Group" 					
+<!		[from ISUP Circuit Group Configuration]	
+<! Confusion Message						
+<! "Default JIP"					
+<! "Dial Plan" [from Dial Plan Data]			
+<! "Direction DB Data" 				
+<!	(TWO WAY|OUTGOING|INCOMING)			
+<! Echo Suppress					
+<! Generic address					
+<! Generic Name					
+<! Hop Counter						
+<! Jurisdiction Information - default JIP and the SIGPTDNO(signal ported number) bool			
+<! Orig Called Number					
+<! "Preferred Language" (default english)		
+<! Redirect Capable					
+<! Redirect Counter					 
+<! Redirect Info					
+<! Redirect Number					
+<! Satellite						
+<! "Selection Policy DB Data"				
+<!	(ASEQ|DESQ|MIDL|LIDL|INVALID)			
+<! Signal Ported Number				
+<! "Trunkgroup Name"					
+<!							
+<!======================================================================>
+
+<!====================================>
+<! Site South MGC Austin
+<!====================================>
+
+@APP "ISUP Trunk Group Configuration"
+@OP add
+@CTX "South", "Aus"
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_CG"
+    false
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "ASEQ" }
+    "CVXISUP720"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXISUP722"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXISUP724"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_CG"
+    false
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXISUP726"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXISUP728"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXISUP730"    
+  }
+}   
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "DSEQ" }
+    "CVXISUP732"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP520"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP522"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP524"    
+  }
+}
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP526"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP528"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_AUS_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP530"    
+  }
+}    
+
+<!====================================>
+<! Site South MGC Houston
+<!====================================>
+
+@APP "ISUP Trunk Group Configuration"
+@OP add
+@CTX "South", "Hou"
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_HOU_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "CVXISUP721"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_HOU_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "LIDL" }
+    "CVXISUP723"    
+  }
+}  
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_HOU_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "LIDL" }
+    "CVXISUP725"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_HOU_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "LIDL" }
+    "CVXISUP727"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_HOU_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "LIDL" }
+    "CVXISUP729"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_HOU_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "CVXISUP731"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_HOU_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "CVXISUP733"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_HOU_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP521"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_HOU_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP523"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_HOU_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP525"    
+  }
+}
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_HOU_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP527"    
+  }
+}
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_HOU_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP529"    
+  }
+} 
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_HOU_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP531"    
+  }
+}   
+
+<!====================================>
+<! Site North MGC Dallas
+<!====================================>
+
+@APP "ISUP Trunk Group Configuration"
+@OP add
+@CTX "North", "Dal"
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_DAL_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP550"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_DAL_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP552"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_DAL_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP554"    
+  }
+}    
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_DAL_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP556"    
+  }
+}   
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_DAL_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP558"    
+  }
+}  
+
+{ <ISUP Trunk Group Configuration>
+  { <GR394 Trunk Group Data>
+    { <Bearer Capability List>
+      [ <4>
+        { <Bearer Capability> "Speech" }
+        { <Bearer Capability> "64kbps UDI" }
+        { <Bearer Capability> "64kbps RDI" }
+        { <Bearer Capability> "3.1kHz Audio" }
+      ]
+    }
+    "TTF_DAL_CG"
+    true
+    { <Dial Plan DB Data> "ANSI_ISUP_dp" }
+    { <Direction DB Data> "TWO_WAY" }
+    true    
+    true    
+    { <LNP Info>
+      "123456"
+      false
+    }
+    { <Pass Thru Parameters>
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+      true
+    }
+    { <Preferred Language DB Data> "E-English" }
+    true    
+    { <Selection Policy DB Data> "MIDL" }
+    "SIMISUP560"    
+  }
+}    
+
+
+<!======================================================================>
+<!
+<! Application Name: ISUP Circuit Configuration		
+<!    							
+<! 1. CIC Number					
+<! 2. Circuit Group 					
+<!		[from ISUP Circuit Group Configuration]	
+<! 3. Endpoint						
+<! 4. Trunk Group Name					
+<! 5. Trunk Member	 				
+<!							
+<!======================================================================>
+
+<!====================================>
+<! Site South MGC Austin CVXISUP720
+<!====================================>
+
+@APP "ISUP Circuit Configuration"
+@OP add
+@CTX "South", "Aus"
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    25
+    { <Signaling Group DB Data> "TTF_AUS_CG"  }
+    "AUS_CVX1.DS3_1.3.1"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    1
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    26
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.2"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    2
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    27
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.3"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    3
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    28
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.4"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    4
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    29
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.5"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    5
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    30
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.6"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    6
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+   31
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.7"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    7
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    32
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.8"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    8
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    33
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.9"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    9
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    34
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.10"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    10
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    35
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.11"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    11
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    36
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.12"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    12
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    37
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.13"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    13
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    38
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.14"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    14
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    39
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.15"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    15
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    40
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.16"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    16
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    41
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.17"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    17
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    42
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.18"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    18
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    43
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.19"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    19
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    44
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.20"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    20
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    45
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.21"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    21
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    46
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.22"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    22
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    47
+    { <Signaling Group DB Data>
+      "TTF_AUS_CG"
+    }
+    "AUS_CVX1.DS3_1.3.23"
+    { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+    23
+  }
+}
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data>
+     48
+     { <Signaling Group DB Data>
+       "TTF_AUS_CG"
+     }
+     "AUS_CVX1.DS3_1.3.24"
+     { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+     24
+   }
+}
+
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      1
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.1"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      25
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      2
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.2"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      26
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      3
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.3"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      27
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      4
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.4"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      28
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      5
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.5"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      29
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      6
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.6"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      30
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+     7
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.7"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      31
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      8
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.8"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      32
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      9
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.9"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      33
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      10
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.10"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      34
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      11
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.11"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      35
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      12
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.12"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      36
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      13
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.13"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      37
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      14
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.14"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      38
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      15
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.15"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      39
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      16
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.16"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      40
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      17
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.17"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      41
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      18
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.18"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      42
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      19
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.19"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      43
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      20
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.20"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      44
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      21
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.21"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      45
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      22
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.22"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      46
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      23
+      { <Signaling Group DB Data>
+        "TTF_AUS_CG"
+      }
+      "AUS_CVX1.DS3_1.5.23"
+      { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+      47
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       24
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_CVX1.DS3_1.5.24"
+       { <Trunk Group DB Data> "CVXISUP720@Aus.South"}
+       48
+     }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXISUP722
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       49
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_CVX1.DS3_1.4.1"
+       { <Trunk Group DB Data> "CVXISUP722@Aus.South"}
+       1
+     }
+}
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       50
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_CVX1.DS3_1.4.2"
+       { <Trunk Group DB Data> "CVXISUP722@Aus.South"}
+       2
+     }
+}
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       51
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_CVX1.DS3_1.4.3"
+       { <Trunk Group DB Data> "CVXISUP722@Aus.South"}
+       3
+     }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXISUP724
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       52
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_CVX1.DS3_1.4.4"
+       { <Trunk Group DB Data> "CVXISUP724@Aus.South"}
+       1
+     }
+}
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       53
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_CVX1.DS3_1.4.5"
+       { <Trunk Group DB Data> "CVXISUP724@Aus.South"}
+       2
+     }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXISUP726
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       54
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_CVX1.DS3_1.4.6"
+       { <Trunk Group DB Data> "CVXISUP726@Aus.South"}
+       1
+     }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXISUP728
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       55
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_CVX1.DS3_1.4.7"
+       { <Trunk Group DB Data> "CVXISUP728@Aus.South"}
+       1
+     }
+}
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       56
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_CVX1.DS3_1.4.8"
+       { <Trunk Group DB Data> "CVXISUP728@Aus.South"}
+       2
+     }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP520 (1)
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       57
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_MGSIM.DS3_1.1.1"
+       { <Trunk Group DB Data> "SIMISUP520@Aus.South"}
+       1
+     }
+}
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       58
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_MGSIM.DS3_1.1.2"
+       { <Trunk Group DB Data> "SIMISUP520@Aus.South"}
+       2
+     }
+}
+
+
+<!====================================>
+<! Site South MGC Austin CVXISUP730
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       59
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_CVX1.DS3_1.4.9"
+       { <Trunk Group DB Data> "CVXISUP730@Aus.South"}
+       1
+     }
+}
+
+<!====================================>
+<! Site South MGC Austin CVXISUP732
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       60
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_CVX1.DS3_1.4.10"
+       { <Trunk Group DB Data> "CVXISUP732@Aus.South"}
+       1
+     }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP522
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       61
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_MGSIM.DS3_1.1.3"
+       { <Trunk Group DB Data> "SIMISUP522@Aus.South"}
+       1
+     }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP524
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       62
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_MGSIM.DS3_1.1.4"
+       { <Trunk Group DB Data> "SIMISUP524@Aus.South"}
+       1
+     }
+}  
+
+<!====================================>
+<! Site South MGC Austin SIMISUP520 (2)
+<!====================================>
+
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        63
+        { <Signaling Group DB Data>
+          "TTF_AUS_CG"
+        }
+        "AUS_MGSIM.DS3_1.1.5"
+        { <Trunk Group DB Data> "SIMISUP520@Aus.South"}
+        3
+      }
+ }
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        64
+        { <Signaling Group DB Data>
+          "TTF_AUS_CG"
+        }
+        "AUS_MGSIM.DS3_1.1.6"
+        { <Trunk Group DB Data> "SIMISUP520@Aus.South"}
+        4
+      }
+}
+
+
+
+<!====================================>
+<! Site South MGC Austin SIMISUP526
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       65
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_MGSIM.DS3_1.1.7"
+       { <Trunk Group DB Data> "SIMISUP526@Aus.South"}
+       1
+     }
+}
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       66
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_MGSIM.DS3_1.1.8"
+       { <Trunk Group DB Data> "SIMISUP526@Aus.South"}
+       2
+     }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP528
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       67
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_MGSIM.DS3_1.1.9"
+       { <Trunk Group DB Data> "SIMISUP528@Aus.South"}
+       1
+     }
+}
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       68
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_MGSIM.DS3_1.1.10"
+       { <Trunk Group DB Data> "SIMISUP528@Aus.South"}
+       2
+     }
+}
+
+<!====================================>
+<! Site South MGC Austin SIMISUP530
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       69
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_MGSIM.DS3_1.1.11"
+       { <Trunk Group DB Data> "SIMISUP530@Aus.South"}
+       1
+     }
+}
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       70
+       { <Signaling Group DB Data>
+         "TTF_AUS_CG"
+       }
+       "AUS_MGSIM.DS3_1.1.12"
+       { <Trunk Group DB Data> "SIMISUP530@Aus.South"}
+       2
+     }
+}
+
+
+<!====================================>
+<! Site South MGC Houstn CVXISUP721
+<!====================================>
+
+@APP "ISUP Circuit Configuration"
+@OP add
+@CTX "South", "Hou"
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    25
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.1"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    1
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    26
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.2"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    2
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    27
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.3"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    3
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    28
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.4"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    4
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    29
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.5"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    5
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    30
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.6"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    6
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+   31
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.7"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    7
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    32
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.8"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    8
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    33
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.9"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    9
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    34
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.10"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    10
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    35
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.11"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    11
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    36
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.12"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    12
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    37
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.13"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    13
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    38
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.14"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    14
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    39
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.15"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    15
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    40
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.16"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    16
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    41
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.17"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    17
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    42
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.18"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    18
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    43
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.19"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    19
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    44
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.20"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    20
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    45
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.21"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    21
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    46
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.22"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    22
+  }
+}
+
+{ <ISUP Circuit Configuration>
+  { <GR394 Circuit Data>
+    47
+    { <Signaling Group DB Data>
+      "TTF_HOU_CG"
+    }
+    "HOU_CVX2.DS3_1.3.23"
+    { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+    23
+  }
+}
+
+{ <ISUP Circuit Configuration>
+   { <GR394 Circuit Data>
+     48
+     { <Signaling Group DB Data>
+       "TTF_HOU_CG"
+     }
+     "HOU_CVX2.DS3_1.3.24"
+     { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+     24
+   }
+}
+
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      1
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.1"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      25
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      2
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.2"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      26
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      3
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.3"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      27
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      4
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.4"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      28
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      5
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.5"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      29
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      6
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.6"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      30
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+     7
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.7"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      31
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      8
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.8"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      32
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      9
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.9"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      33
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      10
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.10"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      34
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      11
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.11"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      35
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      12
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.12"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      36
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      13
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.13"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      37
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      14
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.14"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      38
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      15
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.15"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      39
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      16
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.16"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      40
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      17
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.17"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      41
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      18
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.18"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      42
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      19
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.19"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      43
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      20
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.20"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      44
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      21
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.21"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      45
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      22
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.22"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      46
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+    { <GR394 Circuit Data>
+      23
+      { <Signaling Group DB Data>
+        "TTF_HOU_CG"
+      }
+      "HOU_CVX2.DS3_1.5.23"
+      { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+      47
+    }
+  }
+  
+  { <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       24
+       { <Signaling Group DB Data>
+         "TTF_HOU_CG"
+       }
+       "HOU_CVX2.DS3_1.5.24"
+       { <Trunk Group DB Data> "CVXISUP721@Hou.South"}
+       48
+     }
+}
+
+
+<!====================================>
+<! Site South MGC Houstn CVXISUP723
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       49
+       { <Signaling Group DB Data>
+         "TTF_HOU_CG"
+       }
+       "HOU_CVX2.DS3_1.4.1"
+       { <Trunk Group DB Data> "CVXISUP723@Hou.South"}
+       1
+     }
+}
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       50
+       { <Signaling Group DB Data>
+         "TTF_HOU_CG"
+       }
+       "HOU_CVX2.DS3_1.4.2"
+       { <Trunk Group DB Data> "CVXISUP723@Hou.South"}
+       2
+     }
+}
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       51
+       { <Signaling Group DB Data>
+         "TTF_HOU_CG"
+       }
+       "HOU_CVX2.DS3_1.4.3"
+       { <Trunk Group DB Data> "CVXISUP723@Hou.South"}
+       3
+     }
+}
+
+<!====================================>
+<! Site South MGC Houstn CVXISUP725
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       52
+       { <Signaling Group DB Data>
+         "TTF_HOU_CG"
+       }
+       "HOU_CVX2.DS3_1.4.4"
+       { <Trunk Group DB Data> "CVXISUP725@Hou.South"}
+       1
+     }
+}
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       53
+       { <Signaling Group DB Data>
+         "TTF_HOU_CG"
+       }
+       "HOU_CVX2.DS3_1.4.5"
+       { <Trunk Group DB Data> "CVXISUP725@Hou.South"}
+       2
+     }
+}
+
+<!====================================>
+<! Site South MGC Houstn CVXISUP727
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       54
+       { <Signaling Group DB Data>
+         "TTF_HOU_CG"
+       }
+       "HOU_CVX2.DS3_1.4.6"
+       { <Trunk Group DB Data> "CVXISUP727@Hou.South"}
+       1
+     }
+}
+
+<!====================================>
+<! Site South MGC Houstn CVXISUP729
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       55
+       { <Signaling Group DB Data>
+         "TTF_HOU_CG"
+       }
+       "HOU_CVX2.DS3_1.4.7"
+       { <Trunk Group DB Data> "CVXISUP729@Hou.South"}
+       1
+     }
+}
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       56
+       { <Signaling Group DB Data>
+         "TTF_HOU_CG"
+       }
+       "HOU_CVX2.DS3_1.4.8"
+       { <Trunk Group DB Data> "CVXISUP729@Hou.South"}
+       2
+     }
+}
+
+<!====================================>
+<! Site South MGC Houstn SIMISUP521 (1)
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       57
+       { <Signaling Group DB Data>
+         "TTF_HOU_CG"
+       }
+       "HOU_MGSIM.DS3_1.1.1"
+       { <Trunk Group DB Data> "SIMISUP521@Hou.South"}
+       1
+     }
+}
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       58
+       { <Signaling Group DB Data>
+         "TTF_HOU_CG"
+       }
+       "HOU_MGSIM.DS3_1.1.2"
+       { <Trunk Group DB Data> "SIMISUP521@Hou.South"}
+       2
+     }
+}
+
+<!====================================>
+<! Site South MGC Houstn CVXISUP731
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       59
+       { <Signaling Group DB Data>
+         "TTF_HOU_CG"
+       }
+       "HOU_CVX2.DS3_1.4.9"
+       { <Trunk Group DB Data> "CVXISUP731@Hou.South"}
+       1
+     }
+}
+
+<!====================================>
+<! Site South MGC Houstn CVXISUP733
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       60
+       { <Signaling Group DB Data>
+         "TTF_HOU_CG"
+       }
+       "HOU_CVX2.DS3_1.4.10"
+       { <Trunk Group DB Data> "CVXISUP733@Hou.South"}
+       1
+     }
+}
+
+<!====================================>
+<! Site South MGC Houstn SIMISUP523
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       61
+       { <Signaling Group DB Data>
+         "TTF_HOU_CG"
+       }
+       "HOU_MGSIM.DS3_1.1.3"
+       { <Trunk Group DB Data> "SIMISUP523@Hou.South"}
+       1
+     }
+}
+
+<!====================================>
+<! Site South MGC Houstn SIMISUP525
+<!====================================>
+
+{ <ISUP Circuit Configuration>
+     { <GR394 Circuit Data>
+       62						   
+       { <Signaling Group DB Data>
+         "TTF_HOU_CG"
+       }
+       "HOU_MGSIM.DS3_1.1.4"
+       { <Trunk Group DB Data> "SIMISUP525@Hou.South"}
+       1
+     }
+}
+
+
+<!====================================>
+ <! Site South MGC Houstn SIMISUP521 (2)
+ <!====================================>
+ 
+  { <ISUP Circuit Configuration>
+       { <GR394 Circuit Data>
+         63
+         { <Signaling Group DB Data>
+           "TTF_HOU_CG"
+         }
+         "HOU_MGSIM.DS3_1.1.5"
+         { <Trunk Group DB Data> "SIMISUP521@Hou.South"}
+         3
+       }
+  }
+  
+  { <ISUP Circuit Configuration>
+       { <GR394 Circuit Data>
+         64
+         { <Signaling Group DB Data>
+           "TTF_HOU_CG"
+         }
+         "HOU_MGSIM.DS3_1.1.6"
+         { <Trunk Group DB Data> "SIMISUP521@Hou.South"}
+         4
+       }
+ }
+ 
+ 
+ 
+ <!====================================>
+ <! Site South MGC Houstn SIMISUP527
+ <!====================================>
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        65
+        { <Signaling Group DB Data>
+          "TTF_HOU_CG"
+        }
+        "HOU_MGSIM.DS3_1.1.7"
+        { <Trunk Group DB Data> "SIMISUP527@Hou.South"}
+        1
+      }
+ }
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        66
+        { <Signaling Group DB Data>
+          "TTF_HOU_CG"
+        }
+        "HOU_MGSIM.DS3_1.1.8"
+        { <Trunk Group DB Data> "SIMISUP527@Hou.South"}
+        2
+      }
+ }
+ 
+ <!====================================>
+ <! Site South MGC Houstn SIMISUP529
+ <!====================================>
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        67
+        { <Signaling Group DB Data>
+          "TTF_HOU_CG"
+        }
+        "HOU_MGSIM.DS3_1.1.9"
+        { <Trunk Group DB Data> "SIMISUP529@Hou.South"}
+        1
+      }
+ }
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        68
+        { <Signaling Group DB Data>
+          "TTF_HOU_CG"
+        }
+        "HOU_MGSIM.DS3_1.1.10"
+        { <Trunk Group DB Data> "SIMISUP529@Hou.South"}
+        2
+      }
+ }
+ 
+ <!====================================>
+ <! Site South MGC Houstn SIMISUP531
+ <!====================================>
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        69
+        { <Signaling Group DB Data>
+          "TTF_HOU_CG"
+        }
+        "HOU_MGSIM.DS3_1.1.11"
+        { <Trunk Group DB Data> "SIMISUP531@Hou.South"}
+        1
+      }
+ }
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        70
+        { <Signaling Group DB Data>
+          "TTF_HOU_CG"
+        }
+        "HOU_MGSIM.DS3_1.1.12"
+        { <Trunk Group DB Data> "SIMISUP531@Hou.South"}
+        2
+      }
+ }
+ 
+ 
+ @APP "ISUP Circuit Configuration"
+ @OP add
+ @CTX "North", "Dal"
+ 
+ <!====================================>
+ <! Site North MGC Dallas SIMISUP550
+ <!====================================>
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        1
+        { <Signaling Group DB Data>
+          "TTF_DAL_CG"
+        }
+        "DAL_MGSIM.DS3_1.1.1"
+        { <Trunk Group DB Data> "SIMISUP550@Dal.North"}
+        1
+      }
+ }
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        2
+        { <Signaling Group DB Data>
+          "TTF_DAL_CG"
+        }
+        "DAL_MGSIM.DS3_1.1.2"
+        { <Trunk Group DB Data> "SIMISUP550@Dal.North"}
+        2
+      }
+ }
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        3
+        { <Signaling Group DB Data>
+          "TTF_DAL_CG"
+        }
+        "DAL_MGSIM.DS3_1.1.3"
+        { <Trunk Group DB Data> "SIMISUP550@Dal.North"}
+        3
+      }
+ }
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        4
+        { <Signaling Group DB Data>
+          "TTF_DAL_CG"
+        }
+        "DAL_MGSIM.DS3_1.1.4"
+        { <Trunk Group DB Data> "SIMISUP550@Dal.North"}
+        4
+      }
+ }
+ 
+ <!====================================>
+ <! Site North MGC Dallas SIMISUP552
+ <!====================================>
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        5
+        { <Signaling Group DB Data>
+          "TTF_DAL_CG"
+        }
+        "DAL_MGSIM.DS3_1.1.5"
+        { <Trunk Group DB Data> "SIMISUP552@Dal.North"}
+        1
+      }
+ }
+ 
+ <!====================================>
+ <! Site North MGC Dallas SIMISUP554
+ <!====================================>
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        6
+        { <Signaling Group DB Data>
+          "TTF_DAL_CG"
+        }
+        "DAL_MGSIM.DS3_1.1.6"
+        { <Trunk Group DB Data> "SIMISUP554@Dal.North"}
+        1
+      }
+ }
+ 
+ <!====================================>
+ <! Site North MGC Dallas SIMISUP556
+ <!====================================>
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        7
+        { <Signaling Group DB Data>
+          "TTF_DAL_CG"
+        }
+        "DAL_MGSIM.DS3_1.1.7"
+        { <Trunk Group DB Data> "SIMISUP556@Dal.North"}
+        1
+      }
+ }
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        8
+        { <Signaling Group DB Data>
+          "TTF_DAL_CG"
+        }
+        "DAL_MGSIM.DS3_1.1.8"
+        { <Trunk Group DB Data> "SIMISUP556@Dal.North"}
+        2
+      }
+ }
+ 
+ <!====================================>
+ <! Site North MGC Dallas SIMISUP558
+ <!====================================>
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        9
+        { <Signaling Group DB Data>
+          "TTF_DAL_CG"
+        }
+        "DAL_MGSIM.DS3_1.1.9"
+        { <Trunk Group DB Data> "SIMISUP558@Dal.North"}
+        1
+      }
+ }
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        10
+        { <Signaling Group DB Data>
+          "TTF_DAL_CG"
+        }
+        "DAL_MGSIM.DS3_1.1.10"
+        { <Trunk Group DB Data> "SIMISUP558@Dal.North"}
+        2
+      }
+ }
+ 
+ <!====================================>
+ <! Site North MGC Dallas SIMISUP560
+ <!====================================>
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        11
+        { <Signaling Group DB Data>
+          "TTF_DAL_CG"
+        }
+        "DAL_MGSIM.DS3_1.1.11"
+        { <Trunk Group DB Data> "SIMISUP560@Dal.North"}
+        1
+      }
+ }
+ 
+ { <ISUP Circuit Configuration>
+      { <GR394 Circuit Data>
+        12
+        { <Signaling Group DB Data>
+          "TTF_DAL_CG"
+        }
+        "DAL_MGSIM.DS3_1.1.12"
+        { <Trunk Group DB Data> "SIMISUP560@Dal.North"}
+        2
+      }
+}

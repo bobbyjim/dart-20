@@ -1,0 +1,35 @@
+(app "Call Type Configuration" add null,null
+(join \
+
+   (apply util_criteriaList.jail)
+   (apply util_routingaction.jail)
+   (apply util_starsaction.jail)
+
+   (foreach $row (fetch calltype)
+   (
+      (build <Call Type Configuration>
+      (
+         "$row[0]"
+         (apply criterialist ($row[1] $row[0]))
+
+         (if (equals $row[2] STARS)
+
+            (build <STaRS Policy>
+            (
+               (build <Call Type Name>( "$row[1]" ))
+               (apply routingaction ($row[1]))
+               (apply starsaction ($row[1]))
+            ))
+
+            (build <Treatment Policy>
+            (
+               (build <Call Type Name>( "$row[1]" ))
+               (q (2nd (1st (select treatmentpolicy (0) $row[1]))))
+            ))
+         )
+         "$row[1]"
+         "$row[2]"
+         null
+      ))
+   ))
+))

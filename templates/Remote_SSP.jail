@@ -1,0 +1,12 @@
+(app "Remote SSP" add null,null
+
+   (foreach $rssp (fetch remotessp)
+   (
+      (build <Remote SSP> 
+      ( 
+         (qjoin \ $rssp[0] _RSSP)
+         (build <SS7 Network ID Name> ($NIDname) )
+         (q(convertPointCode $rssp[2] (fetch <SS7 Network ID Variant> 0 0)))
+      ))
+   ))
+)

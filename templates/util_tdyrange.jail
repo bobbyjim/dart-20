@@ -1,0 +1,57 @@
+(foreach $row (fetch tdyrange)
+(
+   (define $i (dec(index $row 0)))
+   (define $customer (q(2nd (index $darttr $i))))
+   (define $desc (index $tr $i))
+
+   (define $begindate (splitdate (index $row 1)))
+   (define $enddate   (splitdate (index $row 4)))
+
+   (define $type (index (index $darttr $i) 2))
+   
+   (define $body
+   (
+      (index $row 7)
+      (q(fetch timerange $i 3))
+   
+      (build <Day>    (index $enddate 0))
+      (build <Hour>   (div (index $row 5) 60))
+      (build <Minute> (mod (index $row 5) 60))
+      (build <Month>  (dec (index $enddate 1)))
+      (build <Year>   (index $row 6))
+      
+      (build <Day>    (index $begindate 0))
+      (build <Hour>   (div (index $row 2) 60))
+      (build <Minute> (mod (index $row 2) 60))
+      (build <Month>  (dec (index $begindate 1)))
+      (build <Year>   (index $row 3))
+            
+      (build <Time Range Name>
+      (
+         0
+         (q(fetch timerange $i 1))               
+      ))
+      "TDYRange"
+      (q(fetch timerange $i 2))
+   ))   
+
+   (if (equals $type standard)
+       (app "Time Range Configuration" add null,null
+       
+          (build <Time Range Configuration>
+          (
+             (build <Service Provider Profile Name>( $customer ))
+             (build <TDY Range> $body )
+          ))   
+       )
+       
+       (app "NTS Custom Time Range Configuration" add null,null
+       
+          (build <NTS Custom Time Range Configuration>
+          (
+             (build <NTS Customer Name>( $customer ))
+             (build <TDY Range> $body )
+          ))
+       )
+   )
+))

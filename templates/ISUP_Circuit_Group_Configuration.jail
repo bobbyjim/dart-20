@@ -1,0 +1,24 @@
+(app "ISUP Circuit Group Configuration" add -
+
+   
+   (foreach $row (fetch isupcircuitgroup)
+   (   
+      (context $row[2] $row[3])
+      (build <ISUP Circuit Group Configuration>
+      (
+         (build <GR394 Circuit Group Data>
+         (
+            "$row[0]"
+            "ISUP.ANSI.GR394"
+            (build <RouteSet DB Data>
+            (
+               "$row[1]"
+            ))
+            (build <Timer Profile DB Data>
+            (
+               $timer
+            ))
+         ))
+      ))
+   ))
+)

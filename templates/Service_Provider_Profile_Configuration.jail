@@ -1,0 +1,27 @@
+(app "Service Provider Profile Configuration" add null,null
+
+   (foreach $i (select dart-spp-table (7) $Country)
+   (
+       (define $name "$i[0]")
+
+       (build <Service Provider Profile Configuration>
+       (
+         false
+         $i[2]
+         "$i[5]"
+         (if (equals $i[1] 1) true false)
+         (build <Country Name> 
+         (
+            "$i[7]"
+         ))
+         (build <User Profile Name>
+         (
+            $name
+         ))
+         (build <Service Provider Profile Name>
+         (
+            $name
+         ))
+       ))
+   ))
+)

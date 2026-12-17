@@ -1,0 +1,20 @@
+(app "International E164 Routing Configuration" add null,null
+
+   (foreach $list (fetch intle164routing)
+   (
+      (build <International E164 Routing Configuration>
+      (
+         "$list[1]"
+         (build <Route List Name>
+         (
+            "$list[2]"
+         ))
+         (build <Service Provider Profile Name>
+         (
+            (define $route (1st (select route (0) $list[2])))
+            (define $trunk $route[1])
+            (q (4th (1st (select facilityprofile (0) $trunk))))
+         ))
+      ))
+   ))
+)

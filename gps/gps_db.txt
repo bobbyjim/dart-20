@@ -1,0 +1,1923 @@
+TABLE useradmindata
+1|t|f|4|8|4|8|f|
+TABLE useraccountdata
+administrator|Global Administrator|GPSLAB|t|
+TABLE networklicense
+GPS|b9ycomcubsj3b823r04b9oh5b6hxgfw20w5eb37zibtdu593b9d42o7ful5sb9w76l2tvp68b2tl15oudottb55gsve8bz9cb7ompd1pyz1vb2xlk5cd1dh2b4ywmk9kctmeb3vs5ut90g34a3crufie5ycb6jf3265bflkba4zfq3r69ynb4f84p4cz7qxb9gpg4hixy5p0|
+TABLE snmphost
+\ |162|
+TABLE virtualrouter
+GPSAPRI|47.104.25.8|11004|
+GPSASEC|47.104.25.9|11004|
+GPSBPRI|47.104.25.9|11005|
+GPSBSEC|47.104.25.8|11005|
+TABLE dialplans
+dp1|SimpleANSI|
+TABLE protocol
+1|GR394|Bellcore|1997|
+2|ETSIv1|CCITT|1991|
+3|SpanishV1|Telefonica|1993|
+5|ETSI|PRI|1994|
+6|SPAIN|PRI|1992|
+TABLE localssp
+GPSA|0|3|1640961|
+GPSB|0|3|1640962|
+TABLE remotessp
+TTF_GPS1|0|1651201|
+TTF_GPS2|0|1651202|
+DMS500|0|132104|
+TABLE country
+United States|1|1|
+Spain|34|1|
+TABLE cli
+726xxxxxxx|United States|
+512818xxxx|United States|
+212588xxxx|United States|
+214507xxxx|United States|
+720684000x|United States|
+720684001x|United States|
+720684002x|United States|
+720684003x|United States|
+720684200x|United States|
+720684201x|United States|
+720684300x|United States|
+720684301x|United States|
+303684100x|United States|
+303684200x|United States|
+303684201x|United States|
+303684300x|United States|
+303684301x|United States|
+303685301x|United States|
+970685100x|United States|
+970685101x|United States|
+413685100x|United States|
+413685101x|United States|
+617685100x|United States|
+617685101x|United States|
+617685200x|United States|
+617685201x|United States|
+720820000x|United States|
+720820100x|United States|
+303821000x|United States|
+303821100x|United States|
+9722000xxx|United States|
+972200100x|United States|
+972200101x|United States|
+972200110x|United States|
+972200111x|United States|
+972200120x|United States|
+972200121x|United States|
+972200122x|United States|
+972200200x|United States|
+972200201x|United States|
+972200210x|United States|
+972200211x|United States|
+972200220x|United States|
+972200221x|United States|
+972200222x|United States|
+972200223x|United States|
+972200224x|United States|
+972200230x|United States|
+972200231x|United States|
+972200232x|United States|
+972200233x|United States|
+972200234x|United States|
+972200235x|United States|
+972200236x|United States|
+972200237x|United States|
+972200238x|United States|
+972200239x|United States|
+972200240x|United States|
+972200241x|United States|
+9723000xxx|United States|
+9724000xxx|United States|
+9725000xxx|United States|
+401401xxxx|United States|
+401402xxxx|United States|
+401403xxxx|United States|
+401404xxxx|United States|
+401405xxxx|United States|
+401406xxxx|United States|
+401407xxxx|United States|
+401408xxxx|United States|
+401409xxxx|United States|
+401410xxxx|United States|
+970222000x|United States|
+904262x|United States|
+904272x|United States|
+904271x|United States|
+904771x|United States|
+904772x|United States|
+TABLE serviceprovider
+ATT|
+MCI|
+SPRINT|
+DigiCom|
+XTEL|
+BTTel|
+TABLE dart-spp-table
+ATT-USA|1|15|ATT-USA||288|ATT|United States|
+MCI-USA|0|15|||22|MCI|United States|
+SPRINT-USA|1|4|SPRINT-USA||140|SPRINT|United States|
+BTTel-Spain|1|15|BTTel-Spain||1051|BTTel|Spain|
+TABLE dart-offnetspp-table
+DigiCom-USA||6265|DigiCom|United States|
+XTEL-USA||924|XTEL|United States|
+TABLE errorhandlerconfig
+ATT-USA|Speech|Screening Error|Local Treatment|38|
+ATT-USA|Speech|Translations Error|Route to Destination|39|
+ATT-USA|Speech|Routing Error|Local Treatment|40|
+ATT-USA|Speech|Unsubscribed User Error|Route to Customer Center|41|
+ATT-USA|Speech|Suspended User Error|Route to Customer Center|42|
+ATT-USA|Speech|COS Screening Error|Release with Cause|0|
+ATT-USA|Speech|NTS Error|Route to Customer Center|43|
+ATT-USA|Speech|LNP Routing Error|Default Route|0|
+ATT-USA|Speech|Invalid Operator Access Code|Local Treatment|44|
+ATT-USA|Speech|Unallocated Number|Local Treatment|45|
+ATT-USA|Speech|Unallocated Service Access Code|Local Treatment|46|
+ATT-USA|Speech|Operator Routing Error|Release with Cause|0|
+ATT-USA|Speech|Vacant Operator Route List Error|Local Treatment|47|
+TABLE treatmentcode
+011-US Busy|Busy Tone for US.|
+012-US Fast Busy|Fast Busy Tone for US.|
+013-US Vacant Treatment|Tone for vacant treatment.|
+014-US Announcement Treatment|Tone for annoucement treatment.|
+015-US Rtg Error Treatment|Tone for routing error treatment.|
+016-US NTS Error Treatment|Tone for NTS Error treatment.|
+E001|User Bsy|
+TABLE calltype
+United States|Local Fire Services|STARS|
+United States|Local Police/Emergency|STARS|
+United States|Info/Operator|STARS|
+United States|US SAC - 800|STARS|
+United States|Spain Freephone - 90x|STARS|
+United States|US SAC - 888350 W/LNP|STARS|
+United States|US SAC - 800222 W/LNP|STARS|
+United States|US SAC - 800333 W/LNP|STARS|
+United States|Virtual Private Network|STARS|
+United States|DAL to International|STARS|
+United States|DAL to International DATA|STARS|
+United States|National|STARS|
+United States|National DATA|STARS|
+United States|Call to Previously Ported Nbr|STARS|
+United States|Call to Prev Ported Nbr DATA|STARS|
+United States|IAS to International|STARS|
+United States|IAS to International DATA|STARS|
+United States|IAS to National|STARS|
+United States|IAS to National DATA|STARS|
+United States|Switched Reseller National|STARS|
+United States|Switched Reseller National DATA|Treatment|
+United States|Switched Reseller Intl|STARS|
+United States|Switched Reseller Intl DATA|Treatment|
+United States|DAL to Mobile|STARS|
+United States|IAS to Mobile|STARS|
+TABLE staction
+Local Fire Services|Action1|Origin Dependent Translation|1|1|
+Local Police/Emergency|Action3|Origin Dependent Translation|3|2|
+Local Police/Emergency|Action2|Call Screening|2|3|
+Local Police/Emergency|Action1|CLI Screening|1|4|
+Info/Operator|Action2|Call Screening|2|5|
+Info/Operator|Action1|CLI Screening|1|6|
+US SAC - 800|Action1|NTS|1|0|
+Spain Freephone - 90x|Action3|LNP Check|3|7|
+Spain Freephone - 90x|Action2|NTS|2|0|
+Spain Freephone - 90x|Action1|LNP Check|1|8|
+US SAC - 888350 W/LNP|Action3|LNP Check|3|9|
+US SAC - 888350 W/LNP|Action2|NTS|2|0|
+US SAC - 888350 W/LNP|Action1|LNP Check|1|10|
+US SAC - 800222 W/LNP|Action3|NTS|3|0|
+US SAC - 800222 W/LNP|Action2|Call Screening|2|11|
+US SAC - 800222 W/LNP|Action1|CLI Screening|1|12|
+US SAC - 800333 W/LNP|Action2|NTS|2|0|
+US SAC - 800333 W/LNP|Action1|LNP Check|1|13|
+Virtual Private Network|Action1|VPN Screening and Translations|1|0|
+DAL to International|Action2|Call Screening|2|14|
+DAL to International|Action1|CLI Screening|1|15|
+DAL to International DATA|Action2|Call Screening|2|16|
+DAL to International DATA|Action1|CLI Screening|1|17|
+National|Action3|LNP Check|3|18|
+National|Action2|Call Screening|2|19|
+National|Action1|CLI Screening|1|20|
+National DATA|Action3|LNP Check|3|21|
+National DATA|Action2|Call Screening|2|22|
+National DATA|Action1|CLI Screening|1|23|
+IAS to International|Action2|Call Screening|2|24|
+IAS to International|Action1|CLI Screening|1|25|
+IAS to International DATA|Action2|Call Screening|2|26|
+IAS to International DATA|Action1|CLI Screening|1|27|
+IAS to National|Action3|LNP Check|3|28|
+IAS to National|Action2|Call Screening|2|29|
+IAS to National|Action1|CLI Screening|1|30|
+IAS to National DATA|Action3|LNP Check|3|31|
+IAS to National DATA|Action2|Call Screening|2|32|
+IAS to National DATA|Action1|CLI Screening|1|33|
+IAS to Mobile|Action1|CLI Screening|1|35|
+IAS to Mobile|Action2|Call Screening|2|36|
+TABLE routingaction
+Local Fire Services|E164 Routing|0|
+Local Police/Emergency|E164 Routing|0|
+Info/Operator|Operator Routing|0|
+US SAC - 800|E164 Routing|0|
+Spain Freephone - 90x|E164 Routing|0|
+US SAC - 888350 W/LNP|E164 Routing|0|
+US SAC - 800222 W/LNP|E164 Routing|0|
+US SAC - 800333 W/LNP|E164 Routing|0|
+Virtual Private Network|VPN Routing|0|
+DAL to International|E164 Routing|0|
+DAL to International DATA|E164 Routing|0|
+National|E164 Routing|0|
+National DATA|E164 Routing|0|
+Call to Previously Ported Nbr|E164 Routing|0|
+Call to Prev Ported Nbr DATA|E164 Routing|0|
+IAS to International|E164 Routing|0|
+IAS to International DATA|E164 Routing|0|
+IAS to National|E164 Routing|0|
+IAS to National DATA|E164 Routing|0|
+Switched Reseller National|CSC Routing|0|
+Switched Reseller Intl|CSC Routing|0|
+DAL to Mobile|Direct Routing|34|
+IAS to Mobile|Direct Routing|37|
+TABLE treatmentpolicy
+Switched Reseller National DATA|015-US Rtg Error Treatment|
+Switched Reseller Intl DATA|014-US Announcement Treatment|
+TABLE criterialist
+Local Fire Services CL|United States|Local Fire Services|BM$0020$5E000000|
+Local Police/Emergency CL|United States|Local Police/Emergency|BM$0020$5E000000|
+Info/Operator CL|United States|Info/Operator|BM$0020$5E000000|
+US SAC - 800 CL|United States|US SAC - 800|BM$0020$7E000000|
+Spain Freephone - 90x CL|United States|Spain Freephone - 90x|BM$0020$7E000000|
+US SAC - 888350 W/LNP CL|United States|US SAC - 888350 W/LNP|BM$0020$7E000000|
+US SAC - 800222 W/LNP CL|United States|US SAC - 800222 W/LNP|BM$0020$7E000000|
+US SAC - 800333 W/LNP CL|United States|US SAC - 800333 W/LNP|BM$0020$7E000000|
+Virtual Private Network CL|United States|Virtual Private Network|BM$0020$00000000|
+DAL to International CL|United States|DAL to International|BM$0020$3E000000|
+DAL to International DATA CL|United States|DAL to International DATA|BM$0020$3F000000|
+National CL|United States|National|BM$0020$26000000|
+National DATA CL|United States|National DATA|BM$0020$27000000|
+Call to Previously Ported Nbr CL|United States|Call to Previously Ported Nbr|BM$0020$1E000000|
+Call to Prev Ported Nbr DATA CL|United States|Call to Prev Ported Nbr DATA|BM$0020$1F000000|
+IAS to International CL|United States|IAS to International|BM$0020$3E000000|
+IAS to International DATA CL|United States|IAS to International DATA|BM$0020$3F000000|
+IAS to National CL|United States|IAS to National|BM$0020$3E000000|
+IAS to National DATA CL|United States|IAS to National DATA|BM$0020$3F000000|
+Switched Reseller National CL|United States|Switched Reseller National|BM$0020$3E000000|
+Switched Reseller Natl DATA CL|United States|Switched Reseller National DATA|BM$0020$3F000000|
+Switched Reseller Intl CL|United States|Switched Reseller Intl|BM$0020$3E000000|
+Switched Reseller Intl DATA CL|United States|Switched Reseller Intl DATA|BM$0020$3F000000|
+DAL to Mobile CL|United States|DAL to Mobile|BM$0020$7E000000|
+IAS to Mobile CL|United States|IAS to Mobile|BM$0020$7E000000|
+TABLE criteria
+Local Fire Services CL|Calling Nature Of Address|Unique National Number|
+Local Fire Services CL|Calling Numbering Plan|ISDN Telephony|
+Local Fire Services CL|Dialled Digits|080|
+Local Fire Services CL|Called Nature Of Address|Unique National Number|
+Local Fire Services CL|Called Numbering Plan|ISDN Telephony|
+Local Fire Services CL|Incoming Facility Type|Normal Trunk|
+Local Police/Emergency CL|Calling Nature Of Address|Unique National Number|
+Local Police/Emergency CL|Calling Numbering Plan|ISDN Telephony|
+Local Police/Emergency CL|Dialled Digits|911|
+Local Police/Emergency CL|Called Nature Of Address|Unique National Number|
+Local Police/Emergency CL|Called Numbering Plan|ISDN Telephony|
+Local Police/Emergency CL|Incoming Facility Type|Normal Trunk|
+Info/Operator CL|Calling Nature Of Address|Unique National Number|
+Info/Operator CL|Calling Numbering Plan|ISDN Telephony|
+Info/Operator CL|Dialled Digits|01|
+Info/Operator CL|Called Nature Of Address|Unique National Number|
+Info/Operator CL|Called Numbering Plan|ISDN Telephony|
+Info/Operator CL|Incoming Facility Type|Normal Trunk|
+US SAC - 800 CL|Calling Nature Of Address|Unique National Number|
+US SAC - 800 CL|Calling Numbering Plan|ISDN Telephony|
+US SAC - 800 CL|Dialled Digits|800*|
+US SAC - 800 CL|Called Nature Of Address|Unique National Number|
+US SAC - 800 CL|Called Numbering Plan|ISDN Telephony|
+US SAC - 800 CL|Carrier Selection Code|Absent|
+US SAC - 800 CL|Incoming Facility Type|Normal Trunk|
+Spain Freephone - 90x CL|Calling Nature Of Address|Unique National Number|
+Spain Freephone - 90x CL|Calling Numbering Plan|ISDN Telephony|
+Spain Freephone - 90x CL|Dialled Digits|909*|
+Spain Freephone - 90x CL|Called Nature Of Address|Unique National Number|
+Spain Freephone - 90x CL|Called Numbering Plan|ISDN Telephony|
+Spain Freephone - 90x CL|Carrier Selection Code|Absent|
+Spain Freephone - 90x CL|Incoming Facility Type|Normal Trunk|
+US SAC - 888350 W/LNP CL|Calling Nature Of Address|Unique National Number|
+US SAC - 888350 W/LNP CL|Calling Numbering Plan|ISDN Telephony|
+US SAC - 888350 W/LNP CL|Dialled Digits|888350xxxx|
+US SAC - 888350 W/LNP CL|Called Nature Of Address|Unique National Number|
+US SAC - 888350 W/LNP CL|Called Numbering Plan|ISDN Telephony|
+US SAC - 888350 W/LNP CL|Carrier Selection Code|Served|
+US SAC - 888350 W/LNP CL|Incoming Facility Type|Normal Trunk|
+US SAC - 800222 W/LNP CL|Calling Nature Of Address|Unique National Number|
+US SAC - 800222 W/LNP CL|Calling Numbering Plan|ISDN Telephony|
+US SAC - 800222 W/LNP CL|Dialled Digits|800222XXXX|
+US SAC - 800222 W/LNP CL|Called Nature Of Address|Ported Number (Spain)|
+US SAC - 800222 W/LNP CL|Called Numbering Plan|ISDN Telephony|
+US SAC - 800222 W/LNP CL|Carrier Selection Code|Absent|
+US SAC - 800222 W/LNP CL|Incoming Facility Type|Normal Trunk|
+US SAC - 800333 W/LNP CL|Calling Nature Of Address|Unique National Number|
+US SAC - 800333 W/LNP CL|Calling Numbering Plan|ISDN Telephony|
+US SAC - 800333 W/LNP CL|Dialled Digits|800333*|
+US SAC - 800333 W/LNP CL|Called Nature Of Address|Unique National Number|
+US SAC - 800333 W/LNP CL|Called Numbering Plan|ISDN Telephony|
+US SAC - 800333 W/LNP CL|Carrier Selection Code|Absent|
+US SAC - 800333 W/LNP CL|Incoming Facility Type|Normal Trunk|
+Virtual Private Network CL|Incoming Facility Type|Private Trunk|
+DAL to International CL|Calling Nature Of Address|Unique National Number|
+DAL to International CL|Calling Numbering Plan|ISDN Telephony|
+DAL to International CL|Called Nature Of Address|Unique International Number|
+DAL to International CL|Called Numbering Plan|ISDN Telephony|
+DAL to International CL|Carrier Selection Code|Absent|
+DAL to International CL|Incoming Facility Type|Normal Trunk|
+DAL to International DATA CL|Calling Nature Of Address|Unique National Number|
+DAL to International DATA CL|Calling Numbering Plan|ISDN Telephony|
+DAL to International DATA CL|Called Nature Of Address|Unique International Number|
+DAL to International DATA CL|Called Numbering Plan|ISDN Telephony|
+DAL to International DATA CL|Carrier Selection Code|Absent|
+DAL to International DATA CL|Incoming Facility Type|Normal Trunk|
+DAL to International DATA CL|Bearer Capability|64kbps udi|
+National CL|Called Nature Of Address|Unique National Number|
+National CL|Called Numbering Plan|ISDN Telephony|
+National CL|Carrier Selection Code|Absent|
+National CL|Incoming Facility Type|Normal Trunk|
+National DATA CL|Called Nature Of Address|Unique National Number|
+National DATA CL|Called Numbering Plan|ISDN Telephony|
+National DATA CL|Carrier Selection Code|Absent|
+National DATA CL|Incoming Facility Type|Normal Trunk|
+National DATA CL|Bearer Capability|64kbps udi|
+Call to Previously Ported Nbr CL|Calling Nature Of Address|Unique National Number|
+Call to Previously Ported Nbr CL|Calling Numbering Plan|ISDN Telephony|
+Call to Previously Ported Nbr CL|Called Nature Of Address|Ported Number (Spain)|
+Call to Previously Ported Nbr CL|Called Numbering Plan|ISDN Telephony|
+Call to Previously Ported Nbr CL|Incoming Facility Type|Normal Trunk|
+Call to Prev Ported Nbr DATA CL|Calling Nature Of Address|Unique National Number|
+Call to Prev Ported Nbr DATA CL|Calling Numbering Plan|ISDN Telephony|
+Call to Prev Ported Nbr DATA CL|Called Nature Of Address|Ported Number (Spain)|
+Call to Prev Ported Nbr DATA CL|Called Numbering Plan|ISDN Telephony|
+Call to Prev Ported Nbr DATA CL|Incoming Facility Type|Normal Trunk|
+Call to Prev Ported Nbr DATA CL|Bearer Capability|64kbps udi|
+IAS to International CL|Calling Nature Of Address|Unique National Number|
+IAS to International CL|Calling Numbering Plan|ISDN Telephony|
+IAS to International CL|Called Nature Of Address|Unique International Number|
+IAS to International CL|Called Numbering Plan|ISDN Telephony|
+IAS to International CL|Carrier Selection Code|Served|
+IAS to International CL|Incoming Facility Type|Normal Trunk|
+IAS to International DATA CL|Calling Nature Of Address|Unique National Number|
+IAS to International DATA CL|Calling Numbering Plan|ISDN Telephony|
+IAS to International DATA CL|Called Nature Of Address|Unique International Number|
+IAS to International DATA CL|Called Numbering Plan|ISDN Telephony|
+IAS to International DATA CL|Carrier Selection Code|Served|
+IAS to International DATA CL|Incoming Facility Type|Normal Trunk|
+IAS to International DATA CL|Bearer Capability|64kbps udi|
+IAS to National CL|Calling Nature Of Address|Unique National Number|
+IAS to National CL|Calling Numbering Plan|ISDN Telephony|
+IAS to National CL|Called Nature Of Address|Unique National Number|
+IAS to National CL|Called Numbering Plan|ISDN Telephony|
+IAS to National CL|Carrier Selection Code|Served|
+IAS to National CL|Incoming Facility Type|Normal Trunk|
+IAS to National DATA CL|Calling Nature Of Address|Unique National Number|
+IAS to National DATA CL|Calling Numbering Plan|ISDN Telephony|
+IAS to National DATA CL|Called Nature Of Address|Unique National Number|
+IAS to National DATA CL|Called Numbering Plan|ISDN Telephony|
+IAS to National DATA CL|Carrier Selection Code|Served|
+IAS to National DATA CL|Incoming Facility Type|Normal Trunk|
+IAS to National DATA CL|Bearer Capability|64kbps udi|
+Switched Reseller National CL|Calling Nature Of Address|Unique National Number|
+Switched Reseller National CL|Calling Numbering Plan|ISDN Telephony|
+Switched Reseller National CL|Called Nature Of Address|Unique National Number|
+Switched Reseller National CL|Called Numbering Plan|ISDN Telephony|
+Switched Reseller National CL|Carrier Selection Code|Offnet|
+Switched Reseller National CL|Incoming Facility Type|Normal Trunk|
+Switched Reseller Natl DATA CL|Calling Nature Of Address|Unique National Number|
+Switched Reseller Natl DATA CL|Calling Numbering Plan|ISDN Telephony|
+Switched Reseller Natl DATA CL|Called Nature Of Address|Unique National Number|
+Switched Reseller Natl DATA CL|Called Numbering Plan|ISDN Telephony|
+Switched Reseller Natl DATA CL|Carrier Selection Code|Offnet|
+Switched Reseller Natl DATA CL|Incoming Facility Type|Normal Trunk|
+Switched Reseller Natl DATA CL|Bearer Capability|64kbps udi|
+Switched Reseller Intl CL|Calling Nature Of Address|Unique National Number|
+Switched Reseller Intl CL|Calling Numbering Plan|ISDN Telephony|
+Switched Reseller Intl CL|Called Nature Of Address|Unique International Number|
+Switched Reseller Intl CL|Called Numbering Plan|ISDN Telephony|
+Switched Reseller Intl CL|Carrier Selection Code|Offnet|
+Switched Reseller Intl CL|Incoming Facility Type|Normal Trunk|
+Switched Reseller Intl DATA CL|Calling Nature Of Address|Unique National Number|
+Switched Reseller Intl DATA CL|Calling Numbering Plan|ISDN Telephony|
+Switched Reseller Intl DATA CL|Called Nature Of Address|Unique International Number|
+Switched Reseller Intl DATA CL|Called Numbering Plan|ISDN Telephony|
+Switched Reseller Intl DATA CL|Carrier Selection Code|Offnet|
+Switched Reseller Intl DATA CL|Incoming Facility Type|Normal Trunk|
+Switched Reseller Intl DATA CL|Bearer Capability|64kbps udi|
+DAL to Mobile CL|Calling Nature Of Address|Unique National Number|
+DAL to Mobile CL|Calling Numbering Plan|ISDN Telephony|
+DAL to Mobile CL|Called Nature Of Address|Unique National Number|
+DAL to Mobile CL|Called Numbering Plan|ISDN Telephony|
+DAL to Mobile CL|Carrier Selection Code|Absent|
+DAL to Mobile CL|Incoming Facility Type|Normal Trunk|
+DAL to Mobile CL|Dialled Digits|6*|
+IAS to Mobile CL|Calling Nature Of Address|Unique National Number|
+IAS to Mobile CL|Calling Numbering Plan|ISDN Telephony|
+IAS to Mobile CL|Called Nature Of Address|Unique National Number|
+IAS to Mobile CL|Called Numbering Plan|ISDN Telephony|
+IAS to Mobile CL|Carrier Selection Code|Served|
+IAS to Mobile CL|Incoming Facility Type|Normal Trunk|
+IAS to Mobile CL|Dialled Digits|6*|
+TABLE e164address
+1|1|3037271111|2|1|
+2|1|3037211111|2|1|
+3|1|3037231111|2|1|
+4|1|3037211111|2|1|
+5|1|3037211111|2|1|
+6|1|3037291111|2|1|
+7|1|3037271111|2|1|
+8|1|3037231111|2|1|
+9|1|3037211234|1|1|
+10|1|9703334444|2|1|
+11|1|9701234567|2|1|
+12|1|501|3|1|
+13|44|123456|3|1|
+14|1|9701234567|2|1|
+15|44|123456|3|1|
+16|44|123456|3|1|
+17|44|123456|3|1|
+18|1|9701234567|2|1|
+19|44|123456|3|1|
+20|1|911|2|1|
+21|1|080|2|1|
+22|1|01|2|1|
+23|1|012145071111|2|1|
+24|1|3035211234|2|1|
+25|34|080|2|1|
+TABLE countrysnumlist
+United States|20|
+United States|21|
+United States|22|
+United States|23|
+United States|24|
+Spain|25|
+TABLE timezone
+GMT+0:00|0|London - Greenwich Mean Time|
+GMT+10:00|600|Australia|
+GMT+10:30|630|Australia|
+GMT+11:00|660|Magadan|
+GMT+11:30|690|Norfolk|
+GMT+12:00|720|Fiji|
+GMT+13:00|780|Enderbury|
+GMT+14:00|840|Kiritimati|
+GMT+1:00|60|Madrid - Central European Standard Time|
+GMT+2:00|120|Israel Standard Time, Eastern Europe Standard Time|
+GMT+3:00|180|Africa|
+GMT+3:30|210|Tehran|
+GMT+4:00|240|Baku|
+GMT+4:30|270|Kabul|
+GMT+5:00|300|Karachi|
+GMT+5:30|330|Calcutta|
+GMT+6:00|360|Mawson|
+GMT+6:30|390|Cocos|
+GMT+7:00|420|Saigon|
+GMT+8:00|480|China Standard Time|
+GMT+9:00|540|Japan Standard Time|
+GMT+9:30|570|Darwin|
+GMT-10:00|-600|US Hawaii Standard Time|
+GMT-11:00|-660|Pacific/Niue|
+GMT-1:00|-60|Cape Verde|
+GMT-2:00|-120|US South Georgia|
+GMT-3:00|-180|NewFoundLand Standard Time|
+GMT-3:30|-210|St Johns|
+GMT-4:00|-240|US Atlantic Standard Time|
+GMT-5:00|-300|US Eastern Standard Time|
+GMT-6:00|-360|US Central Standard Time|
+GMT-7:00|-420|US Mountain Standard Time|
+GMT-8:00|-480|US Pacific Standard Time|
+GMT-8:30|-510|Pacific/Pitcairn|
+GMT-9:00|-540|Alaska Standard Time|
+GMT-9:30|-570|Pacific/Marquesas|
+TABLE timerange
+1|STD TOD AM TR|GMT-6:00|Standard TOD AM Time Range (TODRange) for ATT GMT-6:00.|TODRange|
+2|STD TOD PM TR|GMT-6:00|Standard TOD PM Time Range (TODRange) for ATT GMT-6:00.|TODRange|
+3|STD TOD Evening TR|GMT-6:00|Standard TOD Evening Time Range (TODRange) for ATT GMT-6:00.|TODRange|
+4|STD TOD Midnite TR|GMT-6:00|Standard TOD Midnite Time Range (TODRange) for ATT GMT-6:00.|TODRange|
+5|STD TOW MF AM DR=T TR|GMT-6:00|Standard TOW MF AM DR=T Time Range (TOWRange) for ATT GMT-6:00.|TOWRange|
+6|STD TOW TWT AM DR=F TR|GMT-6:00|Standard TOW TWT AM DR=F Time Range (TOWRange) for ATT GMT-6:00.|TOWRange|
+7|STD TOW PM All Days DR=F TR|GMT-6:00|Standard TOW PM All Days DR=F Time Range (TOWRange) for ATT GMT-6:00.|TOWRange|
+8|STD TOW Evening AllDays DR=F TR|GMT-6:00|Standard TOW Evening All Days DR=F Time Range (TOWRange) for ATT GMT-6:00.|TOWRange|
+9|STD TOW Mid All Days DR=F TR|GMT-6:00|Standard TOW Midnite All Days DR=F Time Range (TOWRange) for ATT GMT-6:00.|TOWRange|
+10|STD DOY Jan-Jun AM DR=T TR|GMT-6:00|Standard DOY Jan-Jun AM DR=T Time Range (DOYRange) for ATT GMT-6:00.|DOYRange|
+11|STD DOY Jul-Dec AM DR=F TR|GMT-6:00|Standard DOY Jul-Dec AM DR=F Time Range (DOYRange) for ATT GMT-6:00.|DOYRange|
+12|STD DOY Jan-Jun Mid DR=T TR|GMT-6:00|Standard DOY Jan-Jun Midnite DR=T Time Range (DOYRange) for ATT GMT-6:00.|DOYRange|
+13|STD DOY Jul-Dec Mid DR=T TR|GMT-6:00|Standard DOY Jul-Dec Midnight DR=T Time Range (DOYRange) for ATT GMT-6:00.|DOYRange|
+14|STD TDY Dec99-Jun00 AM DR=T TR|GMT-6:00|Standard TDY Dec99-Jun00 AM DR=T TR (TDYRange) for ATT GMT-6:00.|TDYRange|
+15|STD TDY Dec99-Jun00 PM DR=T TR|GMT-6:00|Standard TDY Dec99-Jun00 PM DR=T TR (TDYRange) for ATT GMT-6:00.|TDYRange|
+16|STD TDY Dec99-Jun00 Even DR=T TR|GMT-6:00|Standard TDY Dec99-Jun00 Evening DR=T TR (TDYRange) for ATT GMT-6:00.|TDYRange|
+17|STD TDY Dec99-Jun00 Mid DR=T TR|GMT-6:00|Standard TDY Dec99-Jun00 Midnite DR=T TR (TDYRange) for ATT GMT-6:00.|TDYRange|
+18|STD TDY Jan00-Jun00 AM DR=F TR|GMT-6:00|Standard TDY Jan00-Jun00 AM DR=F TR (TDYRange) for ATT GMT-6:00.|TDYRange|
+19|STD TDY Jan00-Jun00 PM DR=F TR|GMT-6:00|Standard TDY Jan00-Jun00 PM DR=F TR (TDYRange) for ATT GMT-6:00.|TDYRange|
+20|STD TDY Jan00-Jun00 Even DR=F TR|GMT-6:00|Standard TDY Jan00-Jun00 Evening DR=F TR (TDYRange) for ATT GMT-6:00.|TDYRange|
+21|STD TDY Jan00-Jun00 Mid DR=F TR|GMT-6:00|Standard TDY Jan00-Jun00 Midnite DR=F TR (TDYRange) for ATT GMT-6:00.|TDYRange|
+22|BB TOD AM TR|GMT-6:00|Custom TOD AM Time Range (TODRange) for null GMT-6:00.|TODRange|
+23|BB TOD PM TR|GMT-6:00|Custom TOD PM Time Range (TODRange) for null GMT-6:00.|TODRange|
+24|BB TOD Evening TR|GMT-6:00|Custom TOD Evening Time Range (TODRange) for null GMT-6:00.|TODRange|
+25|BB TOD Midnite TR|GMT-6:00|Custom TOD Midnite Time Range (TODRange) for null GMT-6:00.|TODRange|
+26|BB TOW MF AM DR=T TR|GMT-6:00|Custom TOW MF AM DR=T Time Range (TOWRange) for null GMT-6:00.|TOWRange|
+27|BB TOW TWT AM DR=F TR|GMT-6:00|Custom TOW TWT AM DR=F Time Range (TOWRange) for null GMT-6:00.|TOWRange|
+28|BB TOW PM All Days DR=F TR|GMT-6:00|Custom TOW PM All Days DR=F Time Range (TOWRange) for null GMT-6:00.|TOWRange|
+29|BB TOW Evening AllDays DR=F TR|GMT-6:00|Custom TOW Evening All Days DR=F Time Range (TOWRange) for null GMT-6:00.|TOWRange|
+30|BB TOW Mid All Days DR=F TR|GMT-6:00|Custom TOW Midnite All Days DR=F Time Range (TOWRange) for null GMT-6:00.|TOWRange|
+31|BB DOY Jan-Jun AM DR=T TR|GMT-6:00|Custom DOY Jan-Jun AM DR=T Time Range (DOYRange) for null GMT-6:00.|DOYRange|
+32|BB DOY Jul-Dec AM DR=F TR|GMT-6:00|Custom DOY Jul-Dec AM DR=F Time Range (DOYRange) for null GMT-6:00.|DOYRange|
+33|BB DOY Jan-Jun Mid DR=T TR|GMT-6:00|Custom DOY Jan-Jun Midnite DR=T Time Range (DOYRange) for null GMT-6:00.|DOYRange|
+34|BB DOY Jul-Dec Mid DR=T TR|GMT-6:00|Custom DOY Jul-Dec Midnight DR=T Time Range (DOYRange) for null GMT-6:00.|DOYRange|
+35|BB TDY Dec99-Jun00 AM DR=T TR|GMT-6:00|Custom TDY Dec99-Jun00 AM DR=T TR (TDYRange) for null GMT-6:00.|TDYRange|
+36|BB TDY Dec99-Jun00 PM DR=T TR|GMT-6:00|Custom TDY Dec99-Jun00 PM DR=T TR (TDYRange) for null GMT-6:00.|TDYRange|
+37|BB TDY Dec99-Jun00 Even DR=T TR|GMT-6:00|Custom TDY Dec99-Jun00 Evening DR=T TR (TDYRange) for null GMT-6:00.|TDYRange|
+38|BB TDY Dec99-Jun00 Mid DR=T TR|GMT-6:00|Custom TDY Dec99-Jun00 Midnite DR=T TR (TDYRange) for null GMT-6:00.|TDYRange|
+39|BB TDY Jan00-Jun00 AM DR=F TR|GMT-6:00|Custom TDY Jan00-Jun00 AM DR=F TR (TDYRange) for null GMT-6:00.|TDYRange|
+40|BB TDY Jan00-Jun00 PM DR=F TR|GMT-6:00|Custom TDY Jan00-Jun00 PM DR=F TR (TDYRange) for null GMT-6:00.|TDYRange|
+41|BB TDY Jan00-Jun00 Even DR=F TR|GMT-6:00|Custom TDY Jan00-Jun00 Evening DR=F TR (TDYRange) for null GMT-6:00.|TDYRange|
+42|BB TDY Jan00-Jun00 Mid DR=F TR|GMT-6:00|Custom TDY Jan00-Jun00 Midnite DR=F TR (TDYRange) for null GMT-6:00.|TDYRange|
+TABLE cosrulespec
+1|US - International CT Rule Spec|United States|||DAL to International|
+2|US - National CT Rule Spec|United States|||National|
+3|US - Natl Addr Rule Spec1|United States||10||
+4|US - Natl Addr Rule Spec2|United States||11||
+5|Belize Rule Spec|United States||12||
+6|UK Rule Spec|United States||13||
+7|Time Rule Spec|United States|1|||
+8|Multiple Rule Spec1 Natl|United States||14|National|
+9|Multiple Rule Spec1 Intl|United States||15|DAL to International|
+10|Multiple Rule Spec2 Natl|United States|1||National|
+11|Multiple Rule Spec2 Intl|United States|2||National|
+12|Multiple Rule Spec3 Natl|United States|1|16|DAL to International|
+13|Multiple Rule Spec3 Intl|United States|1|17|National|
+14|Multiple Rule Spec4 Natl|United States|1|18|DAL to International|
+15|Multiple Rule Spec4 Intl|United States|1|19||
+TABLE cosprofile
+1|ATT USA Std COS Profile|Standard COS Profile for ATT United States.|
+2|ATT CT Restrict Natl|COS List for restricting a specific natl call type.|
+3|ATT CT Restrict Intl|COS List for restricting a specific intl call type.|
+4|ATT Addr Restrict Natl|COS List for restricting a specific natl address range.|
+5|ATT Addr Restrict Intl|COS List for restricting a specific intl address range.|
+6|ATT Time Spec Restrict|COS List for restricting a time spec.|
+7|ATT CT/Addr Restrict Natl|COS List for restricting a call type and address range.|
+8|ATT CT/Addr Restrict Intl|COS List for restricting a call type and address range.|
+9|ATT Time/Addr Restrict Natl|COS List for restricting a time spec and a address range.|
+10|ATT Time/Addr Restrict Intl|COS List for restricting a time spec and address range.|
+11|ATT CT/Time Restrict Natl|COS List for restricting a call type and time spec.|
+12|ATT CT/Time Restrict Intl|COS List for restricting a call type and time spec.|
+13|ATT CT/Time/Addr Res Natl|COS List for restricting a call type and time spec and address range.|
+14|ATT CT/Time/Addr Res Intl|COS List for restricting a call type and time spec and address range.|
+15|ATT CT Res w/ Override Natl|COS List for restricting a specific call type w/ override.|
+16|ATT CT Res w/ Override Intl|COS List for restricting a specific call type w/ override.|
+17|ATT Addr Res w/ Over Natl|COS List for restricting address range w/ override.|
+18|ATT Addr Res w/ Over Intl|COS List for restricting address range w/ override.|
+19|ATT Time Res w/ Over Natl|COS List for restricting a time spec w/ override.|
+20|ATT Time Res w/ Over Intl|COS List for restricting a time spec w/ override.|
+21|ATT CT/Addr Res w/ Over Natl|COS List for restricting a call type and address range w/ override.|
+22|ATT CT/Addr Res w/ Over Intl|COS List for restricting a call type and address range w/ override.|
+23|ATT Time/Addr Res w/ O Natl|COS List for restricting a time spec and address range w/ override.|
+24|ATT Time/Addr Res w/ O Intl|COS List for restricting a time spec and address range w/ override.|
+25|ATT CT/Time Res w/ Over Natl|COS List for restricting a call type and time spec w/ override.|
+26|ATT CT/Time Res w/ Over Intl|COS List for restricting a call type and time spec w/ override.|
+27|ATT CT/Time/Add Res w/O Natl|COS List for restricting a call type and time spec and address range w/ override.|
+28|ATT CT/Time/Add Res w/O Intl|COS List for restricting a call type and time spec and address range w/ override.|
+29|303684201x-Custom COS Profile|Custom COS profile for 303684201x - extends ATTs Standard COS profile.|
+30|972200241x-Custom COS Profile|Custom COS profile for 972200241x - extends ATTs Standard COS profile.|
+TABLE coslist
+1|1|6|Standard COS Profile for ATT United States.|
+2|2||COS List for restricting a specific natl call type.|
+3|1||COS List for restricting a specific intl call type.|
+4|4||COS List for restricting a specific natl address range.|
+5|6||COS List for restricting a specific intl address range.|
+6|7||COS List for restricting a time spec.|
+7|8||COS List for restricting a call type and address range.|
+8|9||COS List for restricting a call type and address range.|
+9|14||COS List for restricting a time spec and a address range.|
+10|15||COS List for restricting a time spec and address range.|
+11|10||COS List for restricting a call type and time spec.|
+12|11||COS List for restricting a call type and time spec.|
+13|12||COS List for restricting a call type and time spec and address range.|
+14|13||COS List for restricting a call type and time spec and address range.|
+15|2|3|COS List for restricting a specific call type w/ override.|
+16|1|6|COS List for restricting a specific call type w/ override.|
+17|3|4|COS List for restricting address range w/ override.|
+18|5|6|COS List for restricting address range w/ override.|
+19|7|3|COS List for restricting a time spec w/ override.|
+20|7|6|COS List for restricting a time spec w/ override.|
+21|8|4|COS List for restricting a call type and address range w/ override.|
+22|9|5|COS List for restricting a call type and address range w/ override.|
+23|14|3|COS List for restricting a time spec and address range w/ override.|
+24|15|6|COS List for restricting a time spec and address range w/ override.|
+25|10|3|COS List for restricting a call type and time spec w/ override.|
+26|11|6|COS List for restricting a call type and time spec w/ override.|
+27|12|4|COS List for restricting a call type and time spec and address range w/ override.|
+28|13|6|COS List for restricting a call type and time spec and address range w/ override.|
+TABLE standardcosprofile
+1|ATT-USA|
+2|ATT-USA|
+3|ATT-USA|
+4|ATT-USA|
+5|ATT-USA|
+6|ATT-USA|
+7|ATT-USA|
+8|ATT-USA|
+9|ATT-USA|
+10|ATT-USA|
+11|ATT-USA|
+12|ATT-USA|
+13|ATT-USA|
+14|ATT-USA|
+15|ATT-USA|
+16|ATT-USA|
+17|ATT-USA|
+18|ATT-USA|
+19|ATT-USA|
+20|ATT-USA|
+21|ATT-USA|
+22|ATT-USA|
+23|ATT-USA|
+24|ATT-USA|
+25|ATT-USA|
+26|ATT-USA|
+27|ATT-USA|
+28|ATT-USA|
+TABLE language
+E-English|United States|Language description for US English.|
+A-Spanish|United States|Language description for US Spanish.|
+B-German|United States|Language description for US German.|
+C-Russian|United States|Language description for US Russian.|
+D-Korean|United States|Language description for US Korean.|
+F-Catalan|Spain|Language description for Spanish Catalan.|
+G-Gallego|Spain|Language description for Spanish Gallego.|
+H-Castellano|Spain|Language description for Spanish Castellano.|
+I-Eustkera|Spain|Language description for Spanish Eustkera.|
+TABLE user
+726xxxxxxx-ATT|ATT-USA|726xxxxxxx|United States|
+970222000x-ATT|ATT-USA|970222000x|United States|
+512818xxxx-ATT|ATT-USA|512818xxxx|United States|
+401401xxxx-ATT|ATT-USA|401401xxxx|United States|
+212588xxxx-ATT|ATT-USA|212588xxxx|United States|
+720684200x-ATT|ATT-USA|720684200x|United States|
+720684201x-ATT|ATT-USA|720684201x|United States|
+720684300x-ATT|ATT-USA|720684300x|United States|
+720684301x-ATT|ATT-USA|720684301x|United States|
+303684100x-ATT|ATT-USA|303684100x|United States|
+303684200x-ATT|ATT-USA|303684200x|United States|
+303684201x-ATT|ATT-USA|303684201x|United States|
+303684300x-ATT|ATT-USA|303684300x|United States|
+303684301x-ATT|ATT-USA|303684301x|United States|
+303685301x-ATT|ATT-USA|303685301x|United States|
+970685100x-ATT|ATT-USA|970685100x|United States|
+970685101x-ATT|ATT-USA|970685101x|United States|
+413685100x-ATT|ATT-USA|413685100x|United States|
+413685101x-ATT|ATT-USA|413685101x|United States|
+617685100x-ATT|ATT-USA|617685100x|United States|
+617685101x-ATT|ATT-USA|617685101x|United States|
+617685200x-ATT|ATT-USA|617685200x|United States|
+617685201x-ATT|ATT-USA|617685201x|United States|
+9722000xxx-ATT|ATT-USA|9722000xxx|United States|
+972200200x-ATT|ATT-USA|972200200x|United States|
+972200201x-ATT|ATT-USA|972200201x|United States|
+972200210x-ATT|ATT-USA|972200210x|United States|
+972200211x-ATT|ATT-USA|972200211x|United States|
+972200220x-ATT|ATT-USA|972200220x|United States|
+972200221x-ATT|ATT-USA|972200221x|United States|
+972200222x-ATT|ATT-USA|972200222x|United States|
+972200223x-ATT|ATT-USA|972200223x|United States|
+972200224x-ATT|ATT-USA|972200224x|United States|
+972200230x-ATT|ATT-USA|972200230x|United States|
+972200231x-ATT|ATT-USA|972200231x|United States|
+972200232x-ATT|ATT-USA|972200232x|United States|
+972200233x-ATT|ATT-USA|972200233x|United States|
+972200234x-ATT|ATT-USA|972200234x|United States|
+972200235x-ATT|ATT-USA|972200235x|United States|
+972200236x-ATT|ATT-USA|972200236x|United States|
+972200237x-ATT|ATT-USA|972200237x|United States|
+972200238x-ATT|ATT-USA|972200238x|United States|
+972200239x-ATT|ATT-USA|972200239x|United States|
+972200240x-ATT|ATT-USA|972200240x|United States|
+972200241x-ATT|ATT-USA|972200241x|United States|
+972200100x-ATT|ATT-USA|972200100x|United States|
+972200101x-ATT|ATT-USA|972200101x|United States|
+972200110x-ATT|ATT-USA|972200110x|United States|
+972200111x-ATT|ATT-USA|972200111x|United States|
+972200120x-ATT|ATT-USA|972200120x|United States|
+972200121x-ATT|ATT-USA|972200121x|United States|
+972200122x-ATT|ATT-USA|972200122x|United States|
+9723000xxx-MCI|MCI-USA|9723000xxx|United States|
+214507xxxx-MCI|MCI-USA|214507xxxx|United States|
+9724000xxx-SPRINT|SPRINT-USA|9724000xxx|United States|
+ATT-USA_904262x|ATT-USA|904262x|United States|
+ATT-USA_904272x|ATT-USA|904272x|United States|
+ATT-USA_904271x|ATT-USA|904271x|United States|
+ATT-USA_904771x|ATT-USA|904771x|United States|
+ATT-USA_904772x|ATT-USA|904772x|United States|
+TABLE userprofile
+ATT-USA|1|1|D-Korean|0|
+SPRINT-USA|1|4|E-English|0|
+BTTel-Spain|1|15|G-Gallego|0|
+726xxxxxxx-ATT|1|15|E-English|1|
+970222000x-ATT|1|15|C-Russian|1|
+512818xxxx-ATT|1|15|E-English|1|
+401401xxxx-ATT|1|5|A-Spanish|1|
+212588xxxx-ATT|1|3|E-English|1|
+720684200x-ATT|1|5|E-English|1|
+720684201x-ATT|1|2|E-English|1|
+720684300x-ATT|1|15|B-German|1|
+720684301x-ATT|1|15|E-English|1|
+303684100x-ATT|1|5|E-English|1|
+303684200x-ATT|1|5|E-English|1|
+303684201x-ATT|1|15|E-English|1|
+303684300x-ATT|1|15|E-English|1|
+303684301x-ATT|1|15|E-English|1|
+303685301x-ATT|1|15|E-English|1|
+970685100x-ATT|1|5|E-English|1|
+970685101x-ATT|1|15|E-English|1|
+413685100x-ATT|1|15|E-English|1|
+413685101x-ATT|1|15|E-English|1|
+617685100x-ATT|1|5|E-English|1|
+617685101x-ATT|1|15|E-English|1|
+617685200x-ATT|1|15|E-English|1|
+617685201x-ATT|1|15|E-English|1|
+9722000xxx-ATT|1|15|E-English|1|
+972200200x-ATT|1|15|E-English|1|
+972200201x-ATT|1|15|E-English|1|
+972200210x-ATT|1|15|E-English|1|
+972200211x-ATT|1|15|E-English|1|
+972200220x-ATT|1|15|E-English|1|
+972200221x-ATT|1|15|E-English|1|
+972200222x-ATT|1|15|E-English|1|
+972200223x-ATT|1|15|E-English|1|
+972200224x-ATT|1|15|E-English|1|
+972200230x-ATT|1|15|E-English|1|
+972200231x-ATT|1|15|E-English|1|
+972200232x-ATT|1|15|E-English|1|
+972200233x-ATT|1|15|E-English|1|
+972200234x-ATT|1|15|E-English|1|
+972200235x-ATT|1|15|E-English|1|
+972200236x-ATT|1|15|E-English|1|
+972200237x-ATT|1|15|E-English|1|
+972200238x-ATT|1|15|E-English|1|
+972200239x-ATT|1|15|E-English|1|
+972200240x-ATT|1|15|E-English|1|
+972200241x-ATT|1|15|E-English|1|
+972200100x-ATT|2|15|C-Russian|1|
+972200101x-ATT|2|15|E-English|1|
+972200110x-ATT|2|15|E-English|1|
+972200111x-ATT|2|15|E-English|1|
+972200120x-ATT|2|15|E-English|1|
+972200121x-ATT|2|15|E-English|1|
+972200122x-ATT|2|15|E-English|1|
+9723000xxx-MCI|1|15|E-English|1|
+214507xxxx-MCI|2|15|E-English|1|
+9724000xxx-SPRINT|1|15|E-English|1|
+ATT-USA_904262x|1|3|E-English|1|
+ATT-USA_904272x|1|3|E-English|1|
+ATT-USA_904271x|1|3|E-English|1|
+ATT-USA_904771x|1|3|E-English|1|
+ATT-USA_904772x|1|3|E-English|1|
+User Group 1|1|5|E-English|3|
+User Group 2|1|5|A-Spanish|3|
+User Group 3|1|5|B-German|3|
+Gp Mem Profile 1|2|5|E-English|4|
+TABLE usercosprofile
+303684201x-ATT|Speech|29|
+303684300x-ATT|Speech|1|
+303684301x-ATT|Speech|2|
+303685301x-ATT|Speech|3|
+970685101x-ATT|Speech|4|
+413685100x-ATT|Speech|5|
+413685101x-ATT|Speech|6|
+617685101x-ATT|Speech|7|
+617685200x-ATT|Speech|8|
+617685201x-ATT|Speech|9|
+9722000xxx-ATT|Speech|10|
+972200200x-ATT|Speech|11|
+972200201x-ATT|Speech|12|
+972200210x-ATT|Speech|13|
+972200211x-ATT|Speech|14|
+972200220x-ATT|Speech|15|
+972200221x-ATT|Speech|16|
+972200222x-ATT|Speech|17|
+972200223x-ATT|Speech|18|
+972200224x-ATT|Speech|19|
+972200230x-ATT|Speech|20|
+972200231x-ATT|Speech|21|
+972200232x-ATT|Speech|22|
+972200233x-ATT|Speech|23|
+972200234x-ATT|Speech|24|
+972200235x-ATT|Speech|25|
+972200236x-ATT|Speech|26|
+972200237x-ATT|Speech|27|
+972200238x-ATT|Speech|28|
+TABLE customcosprofile
+29|1|303684201x-ATT|
+30|1|972200241x-ATT|
+TABLE customcosoverride
+29|1|1|3|Custom COS Override for ATT USA Std COS Profile.|
+TABLE facilityprofile
+CVXISUP720@GPSA.GPS|United States|15|ATT-USA|
+CVXISUP722@GPSA.GPS|United States|15|ATT-USA|
+CVXISUP724@GPSA.GPS|United States|15|ATT-USA|
+CVXISUP726@GPSA.GPS|United States|15|ATT-USA|
+CVXISUP728@GPSA.GPS|United States|15|ATT-USA|
+SIMC7FGD520@GPSA.GPS|United States|15|ATT-USA|
+CVXISUP721@GPSB.GPS|United States|15|ATT-USA|
+CVXISUP723@GPSB.GPS|United States|15|ATT-USA|
+CVXISUP725@GPSB.GPS|United States|15|ATT-USA|
+CVXISUP727@GPSB.GPS|United States|15|ATT-USA|
+CVXISUP729@GPSB.GPS|United States|15|ATT-USA|
+SIMC7FGD521@GPSB.GPS|United States|15|ATT-USA|
+TG1_DMS500@GPSA.GPS|United States|15|ATT-USA|
+TG2_DMS500@GPSB.GPS|United States|15|ATT-USA|
+TABLE routelist
+United States|RL_TTFTEST720|
+United States|RL_TTFTEST722|
+United States|RL_TTFTEST724|
+United States|RL_TTFTEST726|
+United States|RL_TTFTEST728|
+United States|RL_TTFTEST520|
+United States|RL_TTFTEST721|
+United States|RL_TTFTEST723|
+United States|RL_TTFTEST725|
+United States|RL_TTFTEST727|
+United States|RL_TTFTEST729|
+United States|RL_TTFTEST521|
+United States|RL_TG1_DMS500|
+United States|RL_TG2_DMS500|
+TABLE route
+RL_TTFTEST720|CVXISUP720@GPSA.GPS|1|0|
+RL_TTFTEST722|CVXISUP722@GPSA.GPS|1|0|
+RL_TTFTEST724|CVXISUP724@GPSA.GPS|1|0|
+RL_TTFTEST726|CVXISUP726@GPSA.GPS|1|0|
+RL_TTFTEST726|CVXISUP728@GPSA.GPS|2|0|
+RL_TTFTEST728|CVXISUP728@GPSA.GPS|1|0|
+RL_TTFTEST520|SIMC7FGD520@GPSA.GPS|1|0|
+RL_TTFTEST721|CVXISUP721@GPSB.GPS|1|0|
+RL_TTFTEST723|CVXISUP723@GPSB.GPS|1|0|
+RL_TTFTEST725|CVXISUP725@GPSB.GPS|1|0|
+RL_TTFTEST727|CVXISUP727@GPSB.GPS|1|0|
+RL_TTFTEST727|CVXISUP725@GPSB.GPS|2|0|
+RL_TTFTEST727|CVXISUP723@GPSB.GPS|3|0|
+RL_TTFTEST727|CVXISUP721@GPSB.GPS|4|0|
+RL_TTFTEST729|CVXISUP729@GPSB.GPS|1|0|
+RL_TTFTEST521|SIMC7FGD521@GPSB.GPS|1|0|
+RL_TG1_DMS500|TG1_DMS500@GPSA.GPS|1|0|
+RL_TG2_DMS500|TG2_DMS500@GPSB.GPS|1|0|
+TABLE intle164routing
+United States|501|RL_TTFTEST722|
+United States|44|RL_TTFTEST723|
+United States|582720|RL_TTFTEST720|
+United States|582722|RL_TTFTEST722|
+United States|582724|RL_TTFTEST724|
+United States|582726|RL_TTFTEST726|
+United States|582728|RL_TTFTEST728|
+United States|5839721|RL_TTFTEST721|
+United States|583723|RL_TTFTEST723|
+United States|583725|RL_TTFTEST725|
+United States|583727|RL_TTFTEST727|
+United States|583729|RL_TTFTEST729|
+TABLE natle164routing
+United States|302720|RL_TTFTEST720|
+United States|720722|RL_TTFTEST722|
+United States|720724|RL_TTFTEST724|
+United States|720726|RL_TTFTEST726|
+United States|720728|RL_TTFTEST728|
+United States|303720|RL_TTFTEST720|
+United States|303722|RL_TTFTEST722|
+United States|303724|RL_TTFTEST724|
+United States|303726|RL_TTFTEST726|
+United States|303728|RL_TTFTEST728|
+United States|720520|RL_TTFTEST520|
+United States|303521|RL_TTFTEST521|
+United States|303684|RL_TG2_DMS500|
+United States|904262|RL_TG2_DMS500|
+United States|904272|RL_TG1_DMS500|
+United States|904271|RL_TG1_DMS500|
+United States|904772|RL_TG1_DMS500|
+United States|904771|RL_TG2_DMS500|
+United States|302721|RL_TTFTEST721|
+United States|302723|RL_TTFTEST723|
+United States|302725|RL_TTFTEST725|
+United States|302727|RL_TTFTEST727|
+United States|302729|RL_TTFTEST729|
+United States|303721|RL_TTFTEST721|
+United States|303727|RL_TTFTEST727|
+TABLE offnetrouting
+DigiCom-USA|RL_TTFTEST724|
+XTEL-USA|RL_TTFTEST725|
+TABLE parameter
+1|ODT Profile|ODT Profile 1|
+2|ODT Profile|ODT Police/Emergency Profile|
+3|Screen Special Numbers|True|
+4|AllowSuspendedUsers|true|
+5|Screen Special Numbers|True|
+6|AllowSuspendedUsers|true|
+7|LNP Check|Post NTS|
+8|LNP Check|Special Number|
+9|LNP Check|Post NTS|
+10|LNP Check|Special Number|
+11|Screen Special Numbers|False|
+12|AllowSuspendedUsers|false|
+13|LNP Check|Special Number|
+14|Screen Special Numbers|True|
+15|AllowSuspendedUsers|false|
+16|Screen Special Numbers|True|
+17|AllowSuspendedUsers|false|
+18|LNP Check|Subscriber Number|
+19|Screen Special Numbers|True|
+20|AllowSuspendedUsers|false|
+21|LNP Check|Subscriber Number|
+22|Screen Special Numbers|True|
+23|AllowSuspendedUsers|false|
+24|Screen Special Numbers|True|
+25|AllowSuspendedUsers|false|
+26|Screen Special Numbers|True|
+27|AllowSuspendedUsers|false|
+28|LNP Check|Subscriber Number|
+29|Screen Special Numbers|True|
+30|AllowSuspendedUsers|false|
+31|LNP Check|Subscriber Number|
+32|Screen Special Numbers|True|
+33|AllowSuspendedUsers|false|
+34|Routelist|RL_TTFTEST721|
+35|AllowSuspendedUsers|true|
+36|Screen Special Numbers|False|
+37|Routelist|RL_TTFTEST723|
+38|Treatment Code|014-US Announcement Treatment|
+39|Routelist|RL_TTFTEST728|
+40|Treatment Code|015-US Rtg Error Treatment|
+41|Operator Routing Profile|Op Rtg Profile 1|
+42|Operator Routing Profile|Op Rtg Profile 1|
+43|Operator Routing Profile|Op Rtg Profile 1|
+44|Treatment Code|016-US NTS Error Treatment|
+45|Treatment Code|013-US Vacant Treatment|
+46|Treatment Code|016-US NTS Error Treatment|
+47|Treatment Code|013-US Vacant Treatment|
+TABLE starsconfig
+Network Provider|ATT|
+TABLE facilityname
+CVXISUP720@GPSA.GPS|
+CVXISUP722@GPSA.GPS|
+CVXISUP724@GPSA.GPS|
+CVXISUP726@GPSA.GPS|
+CVXISUP728@GPSA.GPS|
+TG1_DMS500@GPSA.GPS|
+CVXISUP721@GPSB.GPS|
+CVXISUP723@GPSB.GPS|
+CVXISUP725@GPSB.GPS|
+CVXISUP727@GPSB.GPS|
+CVXISUP729@GPSB.GPS|
+TG2_DMS500@GPSB.GPS|
+TABLE towrange
+5|750|1080|1|17|17|
+6|750|1080|0|3|3|
+7|1081|30|0|7|3|
+8|31|359|0|6|3|
+9|360|749|0|3|3|
+26|750|1080|1|17|17|
+27|750|1080|0|3|3|
+28|1090|30|0|7|3|
+29|31|359|0|6|3|
+30|360|749|0|3|3|
+TABLE tdyrange
+14|349|750|1999|181|1080|2000|1|
+15|349|1081|1999|182|30|2000|1|
+16|350|31|1999|182|359|2000|1|
+17|349|360|1999|181|749|2000|1|
+18|181|750|2000|365|1080|2000|0|
+19|181|1081|2000|1|30|2001|0|
+20|182|31|2000|1|359|2001|0|
+21|181|360|2000|365|749|2000|0|
+35|349|750|1999|181|1080|2000|1|
+36|349|1081|1999|182|30|2000|1|
+37|350|31|1999|182|359|2000|1|
+38|349|360|1999|181|749|2000|1|
+39|181|750|2000|365|1080|2000|0|
+40|181|1081|2000|1|30|2001|0|
+41|182|31|2000|1|359|2001|0|
+42|181|360|2000|365|749|2000|0|
+TABLE doyrange
+10|1|750|181|1080|1|
+11|182|750|365|1080|0|
+12|1|360|181|749|1|
+13|182|360|365|749|1|
+31|1|750|181|1080|1|
+32|182|750|365|1080|0|
+33|1|360|181|749|1|
+34|182|360|365|749|1|
+TABLE todrange
+1|750|1080|
+2|1081|31|
+3|32|360|
+4|360|749|
+22|750|1080|
+23|1081|31|
+24|32|360|
+25|360|749|
+TABLE standardtimerange
+1|ATT-USA|standard|
+2|ATT-USA|standard|
+3|ATT-USA|standard|
+4|ATT-USA|standard|
+5|ATT-USA|standard|
+6|ATT-USA|standard|
+7|ATT-USA|standard|
+8|ATT-USA|standard|
+9|ATT-USA|standard|
+10|ATT-USA|standard|
+11|ATT-USA|standard|
+12|ATT-USA|standard|
+13|ATT-USA|standard|
+14|ATT-USA|standard|
+15|ATT-USA|standard|
+16|ATT-USA|standard|
+17|ATT-USA|standard|
+18|ATT-USA|standard|
+19|ATT-USA|standard|
+20|ATT-USA|standard|
+21|ATT-USA|standard|
+TABLE zonemap
+1|ATT Zone Map|United States|Standard zone map for ATT of the United States.|
+2|BTTel Zone Map|Spain|Standard zone map for BTTel of the Spain.|
+3|Qwest Zone Map|United States|Standard zone map for DigiCom of the United States.|
+4|BB Zone Map1|United States|Custom zone map 1 for Best Buy of the United States.|
+5|BB Zone Map2|United States|Custom zone map 2 for Best Buy of the United States.|
+TABLE stdzonemap
+ATT-USA|1|
+BTTel-Spain|2|
+DigiCom-USA|3|
+TABLE zonespec
+1|North|1|The Northern zone spec for ATTs Standard ATT Zone Map.|
+2|South|1|The Southern zone spec for ATTs Standard ATT Zone Map.|
+3|East|1|The Eastern zone spec for ATTs Standard ATT Zone Map.|
+4|West|1|The Western zone spec for ATTs Standard ATT Zone Map.|
+5|Region A|4|The Region A zone spec for Best Buys Custom Zone Map 1.|
+6|Region B|4|The Region B zone spec for Best Buys Custom Zone Map 1.|
+7|Region C|4|The Region C zone spec for Best Buys Custom Zone Map 1.|
+8|Area One|5|The Area One zone spec for Best Buys Custom Zone Map 2.|
+9|Area Two|5|The Area Two zone spec for Best Buys Custom Zone Map 2.|
+10|Qwest-North|3|The Qwest-North zone spec for offnet SP Qwests Standard Qwest Zone Map.|
+11|Qwest-Central|3|The Qwest-Central zone spec for offnet SP Qwests Standard Qwest Zone Map.|
+12|Qwest-South|3|The Qwest-South zone spec for offnet SP Qwests Standard Qwest Zone Map.|
+TABLE zonebyfacility
+CVXISUP722@GPSA.GPS|3|1|
+CVXISUP724@GPSA.GPS|1|1|
+TABLE zonebyclirange
+720|1|
+303|2|
+617|4|
+212|4|
+401|4|
+413|4|
+617|5|
+413|6|
+212|7|
+970|8|
+720|9|
+303|9|
+617|9|
+512|9|
+720|10|
+303|11|
+617|12|
+TABLE ntscustomer
+Best Buy|ATT-USA|
+Sams Club|ATT-USA|
+TABLE ntsprofile
+1|BB Profile 1|Best Buy|United States|8005551111|A-Spanish|
+2|BB Profile 2|Best Buy|United States|8883501111|C-Russian|
+3|BB Profile 3|Best Buy|United States|8002221234|D-Korean|
+4|BB Profile 8|Best Buy|United States|90081011|A-Spanish|
+TABLE customzonemap
+Best Buy|4|
+Best Buy|5|
+TABLE customntstrange
+22|Best Buy|ntscustom|
+23|Best Buy|ntscustom|
+24|Best Buy|ntscustom|
+25|Best Buy|ntscustom|
+26|Best Buy|ntscustom|
+27|Best Buy|ntscustom|
+28|Best Buy|ntscustom|
+29|Best Buy|ntscustom|
+30|Best Buy|ntscustom|
+31|Best Buy|ntscustom|
+32|Best Buy|ntscustom|
+33|Best Buy|ntscustom|
+34|Best Buy|ntscustom|
+35|Best Buy|ntscustom|
+36|Best Buy|ntscustom|
+37|Best Buy|ntscustom|
+38|Best Buy|ntscustom|
+39|Best Buy|ntscustom|
+40|Best Buy|ntscustom|
+41|Best Buy|ntscustom|
+42|Best Buy|ntscustom|
+TABLE xlastrategynode
+1|XLAE164Address|
+2|XLAE164Address|
+3|XLAE164Address|
+4|XLAE164Address|
+5|XLAE164Address|
+6|XLAE164Address|
+7|XLAE164Address|
+8|XLAE164Address|
+9|XLARouteList|
+10|XLARouteList|
+11|XLARouteList|
+12|XLARouteList|
+13|XLARouteList|
+14|XLARouteList|
+32|NTSPolicy|
+33|NTSAnnouncement|
+34|NTSDestDN|
+35|NTSPolicy|
+36|NTSAnnouncement|
+37|NTSDestDN|
+38|NTSDestDN|
+39|NTSDestDN|
+40|NTSDestDN|
+41|NTSPolicy|
+42|NTSAnnouncement|
+43|NTSDestDN|
+44|NTSPolicy|
+45|NTSDestDN|
+46|NTSDestDN|
+47|NTSDestDN|
+48|NTSDestDN|
+63|NTSPolicy|
+64|NTSAnnouncement|
+65|NTSDestDN|
+66|NTSPolicy|
+67|NTSDestDN|
+68|NTSDestDN|
+69|NTSDestDN|
+70|NTSDestDN|
+71|NTSPolicy|
+72|NTSAnnouncement|
+73|NTSDestDN|
+74|NTSDestDN|
+75|NTSDestDN|
+76|NTSDestDN|
+77|NTSPolicy|
+78|NTSAnnouncement|
+79|NTSPolicy|
+80|NTSAnnouncement|
+81|NTSDestDN|
+82|NTSDestDN|
+83|NTSDestDN|
+84|NTSDestDN|
+85|NTSDestDN|
+86|NTSPolicy|
+87|NTSAnnouncement|
+88|NTSPolicy|
+89|NTSAnnouncement|
+90|NTSDestDN|
+91|NTSPolicy|
+92|NTSDestDN|
+93|NTSDestDN|
+94|NTSDestDN|
+95|NTSDestDN|
+96|NTSDestDN|
+97|NTSPolicy|
+98|NTSAnnouncement|
+99|NTSDestDN|
+100|NTSDestDN|
+101|NTSDestDN|
+102|NTSDestDN|
+TABLE xlastrategy
+1||ODRStrategy|
+2||ODRStrategy|
+3||ODRStrategy|
+4||ODRStrategy|
+9|33|ODRStrategy|
+10|36|TDRStrategy|
+11|42|ODRStrategy|
+12||PDRStrategy|
+16|64|ODRStrategy|
+17||PDRStrategy|
+18|72|TDRStrategy|
+19|78|ODRStrategy|
+20|80|ODRStrategy|
+21|87|ODRStrategy|
+22|89|ODRStrategy|
+23||PDRStrategy|
+24|98|TDRStrategy|
+TABLE ntslogicnode
+18|1|ODR-1|Policy|18|0|32|
+19|1|ANN-1|Announcement|18|1|33|
+20|1|DN-1|Destination|18|1|34|
+21|1|TDR-1|Policy|18|1|35|
+22|1|ANN-2|Announcement|21|2|36|
+23|1|DN-3|Destination|21|2|37|
+24|1|DN-5|Destination|21|2|38|
+25|1|DN-4|Destination|21|2|39|
+26|1|DN-2|Destination|18|1|40|
+27|1|ODR-2|Policy|18|1|41|
+28|1|ANN-3|Announcement|27|2|42|
+29|1|DN-6|Destination|27|2|43|
+30|1|%CD-1|Policy|27|2|44|
+31|1|DN-8|Destination|30|3|45|
+32|1|DN-9|Destination|30|3|46|
+33|1|DN-10|Destination|30|3|47|
+34|1|DN-7|Destination|27|2|48|
+49|2|ODR-3|Policy|49|0|63|
+50|2|ANN-5|Announcement|49|1|64|
+51|2|DN-11|Destination|49|1|65|
+52|2|%CD-2|Policy|49|1|66|
+53|2|DN-12|Destination|52|2|67|
+54|2|DN-13|Destination|52|2|68|
+55|2|DN-14|Destination|52|2|69|
+56|2|DN-19|Destination|49|1|70|
+57|2|TDR-2|Policy|49|1|71|
+58|2|ANN-4|Announcement|57|2|72|
+59|2|DN-17|Destination|57|2|73|
+60|2|DN-18|Destination|57|2|74|
+61|2|DN-16|Destination|57|2|75|
+62|2|DN-15|Destination|57|2|76|
+63|3|ODR-4|Policy|63|0|77|
+64|3|ANN-6|Announcement|63|1|78|
+65|3|ODR-5|Policy|63|1|79|
+66|3|ANN-7|Announcement|65|2|80|
+67|3|DN-25|Destination|65|2|81|
+68|3|DN-24|Destination|65|2|82|
+69|3|DN-23|Destination|65|2|83|
+70|3|DN-22|Destination|65|2|84|
+71|3|DN-21|Destination|63|1|85|
+72|4|ODR-26|Policy|72|0|86|
+73|4|ANN-23|Announcement|72|1|87|
+74|4|ODR-27|Policy|72|1|88|
+75|4|ANN-25|Announcement|74|2|89|
+76|4|DN-62|Destination|74|2|90|
+77|4|%CD-5|Policy|74|2|91|
+78|4|DN-63|Destination|77|3|92|
+79|4|DN-64|Destination|77|3|93|
+80|4|DN-65|Destination|77|3|94|
+81|4|DN-61|Destination|74|2|95|
+82|4|DN-57|Destination|72|1|96|
+83|4|TDR-4|Policy|72|1|97|
+84|4|ANN-24|Announcement|83|2|98|
+85|4|DN-60|Destination|83|2|99|
+86|4|DN-59|Destination|83|2|100|
+87|4|DN-58|Destination|83|2|101|
+88|4|DN-56|Destination|72|1|102|
+TABLE ntsannouncement
+19|020-ODR Annc|2|
+22|030-TDR Annc|0|
+28|020-ODR Annc|0|
+50|020-ODR Annc|0|
+58|030-TDR Annc|0|
+64|020-ODR Annc|0|
+66|020-ODR Annc|0|
+73|020-ODR Annc|0|
+75|020-ODR Annc|0|
+84|030-TDR Annc|0|
+TABLE ntsdestdn
+20|1|3037210000|
+23|1|3037212222|
+24|1|3037214444|
+25|1|3037213333|
+26|1|3037211111|
+29|1|3037215555|
+31|1|3037217777|
+32|1|3037218888|
+33|1|3037219999|
+34|1|3037216666|
+51|1|3037210000|
+53|1|3037211111|
+54|1|3037212222|
+55|1|3037213333|
+56|1|3037218888|
+59|1|3037216666|
+60|1|3037217777|
+61|1|3037215555|
+62|1|3037214444|
+67|1|3037215555|
+68|1|3037214444|
+69|1|3037213333|
+70|1|3037212222|
+71|1|3037211111|
+76|1|3037216666|
+78|1|3037217777|
+79|1|3037218888|
+80|1|3037219999|
+81|1|3037215555|
+82|1|3037211111|
+85|1|3037214444|
+86|1|3037213333|
+87|1|3037212222|
+88|1|3037210000|
+TABLE ntspolicy
+21|TDR Policy|10|
+30|PDR Policy|12|
+27|ODR Policy|11|
+18|ODR Policy|9|
+52|PDR Policy|17|
+57|TDR Policy|18|
+49|ODR Policy|16|
+65|ODR Policy|20|
+63|ODR Policy|19|
+77|PDR Policy|23|
+74|ODR Policy|22|
+83|TDR Policy|24|
+72|ODR Policy|21|
+TABLE odrstrategy
+1|1|
+2|1|
+3|1|
+4|1|
+9|1|
+11|4|
+16|1|
+19|5|
+20|1|
+21|1|
+22|4|
+TABLE tdrstrategy
+10|
+18|
+24|
+TABLE pdrstrategy
+12|
+17|
+23|
+TABLE odrselector
+1|1|1|
+1|2|2|
+1|3|3|
+1|4|4|
+2|1|5|
+2|2|6|
+2|3|7|
+2|4|8|
+3|1|9|
+3|2|10|
+3|3|11|
+3|4|12|
+4|2|13|
+4|4|14|
+9|1|34|
+9|2|35|
+9|3|40|
+11|5|43|
+11|6|44|
+11|7|48|
+9|4|41|
+16|1|65|
+16|2|66|
+16|3|70|
+16|4|71|
+20|4|81|
+20|3|82|
+20|2|83|
+20|1|84|
+19|9|79|
+19|8|85|
+22|7|90|
+22|6|91|
+22|5|95|
+21|4|88|
+21|3|96|
+21|2|97|
+21|1|102|
+TABLE tdrselector
+10|1|37|
+10|4|38|
+10|23|39|
+18|7|73|
+18|17|74|
+18|24|75|
+18|32|76|
+24|4|99|
+24|23|100|
+24|1|101|
+TABLE pdrselector
+12|15|45|
+12|30|46|
+12|55|47|
+17|33|67|
+17|33|68|
+17|34|69|
+23|15|92|
+23|30|93|
+23|55|94|
+TABLE usergroup
+User Group 1|User Group 1|ATT-USA|
+User Group 2|User Group 2|ATT-USA|
+User Group 3|User Group 3|ATT-USA|
+TABLE usergroupmember
+ATT-USA|972200200x|User Group 1|
+ATT-USA|972200201x|User Group 1|
+ATT-USA|972200210x|User Group 1|
+ATT-USA|972200211x|User Group 1|
+ATT-USA|401410xxxx|User Group 1|
+ATT-USA|4014011234|User Group 1|
+ATT-USA|972200220x|User Group 2|
+ATT-USA|972200221x|User Group 2|
+ATT-USA|972200222x|User Group 2|
+ATT-USA|9722001001|User Group 2|
+ATT-USA|512818xxxx|User Group 3|
+TABLE xlae164address
+1|1|
+2|2|
+3|3|
+4|4|
+5|5|
+6|6|
+7|7|
+8|8|
+TABLE xlaroutelist
+9|RL_TTFTEST723|
+10|RL_TTFTEST727|
+11|RL_TTFTEST723|
+12|RL_TTFTEST721|
+13|RL_TTFTEST722|
+14|RL_TTFTEST726|
+TABLE odtprofile
+ODT Profile 1|United States|1|
+ODT Police/Emergency Profile|United States|2|
+TABLE suppserviceprofile
+1|Tone Burst on Answer|0|
+TABLE usersuppsvcprofile
+303684300x-ATT|Speech|1|
+TABLE groupmemberprofile
+Gp Mem Profile 1|User Group 1|1|1|4014011234|
+TABLE oproutingprofile
+Op Rtg Profile 1|ATT-USA|01|9|3|
+TABLE odrprofile
+ODR Rtg Profile 1|United States|4|
+TABLE treatment
+1|1|288|17|3|
+TABLE annc_treatment
+1|f|E001|
+TABLE sitetable
+GPS|1|
+TABLE softswitchtable
+GPSA|b3sthigtxvveb823r04b9oh5b6hxgfw20w5eb37zibtdu593b9d42o7ful5sb9w76l2tvp68b2tl15oudottb55gsve8bz9cb7yl5g6uy88rb3lu222pjq0qb9gyjfgelkt6b85rtxysrxu8b19jwznuf2lcb6mn84tievfdb3tm3a05q4yc9pkuj9pshnb62oc8ileusy0|1|GPS|
+GPSB|b3sthigtxvveb823r04b9oh5b6hxgfw20w5eb37zibtdu593b9d42o7ful5sb9w76l2tvp68b2tl15oudottb55gsve8bz9cb7yl5g6uy88rb3lu222pjq0qb9gyjfgelkt6b85rtxysrxu8b19jwznuf2lcb6mn84tievfdb3tm3a05q4yc9pkuj9pshnb62oc8ileusy0|2|GPS|
+TABLE ss7gw
+GPS_SS7GW|GPS|
+TABLE ss7gwinterface
+GPS_SS7GW|1|47.104.25.13|50042|GPS|
+GPS_SS7GW|2|47.104.25.12|50042|GPS|
+TABLE ssinstancetable
+PRIMARY|47.104.25.8|9031|mgc|GPSAPRI|GPS|GPSA|
+SECONDARY|47.104.25.9|9031|mgc|GPSASEC|GPS|GPSA|
+PRIMARY|47.104.25.9|9041|mgc|GPSBPRI|GPS|GPSB|
+SECONDARY|47.104.25.8|9041|mgc|GPSBSEC|GPS|GPSB|
+TABLE softswitch_parms
+LOG_QUEUE_SIZE|1024|1|GPS|GPSA|
+LOG_FILE_PATH|/data/GPSA/log|2|GPS|GPSA|
+LOG_ROTATION|AT 3:05 am|3|GPS|GPSA|
+BILLING_QUEUE_SIZE|1024|1|GPS|GPSA|
+BILLING_FILE_PATH|/data/GPSA/billing|2|GPS|GPSA|
+BILLING_ROTATION|AT 3:05 am|3|GPS|GPSA|
+OM_FILE_PATH|/data/GPSA/om|2|GPS|GPSA|
+OM_ROTATION|AT 3:05 am|3|GPS|GPSA|
+OM_SCAN_RATE|5|1|GPS|GPSA|
+ALARM_PAGE_ADDR|NONE|2|GPS|GPSA|
+ALARM_PAGE_SMTP_HOST|foobar@foo.bar|2|GPS|GPSA|
+LCD_AUDIT_TIMER|1|1|GPS|GPSA|
+LOG_QUEUE_SIZE|1024|1|GPS|GPSB|
+LOG_FILE_PATH|/data/GPSB/log|2|GPS|GPSB|
+LOG_ROTATION|AT 3:05 am|3|GPS|GPSB|
+BILLING_QUEUE_SIZE|1024|1|GPS|GPSB|
+BILLING_FILE_PATH|/data/GPSB/billing|2|GPS|GPSB|
+BILLING_ROTATION|AT 3:05 am|3|GPS|GPSB|
+OM_FILE_PATH|/data/GPSB/om|2|GPS|GPSB|
+OM_ROTATION|AT 3:05 am|3|GPS|GPSB|
+OM_SCAN_RATE|5|1|GPS|GPSB|
+ALARM_PAGE_ADDR|NONE|2|GPS|GPSB|
+ALARM_PAGE_SMTP_HOST|foobar@foo.bar|2|GPS|GPSB|
+LCD_AUDIT_TIMER|1|1|GPS|GPSB|
+TABLE gatewayprotocol
+1|5|5|GPS|GPSA|
+1|5|5|GPS|GPSB|
+TABLE gateway
+GPSA_CVX6|47.104.25.70|7401|7401|G.711a|1|GPS|GPSA|
+GPSB_CVX7|47.104.25.68|7402|7402|G.711a|1|GPS|GPSB|
+TABLE endpointgroup
+GPSA_CVX6.DS3||GPSA_CVX6|1|GPS|GPSA|
+GPSA_CVX6.DS1||GPSA_CVX6|1|GPS|GPSA|
+GPSB_CVX7.DS3||GPSB_CVX7|1|GPS|GPSB|
+GPSB_CVX7.DS1||GPSB_CVX7|1|GPS|GPSB|
+TABLE signalinggroup
+CG_TTFGPS1|1|GPS|GPSA|
+CG_DMS500|1|GPS|GPSA|
+CG_TTFGPS2|1|GPS|GPSB|
+CG_DMS500|1|GPS|GPSB|
+TABLE resourcegroup
+CVXISUP720@GPSA.GPS|1|CG_TTFGPS1|dp1|GPS|GPSA|
+CVXISUP722@GPSA.GPS|1|CG_TTFGPS1|dp1|GPS|GPSA|
+CVXISUP724@GPSA.GPS|1|CG_TTFGPS1|dp1|GPS|GPSA|
+CVXISUP726@GPSA.GPS|1|CG_TTFGPS1|dp1|GPS|GPSA|
+CVXISUP728@GPSA.GPS|1|CG_TTFGPS1|dp1|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|1|CG_DMS500|dp1|GPS|GPSA|
+CVXISUP721@GPSB.GPS|1|CG_TTFGPS2|dp1|GPS|GPSB|
+CVXISUP723@GPSB.GPS|1|CG_TTFGPS2|dp1|GPS|GPSB|
+CVXISUP725@GPSB.GPS|1|CG_TTFGPS2|dp1|GPS|GPSB|
+CVXISUP727@GPSB.GPS|1|CG_TTFGPS2|dp1|GPS|GPSB|
+CVXISUP729@GPSB.GPS|1|CG_TTFGPS2|dp1|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|1|CG_DMS500|dp1|GPS|GPSB|
+TABLE trunkgroup
+CVXISUP720@GPSA.GPS|0|1|1|1|t|t|GPS|GPSA|
+CVXISUP722@GPSA.GPS|0|1|2|1|t|t|GPS|GPSA|
+CVXISUP724@GPSA.GPS|0|1|2|1|t|t|GPS|GPSA|
+CVXISUP726@GPSA.GPS|0|1|2|1|t|t|GPS|GPSA|
+CVXISUP728@GPSA.GPS|0|1|2|1|t|t|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|0|1|3|1|f|f|GPS|GPSA|
+CVXISUP721@GPSB.GPS|0|1|1|1|t|t|GPS|GPSB|
+CVXISUP723@GPSB.GPS|0|1|2|1|t|t|GPS|GPSB|
+CVXISUP725@GPSB.GPS|0|1|2|1|t|t|GPS|GPSB|
+CVXISUP727@GPSB.GPS|0|1|2|1|t|t|GPS|GPSB|
+CVXISUP729@GPSB.GPS|0|1|2|1|t|t|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|0|1|3|1|f|f|GPS|GPSB|
+TABLE trunk
+CVXISUP720@GPSA.GPS|1|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.1|GPS|GPSA|
+CVXISUP720@GPSA.GPS|2|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.2|GPS|GPSA|
+CVXISUP720@GPSA.GPS|3|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.3|GPS|GPSA|
+CVXISUP720@GPSA.GPS|4|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.4|GPS|GPSA|
+CVXISUP720@GPSA.GPS|5|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.5|GPS|GPSA|
+CVXISUP720@GPSA.GPS|6|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.6|GPS|GPSA|
+CVXISUP720@GPSA.GPS|7|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.7|GPS|GPSA|
+CVXISUP720@GPSA.GPS|8|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.8|GPS|GPSA|
+CVXISUP720@GPSA.GPS|9|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.9|GPS|GPSA|
+CVXISUP720@GPSA.GPS|10|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.10|GPS|GPSA|
+CVXISUP720@GPSA.GPS|11|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.11|GPS|GPSA|
+CVXISUP720@GPSA.GPS|12|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.12|GPS|GPSA|
+CVXISUP720@GPSA.GPS|13|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.13|GPS|GPSA|
+CVXISUP720@GPSA.GPS|14|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.14|GPS|GPSA|
+CVXISUP720@GPSA.GPS|15|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.15|GPS|GPSA|
+CVXISUP720@GPSA.GPS|16|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.16|GPS|GPSA|
+CVXISUP720@GPSA.GPS|17|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.17|GPS|GPSA|
+CVXISUP720@GPSA.GPS|18|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.18|GPS|GPSA|
+CVXISUP720@GPSA.GPS|19|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.19|GPS|GPSA|
+CVXISUP720@GPSA.GPS|20|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.20|GPS|GPSA|
+CVXISUP720@GPSA.GPS|21|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.21|GPS|GPSA|
+CVXISUP720@GPSA.GPS|22|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.22|GPS|GPSA|
+CVXISUP720@GPSA.GPS|23|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.23|GPS|GPSA|
+CVXISUP720@GPSA.GPS|24|GPSA_CVX6.DS3|GPSA_CVX6.DS3.5.24|GPS|GPSA|
+CVXISUP722@GPSA.GPS|1|GPSA_CVX6.DS3|GPSA_CVX6.DS3.6.1|GPS|GPSA|
+CVXISUP722@GPSA.GPS|2|GPSA_CVX6.DS3|GPSA_CVX6.DS3.6.2|GPS|GPSA|
+CVXISUP722@GPSA.GPS|3|GPSA_CVX6.DS3|GPSA_CVX6.DS3.6.3|GPS|GPSA|
+CVXISUP724@GPSA.GPS|1|GPSA_CVX6.DS3|GPSA_CVX6.DS3.6.4|GPS|GPSA|
+CVXISUP724@GPSA.GPS|2|GPSA_CVX6.DS3|GPSA_CVX6.DS3.6.5|GPS|GPSA|
+CVXISUP726@GPSA.GPS|1|GPSA_CVX6.DS3|GPSA_CVX6.DS3.6.6|GPS|GPSA|
+CVXISUP728@GPSA.GPS|1|GPSA_CVX6.DS3|GPSA_CVX6.DS3.6.7|GPS|GPSA|
+CVXISUP728@GPSA.GPS|2|GPSA_CVX6.DS3|GPSA_CVX6.DS3.6.8|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|1|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.1|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|2|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.2|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|3|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.3|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|4|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.4|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|5|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.5|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|6|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.6|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|7|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.7|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|8|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.8|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|9|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.9|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|10|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.10|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|11|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.11|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|12|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.12|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|13|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.13|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|14|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.14|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|15|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.15|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|16|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.16|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|17|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.17|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|18|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.18|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|19|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.19|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|20|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.20|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|21|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.21|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|22|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.22|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|23|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.23|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|24|GPSA_CVX6.DS3|GPSA_CVX6.DS3.1.24|GPS|GPSA|
+CVXISUP721@GPSB.GPS|1|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.1|GPS|GPSB|
+CVXISUP721@GPSB.GPS|2|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.2|GPS|GPSB|
+CVXISUP721@GPSB.GPS|3|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.3|GPS|GPSB|
+CVXISUP721@GPSB.GPS|4|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.4|GPS|GPSB|
+CVXISUP721@GPSB.GPS|5|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.5|GPS|GPSB|
+CVXISUP721@GPSB.GPS|6|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.6|GPS|GPSB|
+CVXISUP721@GPSB.GPS|7|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.7|GPS|GPSB|
+CVXISUP721@GPSB.GPS|8|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.8|GPS|GPSB|
+CVXISUP721@GPSB.GPS|9|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.9|GPS|GPSB|
+CVXISUP721@GPSB.GPS|10|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.10|GPS|GPSB|
+CVXISUP721@GPSB.GPS|11|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.11|GPS|GPSB|
+CVXISUP721@GPSB.GPS|12|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.12|GPS|GPSB|
+CVXISUP721@GPSB.GPS|13|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.13|GPS|GPSB|
+CVXISUP721@GPSB.GPS|14|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.14|GPS|GPSB|
+CVXISUP721@GPSB.GPS|15|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.15|GPS|GPSB|
+CVXISUP721@GPSB.GPS|16|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.16|GPS|GPSB|
+CVXISUP721@GPSB.GPS|17|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.17|GPS|GPSB|
+CVXISUP721@GPSB.GPS|18|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.18|GPS|GPSB|
+CVXISUP721@GPSB.GPS|19|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.19|GPS|GPSB|
+CVXISUP721@GPSB.GPS|20|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.20|GPS|GPSB|
+CVXISUP721@GPSB.GPS|21|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.21|GPS|GPSB|
+CVXISUP721@GPSB.GPS|22|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.22|GPS|GPSB|
+CVXISUP721@GPSB.GPS|23|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.23|GPS|GPSB|
+CVXISUP721@GPSB.GPS|24|GPSB_CVX7.DS3|GPSB_CVX7.DS3.5.24|GPS|GPSB|
+CVXISUP723@GPSB.GPS|1|GPSB_CVX7.DS3|GPSB_CVX7.DS3.6.1|GPS|GPSB|
+CVXISUP723@GPSB.GPS|2|GPSB_CVX7.DS3|GPSB_CVX7.DS3.6.2|GPS|GPSB|
+CVXISUP723@GPSB.GPS|3|GPSB_CVX7.DS3|GPSB_CVX7.DS3.6.3|GPS|GPSB|
+CVXISUP725@GPSB.GPS|1|GPSB_CVX7.DS3|GPSB_CVX7.DS3.6.4|GPS|GPSB|
+CVXISUP725@GPSB.GPS|2|GPSB_CVX7.DS3|GPSB_CVX7.DS3.6.5|GPS|GPSB|
+CVXISUP727@GPSB.GPS|1|GPSB_CVX7.DS3|GPSB_CVX7.DS3.6.6|GPS|GPSB|
+CVXISUP729@GPSB.GPS|1|GPSB_CVX7.DS3|GPSB_CVX7.DS3.6.7|GPS|GPSB|
+CVXISUP729@GPSB.GPS|2|GPSB_CVX7.DS3|GPSB_CVX7.DS3.6.8|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|1|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.1|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|2|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.2|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|3|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.3|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|4|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.4|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|5|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.5|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|6|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.6|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|7|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.7|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|8|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.8|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|9|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.9|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|10|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.10|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|11|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.11|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|12|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.12|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|13|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.13|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|14|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.14|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|15|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.15|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|16|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.16|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|17|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.17|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|18|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.18|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|19|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.19|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|20|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.20|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|21|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.21|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|22|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.22|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|23|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.23|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|24|GPSB_CVX7.DS3|GPSB_CVX7.DS3.1.24|GPS|GPSB|
+TABLE ss7pathset
+GPS_SS7GW|-1|15042|GPS|GPSA|
+GPS_SS7GW|-1|15043|GPS|GPSB|
+TABLE ss7path
+0|GPS_SS7GW|1|GPS|GPSA|
+1|GPS_SS7GW|2|GPS|GPSA|
+0|GPS_SS7GW|1|GPS|GPSB|
+1|GPS_SS7GW|2|GPS|GPSB|
+TABLE routeset
+RS_TTFGPS1|GPSA|TTF_GPS1|GPS_SS7GW|T|GPS|GPSA|
+RS_DMS500|GPSA|DMS500|GPS_SS7GW|T|GPS|GPSA|
+RS_TTFGPS2|GPSB|TTF_GPS2|GPS_SS7GW|T|GPS|GPSB|
+RS_DMS500|GPSB|DMS500|GPS_SS7GW|T|GPS|GPSB|
+TABLE isupcircuitgroup
+CG_TTFGPS1|RS_TTFGPS1|GPS|GPSA|
+CG_DMS500|RS_DMS500|GPS|GPSA|
+CG_TTFGPS2|RS_TTFGPS2|GPS|GPSB|
+CG_DMS500|RS_DMS500|GPS|GPSB|
+TABLE isuptrunkgroup
+CVXISUP720@GPSA.GPS|t|t|f|8|t|t|t|t|t|t|t|t|t|t|t|t|t|t|english|GPS|GPSA|
+CVXISUP722@GPSA.GPS|t|t|f|8|t|t|t|t|t|t|t|t|t|t|t|t|t|t|english|GPS|GPSA|
+CVXISUP724@GPSA.GPS|t|t|f|8|t|t|t|t|t|t|t|t|t|t|t|t|t|t|english|GPS|GPSA|
+CVXISUP726@GPSA.GPS|t|t|f|8|t|t|t|t|t|t|t|t|t|t|t|t|t|t|english|GPS|GPSA|
+CVXISUP728@GPSA.GPS|t|t|f|8|t|t|t|t|t|t|t|t|t|t|t|t|t|t|english|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|f|f|f|8|f|f|f|f|f|f|f|f|f|f|f|f|f|f|english|GPS|GPSA|
+CVXISUP721@GPSB.GPS|t|t|f|8|t|t|t|t|t|t|t|t|t|t|t|t|t|t|english|GPS|GPSB|
+CVXISUP723@GPSB.GPS|t|t|f|8|t|t|t|t|t|t|t|t|t|t|t|t|t|t|english|GPS|GPSB|
+CVXISUP725@GPSB.GPS|t|t|f|8|t|t|t|t|t|t|t|t|t|t|t|t|t|t|english|GPS|GPSB|
+CVXISUP727@GPSB.GPS|t|t|f|8|t|t|t|t|t|t|t|t|t|t|t|t|t|t|english|GPS|GPSB|
+CVXISUP729@GPSB.GPS|t|t|f|8|t|t|t|t|t|t|t|t|t|t|t|t|t|t|english|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|f|f|f|8|f|f|f|f|f|f|f|f|f|f|f|f|f|f|english|GPS|GPSB|
+TABLE isupcircuit
+1|CVXISUP720@GPSA.GPS|25|CG_TTFGPS1|GPS|GPSA|
+2|CVXISUP720@GPSA.GPS|26|CG_TTFGPS1|GPS|GPSA|
+3|CVXISUP720@GPSA.GPS|27|CG_TTFGPS1|GPS|GPSA|
+4|CVXISUP720@GPSA.GPS|28|CG_TTFGPS1|GPS|GPSA|
+5|CVXISUP720@GPSA.GPS|29|CG_TTFGPS1|GPS|GPSA|
+6|CVXISUP720@GPSA.GPS|30|CG_TTFGPS1|GPS|GPSA|
+7|CVXISUP720@GPSA.GPS|31|CG_TTFGPS1|GPS|GPSA|
+8|CVXISUP720@GPSA.GPS|32|CG_TTFGPS1|GPS|GPSA|
+9|CVXISUP720@GPSA.GPS|33|CG_TTFGPS1|GPS|GPSA|
+10|CVXISUP720@GPSA.GPS|34|CG_TTFGPS1|GPS|GPSA|
+11|CVXISUP720@GPSA.GPS|35|CG_TTFGPS1|GPS|GPSA|
+12|CVXISUP720@GPSA.GPS|36|CG_TTFGPS1|GPS|GPSA|
+13|CVXISUP720@GPSA.GPS|37|CG_TTFGPS1|GPS|GPSA|
+14|CVXISUP720@GPSA.GPS|38|CG_TTFGPS1|GPS|GPSA|
+15|CVXISUP720@GPSA.GPS|39|CG_TTFGPS1|GPS|GPSA|
+16|CVXISUP720@GPSA.GPS|40|CG_TTFGPS1|GPS|GPSA|
+17|CVXISUP720@GPSA.GPS|41|CG_TTFGPS1|GPS|GPSA|
+18|CVXISUP720@GPSA.GPS|42|CG_TTFGPS1|GPS|GPSA|
+19|CVXISUP720@GPSA.GPS|43|CG_TTFGPS1|GPS|GPSA|
+20|CVXISUP720@GPSA.GPS|44|CG_TTFGPS1|GPS|GPSA|
+21|CVXISUP720@GPSA.GPS|45|CG_TTFGPS1|GPS|GPSA|
+22|CVXISUP720@GPSA.GPS|46|CG_TTFGPS1|GPS|GPSA|
+23|CVXISUP720@GPSA.GPS|47|CG_TTFGPS1|GPS|GPSA|
+24|CVXISUP720@GPSA.GPS|48|CG_TTFGPS1|GPS|GPSA|
+1|CVXISUP722@GPSA.GPS|49|CG_TTFGPS1|GPS|GPSA|
+2|CVXISUP722@GPSA.GPS|50|CG_TTFGPS1|GPS|GPSA|
+3|CVXISUP722@GPSA.GPS|51|CG_TTFGPS1|GPS|GPSA|
+1|CVXISUP724@GPSA.GPS|52|CG_TTFGPS1|GPS|GPSA|
+2|CVXISUP724@GPSA.GPS|53|CG_TTFGPS1|GPS|GPSA|
+1|CVXISUP726@GPSA.GPS|54|CG_TTFGPS1|GPS|GPSA|
+1|CVXISUP728@GPSA.GPS|55|CG_TTFGPS1|GPS|GPSA|
+2|CVXISUP728@GPSA.GPS|56|CG_TTFGPS1|GPS|GPSA|
+1|TG1_DMS500@GPSA.GPS|1|CG_DMS500|GPS|GPSA|
+2|TG1_DMS500@GPSA.GPS|2|CG_DMS500|GPS|GPSA|
+3|TG1_DMS500@GPSA.GPS|3|CG_DMS500|GPS|GPSA|
+4|TG1_DMS500@GPSA.GPS|4|CG_DMS500|GPS|GPSA|
+5|TG1_DMS500@GPSA.GPS|5|CG_DMS500|GPS|GPSA|
+6|TG1_DMS500@GPSA.GPS|6|CG_DMS500|GPS|GPSA|
+7|TG1_DMS500@GPSA.GPS|7|CG_DMS500|GPS|GPSA|
+8|TG1_DMS500@GPSA.GPS|8|CG_DMS500|GPS|GPSA|
+9|TG1_DMS500@GPSA.GPS|9|CG_DMS500|GPS|GPSA|
+10|TG1_DMS500@GPSA.GPS|10|CG_DMS500|GPS|GPSA|
+11|TG1_DMS500@GPSA.GPS|11|CG_DMS500|GPS|GPSA|
+12|TG1_DMS500@GPSA.GPS|12|CG_DMS500|GPS|GPSA|
+13|TG1_DMS500@GPSA.GPS|13|CG_DMS500|GPS|GPSA|
+14|TG1_DMS500@GPSA.GPS|14|CG_DMS500|GPS|GPSA|
+15|TG1_DMS500@GPSA.GPS|15|CG_DMS500|GPS|GPSA|
+16|TG1_DMS500@GPSA.GPS|16|CG_DMS500|GPS|GPSA|
+17|TG1_DMS500@GPSA.GPS|17|CG_DMS500|GPS|GPSA|
+18|TG1_DMS500@GPSA.GPS|18|CG_DMS500|GPS|GPSA|
+19|TG1_DMS500@GPSA.GPS|19|CG_DMS500|GPS|GPSA|
+20|TG1_DMS500@GPSA.GPS|20|CG_DMS500|GPS|GPSA|
+21|TG1_DMS500@GPSA.GPS|21|CG_DMS500|GPS|GPSA|
+22|TG1_DMS500@GPSA.GPS|22|CG_DMS500|GPS|GPSA|
+23|TG1_DMS500@GPSA.GPS|23|CG_DMS500|GPS|GPSA|
+24|TG1_DMS500@GPSA.GPS|24|CG_DMS500|GPS|GPSA|
+1|CVXISUP721@GPSB.GPS|25|CG_TTFGPS2|GPS|GPSB|
+2|CVXISUP721@GPSB.GPS|26|CG_TTFGPS2|GPS|GPSB|
+3|CVXISUP721@GPSB.GPS|27|CG_TTFGPS2|GPS|GPSB|
+4|CVXISUP721@GPSB.GPS|28|CG_TTFGPS2|GPS|GPSB|
+5|CVXISUP721@GPSB.GPS|29|CG_TTFGPS2|GPS|GPSB|
+6|CVXISUP721@GPSB.GPS|30|CG_TTFGPS2|GPS|GPSB|
+7|CVXISUP721@GPSB.GPS|31|CG_TTFGPS2|GPS|GPSB|
+8|CVXISUP721@GPSB.GPS|32|CG_TTFGPS2|GPS|GPSB|
+9|CVXISUP721@GPSB.GPS|33|CG_TTFGPS2|GPS|GPSB|
+10|CVXISUP721@GPSB.GPS|34|CG_TTFGPS2|GPS|GPSB|
+11|CVXISUP721@GPSB.GPS|35|CG_TTFGPS2|GPS|GPSB|
+12|CVXISUP721@GPSB.GPS|36|CG_TTFGPS2|GPS|GPSB|
+13|CVXISUP721@GPSB.GPS|37|CG_TTFGPS2|GPS|GPSB|
+14|CVXISUP721@GPSB.GPS|38|CG_TTFGPS2|GPS|GPSB|
+15|CVXISUP721@GPSB.GPS|39|CG_TTFGPS2|GPS|GPSB|
+16|CVXISUP721@GPSB.GPS|40|CG_TTFGPS2|GPS|GPSB|
+17|CVXISUP721@GPSB.GPS|41|CG_TTFGPS2|GPS|GPSB|
+18|CVXISUP721@GPSB.GPS|42|CG_TTFGPS2|GPS|GPSB|
+19|CVXISUP721@GPSB.GPS|43|CG_TTFGPS2|GPS|GPSB|
+20|CVXISUP721@GPSB.GPS|44|CG_TTFGPS2|GPS|GPSB|
+21|CVXISUP721@GPSB.GPS|45|CG_TTFGPS2|GPS|GPSB|
+22|CVXISUP721@GPSB.GPS|46|CG_TTFGPS2|GPS|GPSB|
+23|CVXISUP721@GPSB.GPS|47|CG_TTFGPS2|GPS|GPSB|
+24|CVXISUP721@GPSB.GPS|48|CG_TTFGPS2|GPS|GPSB|
+1|CVXISUP723@GPSB.GPS|49|CG_TTFGPS2|GPS|GPSB|
+2|CVXISUP723@GPSB.GPS|50|CG_TTFGPS2|GPS|GPSB|
+3|CVXISUP723@GPSB.GPS|51|CG_TTFGPS2|GPS|GPSB|
+1|CVXISUP725@GPSB.GPS|52|CG_TTFGPS2|GPS|GPSB|
+2|CVXISUP725@GPSB.GPS|53|CG_TTFGPS2|GPS|GPSB|
+1|CVXISUP727@GPSB.GPS|54|CG_TTFGPS2|GPS|GPSB|
+1|CVXISUP729@GPSB.GPS|55|CG_TTFGPS2|GPS|GPSB|
+2|CVXISUP729@GPSB.GPS|56|CG_TTFGPS2|GPS|GPSB|
+1|TG2_DMS500@GPSB.GPS|25|CG_DMS500|GPS|GPSB|
+2|TG2_DMS500@GPSB.GPS|26|CG_DMS500|GPS|GPSB|
+3|TG2_DMS500@GPSB.GPS|27|CG_DMS500|GPS|GPSB|
+4|TG2_DMS500@GPSB.GPS|28|CG_DMS500|GPS|GPSB|
+5|TG2_DMS500@GPSB.GPS|29|CG_DMS500|GPS|GPSB|
+6|TG2_DMS500@GPSB.GPS|30|CG_DMS500|GPS|GPSB|
+7|TG2_DMS500@GPSB.GPS|31|CG_DMS500|GPS|GPSB|
+8|TG2_DMS500@GPSB.GPS|32|CG_DMS500|GPS|GPSB|
+9|TG2_DMS500@GPSB.GPS|33|CG_DMS500|GPS|GPSB|
+10|TG2_DMS500@GPSB.GPS|34|CG_DMS500|GPS|GPSB|
+11|TG2_DMS500@GPSB.GPS|35|CG_DMS500|GPS|GPSB|
+12|TG2_DMS500@GPSB.GPS|36|CG_DMS500|GPS|GPSB|
+13|TG2_DMS500@GPSB.GPS|37|CG_DMS500|GPS|GPSB|
+14|TG2_DMS500@GPSB.GPS|38|CG_DMS500|GPS|GPSB|
+15|TG2_DMS500@GPSB.GPS|39|CG_DMS500|GPS|GPSB|
+16|TG2_DMS500@GPSB.GPS|40|CG_DMS500|GPS|GPSB|
+17|TG2_DMS500@GPSB.GPS|41|CG_DMS500|GPS|GPSB|
+18|TG2_DMS500@GPSB.GPS|42|CG_DMS500|GPS|GPSB|
+19|TG2_DMS500@GPSB.GPS|43|CG_DMS500|GPS|GPSB|
+20|TG2_DMS500@GPSB.GPS|44|CG_DMS500|GPS|GPSB|
+21|TG2_DMS500@GPSB.GPS|45|CG_DMS500|GPS|GPSB|
+22|TG2_DMS500@GPSB.GPS|46|CG_DMS500|GPS|GPSB|
+23|TG2_DMS500@GPSB.GPS|47|CG_DMS500|GPS|GPSB|
+24|TG2_DMS500@GPSB.GPS|48|CG_DMS500|GPS|GPSB|
+TABLE gr394circuitgroup
+CG_TTFGPS1|GPS|GPSA|
+CG_DMS500|GPS|GPSA|
+CG_TTFGPS2|GPS|GPSB|
+CG_DMS500|GPS|GPSB|
+TABLE gr394trunkgroup
+CVXISUP720@GPSA.GPS|GPS|GPSA|
+CVXISUP722@GPSA.GPS|GPS|GPSA|
+CVXISUP724@GPSA.GPS|GPS|GPSA|
+CVXISUP726@GPSA.GPS|GPS|GPSA|
+CVXISUP728@GPSA.GPS|GPS|GPSA|
+TG1_DMS500@GPSA.GPS|GPS|GPSA|
+CVXISUP721@GPSB.GPS|GPS|GPSB|
+CVXISUP723@GPSB.GPS|GPS|GPSB|
+CVXISUP725@GPSB.GPS|GPS|GPSB|
+CVXISUP727@GPSB.GPS|GPS|GPSB|
+CVXISUP729@GPSB.GPS|GPS|GPSB|
+TG2_DMS500@GPSB.GPS|GPS|GPSB|
+TABLE gr394circuit
+1|CVXISUP720@GPSA.GPS|GPS|GPSA|
+2|CVXISUP720@GPSA.GPS|GPS|GPSA|
+3|CVXISUP720@GPSA.GPS|GPS|GPSA|
+4|CVXISUP720@GPSA.GPS|GPS|GPSA|
+5|CVXISUP720@GPSA.GPS|GPS|GPSA|
+6|CVXISUP720@GPSA.GPS|GPS|GPSA|
+7|CVXISUP720@GPSA.GPS|GPS|GPSA|
+8|CVXISUP720@GPSA.GPS|GPS|GPSA|
+9|CVXISUP720@GPSA.GPS|GPS|GPSA|
+10|CVXISUP720@GPSA.GPS|GPS|GPSA|
+11|CVXISUP720@GPSA.GPS|GPS|GPSA|
+12|CVXISUP720@GPSA.GPS|GPS|GPSA|
+13|CVXISUP720@GPSA.GPS|GPS|GPSA|
+14|CVXISUP720@GPSA.GPS|GPS|GPSA|
+15|CVXISUP720@GPSA.GPS|GPS|GPSA|
+16|CVXISUP720@GPSA.GPS|GPS|GPSA|
+17|CVXISUP720@GPSA.GPS|GPS|GPSA|
+18|CVXISUP720@GPSA.GPS|GPS|GPSA|
+19|CVXISUP720@GPSA.GPS|GPS|GPSA|
+20|CVXISUP720@GPSA.GPS|GPS|GPSA|
+21|CVXISUP720@GPSA.GPS|GPS|GPSA|
+22|CVXISUP720@GPSA.GPS|GPS|GPSA|
+23|CVXISUP720@GPSA.GPS|GPS|GPSA|
+24|CVXISUP720@GPSA.GPS|GPS|GPSA|
+1|CVXISUP722@GPSA.GPS|GPS|GPSA|
+2|CVXISUP722@GPSA.GPS|GPS|GPSA|
+3|CVXISUP722@GPSA.GPS|GPS|GPSA|
+1|CVXISUP724@GPSA.GPS|GPS|GPSA|
+2|CVXISUP724@GPSA.GPS|GPS|GPSA|
+1|CVXISUP726@GPSA.GPS|GPS|GPSA|
+1|CVXISUP728@GPSA.GPS|GPS|GPSA|
+2|CVXISUP728@GPSA.GPS|GPS|GPSA|
+1|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+2|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+3|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+4|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+5|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+6|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+7|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+8|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+9|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+10|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+11|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+12|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+13|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+14|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+15|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+16|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+17|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+18|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+19|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+20|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+21|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+22|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+23|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+24|TG1_DMS500@GPSA.GPS|GPS|GPSA|
+1|CVXISUP721@GPSB.GPS|GPS|GPSB|
+2|CVXISUP721@GPSB.GPS|GPS|GPSB|
+3|CVXISUP721@GPSB.GPS|GPS|GPSB|
+4|CVXISUP721@GPSB.GPS|GPS|GPSB|
+5|CVXISUP721@GPSB.GPS|GPS|GPSB|
+6|CVXISUP721@GPSB.GPS|GPS|GPSB|
+7|CVXISUP721@GPSB.GPS|GPS|GPSB|
+8|CVXISUP721@GPSB.GPS|GPS|GPSB|
+9|CVXISUP721@GPSB.GPS|GPS|GPSB|
+10|CVXISUP721@GPSB.GPS|GPS|GPSB|
+11|CVXISUP721@GPSB.GPS|GPS|GPSB|
+12|CVXISUP721@GPSB.GPS|GPS|GPSB|
+13|CVXISUP721@GPSB.GPS|GPS|GPSB|
+14|CVXISUP721@GPSB.GPS|GPS|GPSB|
+15|CVXISUP721@GPSB.GPS|GPS|GPSB|
+16|CVXISUP721@GPSB.GPS|GPS|GPSB|
+17|CVXISUP721@GPSB.GPS|GPS|GPSB|
+18|CVXISUP721@GPSB.GPS|GPS|GPSB|
+19|CVXISUP721@GPSB.GPS|GPS|GPSB|
+20|CVXISUP721@GPSB.GPS|GPS|GPSB|
+21|CVXISUP721@GPSB.GPS|GPS|GPSB|
+22|CVXISUP721@GPSB.GPS|GPS|GPSB|
+23|CVXISUP721@GPSB.GPS|GPS|GPSB|
+24|CVXISUP721@GPSB.GPS|GPS|GPSB|
+1|CVXISUP723@GPSB.GPS|GPS|GPSB|
+2|CVXISUP723@GPSB.GPS|GPS|GPSB|
+3|CVXISUP723@GPSB.GPS|GPS|GPSB|
+1|CVXISUP725@GPSB.GPS|GPS|GPSB|
+2|CVXISUP725@GPSB.GPS|GPS|GPSB|
+1|CVXISUP727@GPSB.GPS|GPS|GPSB|
+1|CVXISUP729@GPSB.GPS|GPS|GPSB|
+2|CVXISUP729@GPSB.GPS|GPS|GPSB|
+1|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+2|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+3|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+4|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+5|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+6|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+7|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+8|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+9|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+10|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+11|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+12|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+13|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+14|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+15|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+16|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+17|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+18|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+19|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+20|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+21|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+22|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+23|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+24|TG2_DMS500@GPSB.GPS|GPS|GPSB|
+TABLE defaultroute
+GPSA_CVX6|CVXISUP722@GPSA.GPS|GPS|GPSA|
+GPSB_CVX7|CVXISUP723@GPSB.GPS|GPS|GPSB|

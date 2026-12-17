@@ -1,0 +1,17 @@
+(define $buffer   (fetch def-transport 0 0))
+(define $protocol (fetch def-transport 0 1))
+
+(app "Transport Configuration" add -
+
+   (foreach $ss (select def-metable (0) Softswitch)
+   (
+      (context $ss[1] $ss[4])
+      
+      (build <Transport Configuration>
+      (
+         $buffer
+         (qjoin \ TID_ $protocol _ $ss[1] $ss[4])
+         (build <TransportLayerType>( "$protocol" ))
+      ))
+   ))
+)

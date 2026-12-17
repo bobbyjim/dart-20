@@ -1,0 +1,12 @@
+TABLE variant
+ANSI|ITU_BASIC|ITU_INTERNATIONAL|CHINESE|
+TABLE util-direction
+TWO_WAY|OUTGOING|INCOMING|
+TABLE util-selectionpolicy
+null|ASEQ|DSEQ|MIDL|LIDL|
+TABLE util-dialplan
+ANSI_ISUP_dp|SPANISH_ISUP_dp|ETSI_dp|NAPRI_dp|
+TABLE doc-network-service-provider
+Svc Provider Table Name|Svc Provider Column Number|
+TABLE util-network-service-provider
+dart-spp-table|0|

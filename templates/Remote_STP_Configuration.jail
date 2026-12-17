@@ -1,0 +1,9 @@
+(app "Remote STP Configuration" add null,null
+  (define $code RemoteSTPPointCode)
+  (build <Remote STP Configuration>
+  (
+    "INET_SCP"
+    (build <SS7 Network ID Name> ($NIDname))
+    (q (2nd (1st (select default (0) $code))))
+   ))
+ )

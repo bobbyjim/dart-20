@@ -1,0 +1,26 @@
+(app DesiredConfiguration update -
+
+   (foreach $ss (select def-instance (2 3) 0ss_load)
+   (
+      (context $ss[0] $ss[1])
+      
+      (build <DesiredConfiguration>
+      (
+         (build <First Active>
+         (
+            "Warm Standby"
+         ))
+      ))
+
+      (build <DesiredConfiguration>
+      (
+         (build <Instance Specific>
+         (
+          [ <2>
+          "Active"
+          "Warm Standby"
+          ]
+         ))
+      ))
+   ))
+)

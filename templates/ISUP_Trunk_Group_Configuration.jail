@@ -1,0 +1,119 @@
+
+<!======================================================================>
+<!
+<! Last updated: 29 June 2001
+<!
+<! Application Name: ANSI ISUP Trunk Group Configuration
+<!
+<!   { <ISUP Trunk Group Configuration>
+<!     { <GR394 Trunk Group Data>
+<! 1.     { <Bearer Capability List>
+<!          [ <up to 4 of these>
+<!             { <Bearer Capability>
+<!                one of: "Speech|64kbps UDI|64kbps RDI|3.1kHz Audio" }
+<!          ]
+<!        }
+<! 2.     "Circuit Group Name"
+<! 3.     Confusion msg (true|false)
+<! 4.     { <Dial Plan DB Data> "ANSI_ISUP_dp|SPANISH_ISUP_dp|ETSI_dp|NAPRI_dp" }
+<! 5.     { <Direction DB Data> "TWO_WAY|OUTGOING|INCOMING" }
+<! 6.     Echo suppression (true|false)
+<! 7.     Hop counter (true|false)
+<!        { <LNP Info> 
+<! 8.       "default jip"
+<! 9.       signal ported number (true|false)
+<!        }
+<!        { <Pass Thru Parameters>  ** all of these are (true|false) **
+<! 10.      access transport
+<! 11.      calling party num
+<! 12.      carrier id
+<! 13.      charge num and oli
+<! 14.      generic addr
+<! 15.      generic name
+<! 16.      jip
+<! 17.      orig called num
+<! 18.      redirect cap
+<! 19.      redirect counter
+<! 20.      redirect info
+<! 21.      redirect num
+<!        }
+<! 22.    { <Preferred Language DB Data> "A-SPANISH|E-ENGLISH|etc..." }
+<! 23.    Satellite (true|false)
+<! 24.    { <Selection Policy DB Data> "ASEQ|DSEQ|MIDL|LIDL" }
+<! 25.    "Trunk name"
+<!        }
+<!     }
+<!  }
+<!======================================================================>
+
+(app "ISUP Trunk Group Configuration" add -
+
+   (foreach $row (fetch gr394trunkgroup)
+   (
+      (define $resgrp    (1st (select resourcegroup  (0) $row[0])))
+      (define $trunk     (1st (select trunkgroup     (0) $row[0])))
+      (define $isuptrunk (1st (select isuptrunkgroup (0) $row[0])))
+      (define $circuitgp (1st (select isupcircuit    (1) $row[0])))
+      
+      (context $row[1] $row[2])
+      (build <ISUP Trunk Group Configuration>
+      (
+         (build <GR394 Trunk Group Data>
+         (
+            (build <Bearer Capability List>
+            (
+               (if (equals $trunk[2] 1)
+                   (
+                      (build <Bearer Capability> ( "Speech"       ))
+                      (build <Bearer Capability> ( "64kbps UDI"   ))
+                      (build <Bearer Capability> ( "64kbps RDI"   ))
+                      (build <Bearer Capability> ( "3.1kHz Audio" ))
+                   )
+               )
+            ))
+            "$circuitgp[3]"
+            (build <CLLI DB Data>
+            (
+              (q (1st (split \@ $row[0])) )
+            ))
+            (build <Companding Law DB Data> ( "MU_LAW" ))
+            false
+            (build <Dial Plan DB Data> 
+            (
+               (q(fetch def-preferences 0 3))
+            ))
+            (build <Direction DB Data> 
+            (
+               (q(fetch util-direction 0 $trunk[1] ))
+            ))
+            true
+            (if (equals $isuptrunk[6] t) true false)
+            (build <LNP Info> ( "123456" false ))
+            (build <Pass Thru Parameters>
+            (
+               (if (equals $isuptrunk[14] t) true false)
+               (if (equals $isuptrunk[7]  t) true false)
+               (if (equals $isuptrunk[9]  t) true false)
+               (if (equals $isuptrunk[8]  t) true false)
+               (if (equals $isuptrunk[15] t) true false)
+               (if (equals $isuptrunk[16] t) true false)
+               (if (equals $isuptrunk[10] t) true false)
+               (if (equals $isuptrunk[11] t) true false)
+               (if (equals $isuptrunk[17] t) true false)
+               (if (equals $isuptrunk[18] t) true false)
+               (if (equals $isuptrunk[13] t) true false)
+               (if (equals $isuptrunk[12] t) true false)
+            ))
+            (build <Preferred Language DB Data> 
+            (
+               (q (fetch def-preferences 0 0))
+            ))
+            false
+            (build <Selection Policy DB Data>
+            (
+               (q (fetch util-selectionpolicy 0 $trunk[3]))
+            ))
+         ))
+      ))
+   ))
+)

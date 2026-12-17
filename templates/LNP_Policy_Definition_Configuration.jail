@@ -1,0 +1,18 @@
+(app "LNP Policy Definition Configuration" add null,null
+
+   (foreach $row (fetch country)
+   (
+      (build <LNP Policy Definition Configuration>
+      (
+        "$row[0]"
+        "SubSystem"
+        "LNP"
+      ))
+      (build <LNP Policy Definition Configuration>
+      (
+         "$row[0]"
+         "OffBoard Trigger Criteria Type"
+         "ICC"
+      ))
+   ))
+)

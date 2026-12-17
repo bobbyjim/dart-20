@@ -1,0 +1,34 @@
+(define starsaction ($name)
+(join \
+
+   (define $slist (sort (select staction (0) $name) 3))
+   
+   (array $slist
+      (foreach $staction $slist
+      (
+         (build <Screening/Translation Action>
+         (
+            (build <Call Type Name>
+            ( 
+               "$name" 
+            ))
+
+            (qjoin \ $staction[2] - $staction[3])
+                            
+            (if (gt $staction[4] 0)
+
+               ((build <Parameter>
+               (
+                  (q (2nd (selectFirst parameter (0) $staction[4])))
+                  (q (3rd (selectFirst parameter (0) $staction[4])))                  
+               )))
+               
+               (join \s [ <0> ] )
+            )
+                        
+            $staction[3]
+            "$staction[2]"
+         ))
+      ))
+   )
+))

@@ -1,0 +1,16 @@
+(define ntsannouncement ($name $id $parent)
+
+   (build <NTS Announcement>
+   (
+      (define $annc   (1st (select ntsannouncement (0) $id)))
+      (define $par    (1st (select ntslogicnode (0) $parent)))
+      
+      "$annc[1]"
+      (build <NTS Customer Name>( "#customer" ))
+      "$name"
+      "Announcement"
+      "$par[2]"
+      (build <NTS Profile Name>( "#profile" ))
+      $annc[2]
+   ))
+)

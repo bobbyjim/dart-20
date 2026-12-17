@@ -1,0 +1,532 @@
+<!======================================================================>
+<! Tst1Base_agwy_3.txt - Access (Media) Gateway Datafill 
+<!   
+<! Author:  Christine Torres (hern) 
+<! Release: CS3K 3.0 (Mgc 2.0/2.1)
+<! Lab:     TST1                   
+<!======================================================================>
+<! Date         | Update Author         | Reason Comments    
+<!======================================================================>
+<! 19 Feb 01    | hern                  | creation          
+<! 16 Apr 01    | taharms               | updated Comments, etc. 
+<! 29 Apr 01    | taharms               | updated Protocol Configuration
+<! 29 Apr 01    | taharms               | added Endpoint Group Configuration
+<! 08 May 01    | taharms               | updated Transport Configuration
+<! 16 May 01	| hern			| updated Protocol Configuration
+<! 25 May 01	| taharms   		| updated ME names to less than 8 chars
+<! 30 May 01	| taharms   		| updated ME names to less than 6 chars
+<!======================================================================>
+
+<!======================================================================>
+<!
+<! Application Name: Transport Configuration
+<!						
+<! 1. Buffer Size:          <Integer: 8192..65535>			
+<! 2. Transport ID:         <Varchar>				
+<! 3. Transport Layer Type: <Varchar>			
+<!						
+<!======================================================================>
+
+<!====================================>
+<! Site South CVX Austin
+<!====================================>
+
+@APP "Transport Configuration"
+@OP add
+@CTX "South", "Aus"
+
+{ <Transport Configuration>
+  10000
+  "TID_UDP_1"
+  { <TransportLayerType> "UDP" }
+}
+
+<!====================================>
+<! Site South CVX Houston
+<!====================================>
+
+@OP add
+@CTX "South", "Hou"
+
+{ <Transport Configuration>
+  10000
+  "TID_UDP_2"
+  { <TransportLayerType> "UDP" }
+}
+
+<!====================================>
+<! Site North CVX Dallas
+<!====================================>
+
+@OP add
+@CTX "North", "Dal"
+
+{ <Transport Configuration>
+  10000
+  "TID_UDP_3"
+  { <TransportLayerType> "UDP" }
+}
+
+<!======================================================================>
+<!
+<! Application Name: Protocol Configuration
+<!						
+<! null?					
+<! 1.  "Parameter"				
+<! 2.  "Retry"					
+<! 3.  "Timer"					
+<! "Protocol ID (ASPENV2_1|ASPENV2_07|MGCP)"	
+<! MGCP or ASPEN Parameters			
+<! Port Number					
+<! "Transport Configuration"			
+<!	[from MG Transport Configuration]	
+<!						
+<!======================================================================>
+
+<!====================================>
+<! Site South CVX Dallas
+<!====================================>
+
+@APP "Protocol Configuration"
+@OP add
+@CTX "North", "Dal"
+
+{ <Protocol Configuration>
+  "DallasP"
+  5203
+  [ <9>
+    { <GatewayProtocolParameter>
+      "beat"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "crcx"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "dlcx"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "mdcx"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "ninf"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "ntfy"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "rinf"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "rqnt"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "strt"
+      null
+      5
+    }
+  ]
+  "TID_UDP_3"
+  "ASPEN v2.07"
+}
+
+<!====================================>
+<! Site South CVX Austin
+<!====================================>
+
+@OP add
+@CTX "South", "Aus"
+
+{ <Protocol Configuration>
+  "AustinP"
+  8400
+  [ <9>
+    { <GatewayProtocolParameter>
+      "beat"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "crcx"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "dlcx"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "mdcx"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "ninf"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "ntfy"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "rinf"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "rqnt"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "strt"
+      null
+      5
+    }
+  ]
+  "TID_UDP_1"
+  "ASPEN v2.07"  
+}
+
+{ <Protocol Configuration>
+  "AusSimP"
+  5201  
+  [ <9>
+    { <GatewayProtocolParameter>
+      "beat"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "crcx"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "dlcx"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "mdcx"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "ninf"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "ntfy"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "rinf"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "rqnt"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "strt"
+      null
+      5
+    }
+  ]  
+  "TID_UDP_1"
+  "ASPEN v2.07"  
+}
+
+<!====================================>
+<! Site South CVX Houston
+<!====================================>
+
+@APP "Protocol Configuration"
+@OP add
+@CTX "South", "Hou"
+
+{ <Protocol Configuration>
+  "HouP"
+  8401  
+  [ <9>
+    { <GatewayProtocolParameter>
+      "beat"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "crcx"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "dlcx"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "mdcx"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "ninf"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "ntfy"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "rinf"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "rqnt"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "strt"
+      null
+      5
+    }
+  ]  
+  "TID_UDP_2"
+  "ASPEN v2.07"  
+}
+
+{ <Protocol Configuration>
+  "HouSimP"
+  5202
+  [ <9>
+    { <GatewayProtocolParameter>
+      "beat"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "crcx"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "dlcx"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "mdcx"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "ninf"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "ntfy"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "rinf"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "rqnt"
+      2
+      5
+    }
+    { <GatewayProtocolParameter>
+      "strt"
+      null
+      5
+    }
+  ]  
+  "TID_UDP_2"
+  "ASPEN v2.07"  
+}
+
+<!======================================================================>
+<!
+<! Application Name: Gateway Configuration
+<!						
+<! 1. "Protocol Codec Preference"		
+<! 2. "Media Gateway Name" [string]		
+<! 3. "Gateway Protocol"			
+<! 4. "Remote Host" (simulators on cpves011)	
+<! 5. Remote Port				
+<! 6. "Tones and Announcements Profile"	
+<! 7. "Gateway Type"				
+<!					
+<!======================================================================>
+ 
+ <!====================================>
+ <! Site South CVX Austin
+ <!====================================>
+
+ @APP "Gateway Configuration"
+ @OP add
+ @CTX "South", "Aus"
+ 
+ { <Gateway Configuration>
+   "G711a"
+   "AUS_CVX1"
+   "AustinP"
+   "47.104.27.70"
+   8400
+   "Default"
+   "Trunk Gateway"
+  }
+
+ @OP add
+ @CTX "South", "Aus"
+ 
+ { <Gateway Configuration>
+   "G711a"
+   "AUS_MGSIM"
+   "AusSimP"
+   "47.104.28.7"
+   5201
+   "Default"
+   "Trunk Gateway"
+  }
+
+ <!====================================>
+ <! Site South CVX Houston
+ <!====================================>
+
+ @OP add
+ @CTX "South", "Hou"
+ 
+ { <Gateway Configuration>
+   "G711a"
+   "HOU_CVX2"
+   "HouP"
+   "47.104.27.71"
+   8401
+   "Default"
+   "Trunk Gateway"
+  }
+ 
+ @OP add
+ @CTX "South", "Hou"
+ 
+ { <Gateway Configuration>
+   "G711a"
+   "HOU_MGSIM"
+   "HouSimP"
+   "47.104.28.7"
+   5202
+   "Default"
+   "Trunk Gateway"
+ }
+ 
+ <!====================================>
+ <! Site South CVX Dallas
+ <!====================================>
+
+ @OP add
+ @CTX "North", "Dal"
+ 
+ { <Gateway Configuration>
+   "G711a"
+   "DAL_MGSIM"
+   "DallasP"
+   "47.104.28.7"
+   5203
+   "Default"
+   "Trunk Gateway"
+ }
+ 
+<!======================================================================>
+<!
+<! Application Name: EndpointGroup Configuration
+<!						
+<! 1. "Gateway Name" (key)				
+<!		[from SS7 Gateway Configuration]	
+<! 2. "Parent Endpoint Group Name"			
+<! 3. "Endpoint Group Type" (DS3/DS1/E3/E1)		
+<!							
+<!======================================================================>
+
+<!====================================>
+<! Site South CVX Austin
+<!====================================>
+
+@APP "Endpoint Group Configuration"
+@OP add
+@CTX "South", "Aus"
+ 
+{ <Endpoint Group Configuration>
+  "AUS_CVX1"
+  1
+  "DS3"
+} 
+
+{ <Endpoint Group Configuration>
+  "AUS_MGSIM"
+  1
+  "DS3"
+} 
+
+<!====================================>
+<! Site South CVX Houston
+<!====================================>
+ 
+@OP add
+@CTX "South", "Hou"
+
+{ <Endpoint Group Configuration>
+  "HOU_CVX2"
+  1
+  "DS3"
+} 
+
+{ <Endpoint Group Configuration>
+  "HOU_MGSIM"
+  1
+  "DS3"
+} 
+
+ <!====================================>
+ <! Site South CVX Dallas
+ <!====================================>
+ 
+ @OP add
+ @CTX "North", "Dal"
+ 
+ { <Endpoint Group Configuration>
+   "DAL_MGSIM"
+   1
+   "DS3"
+ } 

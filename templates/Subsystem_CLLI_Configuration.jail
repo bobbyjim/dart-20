@@ -1,0 +1,7 @@
+(app "Subsystem CLLI Configuration" add null,null
+
+   (build <Subsystem CLLI Configuration>
+   (
+   	"LNP"
+   ))
+)

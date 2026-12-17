@@ -1,0 +1,18 @@
+(app "Gateway Configuration" add -
+
+   (foreach $row (fetch def-gateway)
+   (
+      (define $annc (fetch treatmentcode 0 0))
+      (context $row[5] $row[6])
+      (build <Gateway Configuration>
+      (
+         "$row[4]"
+         "$row[0]"
+         (qjoin \ $row[6] _Protocol)
+         "$row[1]"
+         $row[7]
+         "$annc"
+         "Trunk Gateway"
+      ))
+   ))
+)

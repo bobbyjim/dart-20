@@ -1,0 +1,985 @@
+CALL TRACE OUTPUT
+=================
+
+CALL TRACE SPECIFICATION LIST
+=============================
+
+   TRUNK GROUP SPECIFIER
+     GROUP: CVXISUP722@GPSA.GPS
+
+   TRUNK MEM SPECIFIER
+     MEM: 1
+
+   GCID SPECIFIER
+     GCID: 00000001980D93EA4000030001
+
+   CIC SPECIFIER
+     CIC: 49
+
+Trace: 1
+=============
+
+Initial Trace Record
+  Sequence:  210
+  Timestamp: 998599474161 = Thu Aug 23, 2001 at 03:44:34.161 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+
+CallTraceEvent
+  Sequence:  210.1
+  Timestamp: 998599474161 = Thu Aug 23, 2001 at 03:44:34.161 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  Setup Event
+  -----------
+  Session Descriptor: v=0
+  c=IN IP4 47.161.2.1
+  m=audio 2001 RTP/AVP 0
+  a=rtpmap:G.711u 0
+  ResourceName List: CVXISUP722@GPSA.GPS, 
+  Route Number: 0
+  Term Dip Reqd: false
+  Stars Context Data: null
+  ICH Event:
+  Event Indicator:1
+  Protocol Parm List: com.nortel.foundation.collections.NoSyncHashMap@ffffffdf: 7 elements
+  [1] HashMapNode@8b08fc:
+  key: 6
+  value: Nature Of Connection Indicators
+     ------00  Satellite Ind
+     ----00--  Continuity Check Ind
+     ---1----  Echo Control Device Ind
+  [2] HashMapNode@1fb03c0:
+  key: 4
+  value: Called Party Number
+     0-------  Odd/Even Ind
+     -0000011  Nature of Addr
+     -001----  Numbering Plan
+     3037221234  Address Signal (Digits)
+  [3] HashMapNode@b36dbc:
+  key: 10
+  value: Calling Party Number
+     0-------  Odd/Even Ind
+     -0000011  Nature of Addr
+     -001----  Numbering Plan
+     ----00--  Presentation
+     ------00  Screening Ind
+     2126851000  Address Signal (Digits)
+  [4] HashMapNode@1e9854a:
+  key: -60
+  value: Jurisdiction Information
+     123456  Address Signal (Digits)
+  [5] HashMapNode@2dde0d:
+  key: 7
+  value: Forward Call Indicators
+     -------0  Incoming Intnl Call Ind
+     -----00-  End-to-end Method Ind
+     ----0---  Interworking Ind
+     ---0----  IAM Segmentation Ind
+     --0-----  ISDN Ind
+     00------  ISDN Preference Ind
+     -------0  ISDN Access Indicator
+     -----00-  SCCP Method Ind
+     ---0----  Translated Called Number Ind
+  [6] HashMapNode@14d672c:
+  key: 9
+  value: Calling Party Category
+     00000000
+  [7] HashMapNode@b08ddc:
+  key: 29
+  value: User Service Information
+     ---00000  Information Transfer Capability
+     -00-----  Coding Standard
+     ---10000  Information Transfer Rate
+     -00-----  Transfer Mode
+     -0100010  User Layer Protocol Identification
+
+FSM Processing Event in State
+  Sequence:  210.2
+  Timestamp: 998599474163 = Thu Aug 23, 2001 at 03:44:34.163 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_NullState
+  Current Event:  com.nortel.ipc.ss.cs.call.ich.api.SetupEvent@13779e2
+
+FSM Invokes Native Handler.
+  Sequence:  210.3
+  Timestamp: 998599474163 = Thu Aug 23, 2001 at 03:44:34.163 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_NullState
+  Current Event:  com.nortel.ipc.ss.cs.call.ich.api.SetupEvent@13779e2
+  Native Handler: com.nortel.ipc.ss.cs.ss7.isup.ansi.basiccall.TermICHSETUP_NU
+
+Listener Added to Host FSM
+  Sequence:  210.4
+  Timestamp: 998599474164 = Thu Aug 23, 2001 at 03:44:34.164 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Host FSM  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Adaptor:  com.nortel.ipc.ss.cs.ss7.isup.ansi.svc.billing.TermBindServiceLTA@1b5fe03
+  Listener: com.nortel.ipc.ss.cs.billing.fw.BillingService@1b5fe03
+
+FSM Processing Event in State
+  Sequence:  210.5
+  Timestamp: 998599474164 = Thu Aug 23, 2001 at 03:44:34.164 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$AuthTermState
+  Current Event:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermAttemptEvent@1231d79
+
+FSM Invokes Native Handler.
+  Sequence:  210.6
+  Timestamp: 998599474164 = Thu Aug 23, 2001 at 03:44:34.164 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$AuthTermState
+  Current Event:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermAttemptEvent@1231d79
+  Native Handler: com.nortel.ipc.ss.cs.ss7.isup.ansi.basiccall.TermAttempt_AT
+
+Listener Adaptation
+  Sequence:  210.7
+  Timestamp: 998599474164 = Thu Aug 23, 2001 at 03:44:34.164 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Host FSM       com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Adaptor:       com.nortel.ipc.ss.cs.billing.adaptors.TermGatherDataLTA@1b5fe03
+  Current Event: com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermAttemptEvent@1b5fe03
+  Adapted Event: com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermGatherDataEvent@1b5fe03
+  Recipient :    com.nortel.ipc.ss.cs.billing.fw.BillingService@1b5fe03
+
+FSM Processing Event in State
+  Sequence:  210.7.1
+  Timestamp: 998599474164 = Thu Aug 23, 2001 at 03:44:34.164 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Current State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+  Current Event:  com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermGatherDataEvent@815b7b
+
+FSM Invokes Native Handler.
+  Sequence:  210.7.2
+  Timestamp: 998599474164 = Thu Aug 23, 2001 at 03:44:34.164 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Current State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+  Current Event:  com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermGatherDataEvent@815b7b
+  Native Handler: com.nortel.ipc.ss.cs.billing.fw.TermGatherDataEventHandler
+
+FSM Suspended.
+  Sequence:  210.7.3
+  Timestamp: 998599474164 = Thu Aug 23, 2001 at 03:44:34.164 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Suspended in State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+
+FSM Processing Event in State
+  Sequence:  210.8
+  Timestamp: 998599474164 = Thu Aug 23, 2001 at 03:44:34.164 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$SelectFacilityState
+  Current Event:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermAttemptAuthEvent@9d0952
+
+FSM Invokes Native Handler.
+  Sequence:  210.9
+  Timestamp: 998599474164 = Thu Aug 23, 2001 at 03:44:34.164 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$SelectFacilityState
+  Current Event:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermAttemptAuthEvent@9d0952
+  Native Handler: com.nortel.ipc.ss.cs.ss7.isup.ansi.basiccall.TermAttemptAuth_SF
+
+Listener Adaptation
+  Sequence:  210.10
+  Timestamp: 998599474164 = Thu Aug 23, 2001 at 03:44:34.164 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Host FSM       com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Adaptor:       com.nortel.ipc.ss.cs.billing.adaptors.TermGatherSTARSDataLTA@1b5fe03
+  Current Event: com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermAttemptAuthEvent@1b5fe03
+  Adapted Event: com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermGatherSTARSDataEvent@1b5fe03
+  Recipient :    com.nortel.ipc.ss.cs.billing.fw.BillingService@1b5fe03
+
+FSM Processing Event in State
+  Sequence:  210.10.1
+  Timestamp: 998599474164 = Thu Aug 23, 2001 at 03:44:34.164 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Current State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+  Current Event:  com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermGatherSTARSDataEvent@1cf1e33
+
+FSM Invokes Native Handler.
+  Sequence:  210.10.2
+  Timestamp: 998599474164 = Thu Aug 23, 2001 at 03:44:34.164 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Current State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+  Current Event:  com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermGatherSTARSDataEvent@1cf1e33
+  Native Handler: com.nortel.ipc.ss.cs.billing.fw.TermGatherSTARSDataEventHandler
+
+FSM Suspended.
+  Sequence:  210.10.3
+  Timestamp: 998599474164 = Thu Aug 23, 2001 at 03:44:34.164 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Suspended in State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+
+FSM Processing Event in State
+  Sequence:  210.11
+  Timestamp: 998599474164 = Thu Aug 23, 2001 at 03:44:34.164 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$PresentCallState
+  Current Event:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermFacilitySelectedEvent@c7c3eb
+
+FSM Invokes Native Handler.
+  Sequence:  210.12
+  Timestamp: 998599474164 = Thu Aug 23, 2001 at 03:44:34.164 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$PresentCallState
+  Current Event:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermFacilitySelectedEvent@c7c3eb
+  Native Handler: com.nortel.ipc.ss.cs.ss7.isup.ansi.basiccall.TermFacilitySelected_PC
+
+FSM Suspended.
+  Sequence:  210.13
+  Timestamp: 998599474165 = Thu Aug 23, 2001 at 03:44:34.165 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Suspended in State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$PresentCallState
+
+
+Trace: 2
+=============
+
+Initial Trace Record
+  Sequence:  211
+  Timestamp: 998599474169 = Thu Aug 23, 2001 at 03:44:34.169 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+
+CallTraceEvent
+  Sequence:  211.1
+  Timestamp: 998599474169 = Thu Aug 23, 2001 at 03:44:34.169 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  com.nortel.ipc.ss.cs.conn.backbone.BBConnCreatedEvent[source=com.nortel.ipc.ss.cs.conn.backbone.BackBoneConnection@1318cd3]
+
+FSM Processing Event in State
+  Sequence:  211.2
+  Timestamp: 998599474169 = Thu Aug 23, 2001 at 03:44:34.169 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$PresentCallState
+  Current Event:  com.nortel.ipc.ss.cs.conn.backbone.BBConnCreatedEvent@10fa0ae
+
+FSM Invokes Native Handler.
+  Sequence:  211.3
+  Timestamp: 998599474169 = Thu Aug 23, 2001 at 03:44:34.169 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$PresentCallState
+  Current Event:  com.nortel.ipc.ss.cs.conn.backbone.BBConnCreatedEvent@10fa0ae
+  Native Handler: com.nortel.ipc.ss.cs.ss7.isup.ansi.basiccall.TermConnectionCreated_PC
+
+CallTraceEvent
+  Sequence:  211.4
+  Timestamp: 998599474170 = Thu Aug 23, 2001 at 03:44:34.170 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  0001 Message Type
+  0031 CIC
+  0006 Nature Of Connection Indicators
+     ------00  Satellite Ind
+     ----00--  Continuity Check Ind
+     ---1----  Echo Control Device Ind
+  0004 Called Party Number
+     0-------  Odd/Even Ind
+     -0000011  Nature of Addr
+     -001----  Numbering Plan
+     3037221234  Address Signal (Digits)
+  000a Calling Party Number
+     0-------  Odd/Even Ind
+     -0000011  Nature of Addr
+     -001----  Numbering Plan
+     ----00--  Presentation
+     ------00  Screening Ind
+     2126851000  Address Signal (Digits)
+  00c4 Jurisdiction Information
+     123456  Address Signal (Digits)
+  0007 Forward Call Indicators
+     -------0  Incoming Intnl Call Ind
+     -----00-  End-to-end Method Ind
+     ----0---  Interworking Ind
+     ---0----  IAM Segmentation Ind
+     --0-----  ISDN Ind
+     00------  ISDN Preference Ind
+     -------0  ISDN Access Indicator
+     -----00-  SCCP Method Ind
+     ---0----  Translated Called Number Ind
+  0009 Calling Party Category
+     00000000
+  001d User Service Information
+     ---00000  Information Transfer Capability
+     -00-----  Coding Standard
+     ---10000  Information Transfer Rate
+     -00-----  Transfer Mode
+     -0100010  User Layer Protocol Identification
+  003d Hop Counter
+     00010100  Hop Counter
+
+Timer Started
+  Sequence:  211.5
+  Timestamp: 998599474171 = Thu Aug 23, 2001 at 03:44:34.171 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  Timer:          com.nortel.foundation.timer.Timer@fe280f
+  Duration (sec): 25
+  Expiry Event:   com.nortel.ipc.ss.cs.ss7.isup.ansi.events.IAMTimerExpiryEvent@1f7f66c
+  Mailbox:        com.nortel.foundation.event.SimpleNonBlockingMailbox@53471b
+  Mailbox Owner:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+
+CallTraceEvent
+  Sequence:  211.6
+  Timestamp: 998599474171 = Thu Aug 23, 2001 at 03:44:34.171 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  Progress Event
+  --------------
+  Session Descriptor: v=0
+  c=IN IP4 47.161.2.1
+  m=audio 2001 RTP/AVP 0
+  a=rtpmap:G.711u 0
+  Ring back is set to: NO_INDICATION
+  ICH Event:
+  Event Indicator:0
+
+Listener Adaptation
+  Sequence:  211.7
+  Timestamp: 998599474172 = Thu Aug 23, 2001 at 03:44:34.172 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Host FSM       com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Adaptor:       com.nortel.ipc.ss.cs.billing.adaptors.TermBearerConnectTimerLTA@1b5fe03
+  Current Event: com.nortel.ipc.ss.cs.conn.backbone.BBConnCreatedEvent@1b5fe03
+  Adapted Event: com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermBearerConnectTimerEvent@1b5fe03
+  Recipient :    com.nortel.ipc.ss.cs.billing.fw.BillingService@1b5fe03
+
+FSM Processing Event in State
+  Sequence:  211.7.1
+  Timestamp: 998599474172 = Thu Aug 23, 2001 at 03:44:34.172 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Current State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+  Current Event:  com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermBearerConnectTimerEvent@1616cf7
+
+FSM Invokes Native Handler.
+  Sequence:  211.7.2
+  Timestamp: 998599474172 = Thu Aug 23, 2001 at 03:44:34.172 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Current State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+  Current Event:  com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermBearerConnectTimerEvent@1616cf7
+  Native Handler: com.nortel.ipc.ss.cs.billing.fw.TermBearerConnectTimerEventHandler
+
+FSM Suspended.
+  Sequence:  211.7.3
+  Timestamp: 998599474172 = Thu Aug 23, 2001 at 03:44:34.172 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Suspended in State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+
+FSM Suspended.
+  Sequence:  211.8
+  Timestamp: 998599474172 = Thu Aug 23, 2001 at 03:44:34.172 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Suspended in State:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallStates$CallPresentedState
+
+
+Trace: 3
+=============
+
+Initial Trace Record
+  Sequence:  214
+  Timestamp: 998599474191 = Thu Aug 23, 2001 at 03:44:34.191 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+
+CallTraceEvent
+  Sequence:  214.1
+  Timestamp: 998599474191 = Thu Aug 23, 2001 at 03:44:34.191 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  RAW_ISUP_EVENT
+      CIC: 49
+      SLS: 17
+      MSG: 0
+     com.nortel.foundation.util.codec.PayloadBuffer@147769
+  Internal buffer size: 14
+  Begin index: 8
+  Current index (relative to begin index): 0
+  Internal buffer dump (includes bytes before beginIndex):
+  05 0D 0A 1B 0D 32 1B 11 31 00 06 04 14 00          .....2..1.....
+
+Tracing New Event
+  Sequence:  214.2
+  Timestamp: 998599474192 = Thu Aug 23, 2001 at 03:44:34.192 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  Prior Event: com.nortel.ipc.ss.cs.ss7.isup.events.RawISUPEvent@138fd0c
+  New Event:   com.nortel.ipc.ss.cs.ss7.isup.ansi.events.ACMEvent@6d5af3
+
+CallTraceEvent
+  Sequence:  214.2.1
+  Timestamp: 998599474192 = Thu Aug 23, 2001 at 03:44:34.192 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  ISUP_ACM
+     Backward Call Indicators
+     ------00  Charge Indicator
+     ----01--  Called Party Status Indicator
+     --00----  Called Party Category Indicator
+     00------  End-to-end Method Indicator
+     -------0  Interworking Indicator
+     ------0-  IAM Segmentation Indicator
+     -----1--  ISDN User Part Indicator
+     ----0---  Holding Indicator
+     ---1----  ISDN Access Indicator
+     --0-----  Echo Control Device Indicator
+     00------  SCCP Method Indicator
+
+FSM Processing Event in State
+  Sequence:  214.2.2
+  Timestamp: 998599474192 = Thu Aug 23, 2001 at 03:44:34.192 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallStates$CallPresentedState
+  Current Event:  com.nortel.ipc.ss.cs.ss7.isup.ansi.events.ACMEvent@6d5af3
+
+FSM Invokes Native Handler.
+  Sequence:  214.2.3
+  Timestamp: 998599474192 = Thu Aug 23, 2001 at 03:44:34.192 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallStates$CallPresentedState
+  Current Event:  com.nortel.ipc.ss.cs.ss7.isup.ansi.events.ACMEvent@6d5af3
+  Native Handler: com.nortel.ipc.ss.cs.ss7.isup.ansi.basiccall.TermACM_CP
+
+FSM Processing Event in State
+  Sequence:  214.2.4
+  Timestamp: 998599474192 = Thu Aug 23, 2001 at 03:44:34.192 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_AlertingState
+  Current Event:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermAddrCompleteEvent@16e412f
+
+FSM Invokes Native Handler.
+  Sequence:  214.2.5
+  Timestamp: 998599474192 = Thu Aug 23, 2001 at 03:44:34.192 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_AlertingState
+  Current Event:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermAddrCompleteEvent@16e412f
+  Native Handler: com.nortel.ipc.ss.cs.ss7.isup.ansi.basiccall.TermAddrComplete_TA
+
+Timer Stopped
+  Sequence:  214.2.6
+  Timestamp: 998599474192 = Thu Aug 23, 2001 at 03:44:34.192 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  Timer:          com.nortel.foundation.timer.Timer@fe280f
+
+CallTraceEvent
+  Sequence:  214.2.7
+  Timestamp: 998599474192 = Thu Aug 23, 2001 at 03:44:34.192 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  Progress Event
+  --------------
+  Ring back is set to: NO_INDICATION
+  ICH Event:
+  Event Indicator:6
+  Protocol Parm List: com.nortel.foundation.collections.NoSyncHashMap@11: 1 elements
+  [1] HashMapNode@6b3b21:
+  key: 17
+  value: Backward Call Indicators
+     ------00  Charge Indicator
+     ----01--  Called Party Status Indicator
+     --00----  Called Party Category Indicator
+     00------  End-to-end Method Indicator
+     -------0  Interworking Indicator
+     ------0-  IAM Segmentation Indicator
+     -----1--  ISDN User Part Indicator
+     ----0---  Holding Indicator
+     ---1----  ISDN Access Indicator
+     --1-----  Echo Control Device Indicator
+     00------  SCCP Method Indicator
+
+FSM Suspended.
+  Sequence:  214.2.8
+  Timestamp: 998599474193 = Thu Aug 23, 2001 at 03:44:34.193 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Suspended in State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_AlertingState
+
+
+Trace: 4
+=============
+
+Initial Trace Record
+  Sequence:  216
+  Timestamp: 998599474196 = Thu Aug 23, 2001 at 03:44:34.196 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+
+CallTraceEvent
+  Sequence:  216.1
+  Timestamp: 998599474196 = Thu Aug 23, 2001 at 03:44:34.196 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  com.nortel.ipc.ss.cs.conn.backbone.BBConnModifiedEvent[source=com.nortel.ipc.ss.cs.conn.backbone.BackBoneConnection@1318cd3]
+
+FSM Processing Event in State
+  Sequence:  216.2
+  Timestamp: 998599474196 = Thu Aug 23, 2001 at 03:44:34.196 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_AlertingState
+  Current Event:  com.nortel.ipc.ss.cs.conn.backbone.BBConnModifiedEvent@17982ba
+
+FSM Invokes Native Handler.
+  Sequence:  216.3
+  Timestamp: 998599474196 = Thu Aug 23, 2001 at 03:44:34.196 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_AlertingState
+  Current Event:  com.nortel.ipc.ss.cs.conn.backbone.BBConnModifiedEvent@17982ba
+  Native Handler: com.nortel.ipc.ss.cs.ss7.isup.ansi.basiccall.TermConnectionModified_TA
+
+FSM Suspended.
+  Sequence:  216.4
+  Timestamp: 998599474197 = Thu Aug 23, 2001 at 03:44:34.197 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Suspended in State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_AlertingState
+
+
+Trace: 5
+=============
+
+Initial Trace Record
+  Sequence:  218
+  Timestamp: 998599474201 = Thu Aug 23, 2001 at 03:44:34.201 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+
+CallTraceEvent
+  Sequence:  218.1
+  Timestamp: 998599474201 = Thu Aug 23, 2001 at 03:44:34.201 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  RAW_ISUP_EVENT
+      CIC: 49
+      SLS: 17
+      MSG: 0
+     com.nortel.foundation.util.codec.PayloadBuffer@1f71bbf
+  Internal buffer size: 12
+  Begin index: 8
+  Current index (relative to begin index): 0
+  Internal buffer dump (includes bytes before beginIndex):
+  05 0D 0A 1B 0D 32 1B 11 31 00 09 00                .....2..1...
+
+Tracing New Event
+  Sequence:  218.2
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  Prior Event: com.nortel.ipc.ss.cs.ss7.isup.events.RawISUPEvent@75b45b
+  New Event:   com.nortel.ipc.ss.cs.ss7.isup.ansi.events.ANMEvent@193e266
+
+CallTraceEvent
+  Sequence:  218.2.1
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  ISUP_ANM
+
+FSM Processing Event in State
+  Sequence:  218.2.2
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_AlertingState
+  Current Event:  com.nortel.ipc.ss.cs.ss7.isup.ansi.events.ANMEvent@193e266
+
+FSM Invokes Native Handler.
+  Sequence:  218.2.3
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_AlertingState
+  Current Event:  com.nortel.ipc.ss.cs.ss7.isup.ansi.events.ANMEvent@193e266
+  Native Handler: com.nortel.ipc.ss.cs.ss7.isup.ansi.basiccall.TermANM_TA
+
+Listener Adaptation
+  Sequence:  218.2.4
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Host FSM       com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Adaptor:       com.nortel.ipc.ss.cs.billing.adaptors.TermStartCallTimerLTA@1b5fe03
+  Current Event: com.nortel.ipc.ss.cs.ss7.isup.ansi.events.ANMEvent@1b5fe03
+  Adapted Event: com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermStartCallTimerEvent@1b5fe03
+  Recipient :    com.nortel.ipc.ss.cs.billing.fw.BillingService@1b5fe03
+
+FSM Processing Event in State
+  Sequence:  218.2.4.1
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Current State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+  Current Event:  com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermStartCallTimerEvent@1f4a7c2
+
+FSM Invokes Native Handler.
+  Sequence:  218.2.4.2
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Current State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+  Current Event:  com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermStartCallTimerEvent@1f4a7c2
+  Native Handler: com.nortel.ipc.ss.cs.billing.fw.TermStartCallTimerEventHandler
+
+FSM Suspended.
+  Sequence:  218.2.4.3
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Suspended in State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+
+FSM Processing Event in State
+  Sequence:  218.2.5
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_AlertingState
+  Current Event:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermAnsweredEvent@131ed07
+
+FSM Invokes Native Handler.
+  Sequence:  218.2.6
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_AlertingState
+  Current Event:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermAnsweredEvent@131ed07
+  Native Handler: com.nortel.ipc.ss.cs.ss7.isup.ansi.basiccall.TermAnswered_TA
+
+FSM Processing Event in State
+  Sequence:  218.2.7
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_ActiveState
+  Current Event:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermGoActiveEvent@c08908
+
+FSM Invokes Native Handler.
+  Sequence:  218.2.8
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_ActiveState
+  Current Event:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermGoActiveEvent@c08908
+  Native Handler: com.nortel.ipc.ss.cs.ss7.isup.ansi.basiccall.TermGoActive_AC
+
+CallTraceEvent
+  Sequence:  218.2.9
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  Connect Event
+  -------------
+  ICH Event:
+  Event Indicator:9
+
+FSM Processing Event in State
+  Sequence:  218.2.10
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_ActiveState
+  Current Event:  com.nortel.ipc.ss.cs.call.fw.CallModel$CallStable@646da1
+
+FSM Invokes Native Handler.
+  Sequence:  218.2.11
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_ActiveState
+  Current Event:  com.nortel.ipc.ss.cs.call.fw.CallModel$CallStable@646da1
+  Native Handler: com.nortel.ipc.ss.cs.call.fw.CallStable_AC
+
+FSM Suspended.
+  Sequence:  218.2.12
+  Timestamp: 998599474202 = Thu Aug 23, 2001 at 03:44:34.202 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Suspended in State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_ActiveState
+
+
+Trace: 6
+=============
+
+Initial Trace Record
+  Sequence:  221
+  Timestamp: 998599480205 = Thu Aug 23, 2001 at 03:44:40.205 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+
+CallTraceEvent
+  Sequence:  221.1
+  Timestamp: 998599480205 = Thu Aug 23, 2001 at 03:44:40.205 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  Release Event
+  -------------
+  ICH Event:
+  Event Indicator:12
+  Protocol Parm List: com.nortel.foundation.collections.NoSyncHashMap@12: 1 elements
+  [1] HashMapNode@1f1303b:
+  key: 18
+  value: Cause Indicators
+     ----0010  Location
+     -00-----  Coding Standard
+     -0010000  Cause Value
+     1-------  Cause Value Octet Ext Bit
+
+FSM Processing Event in State
+  Sequence:  221.2
+  Timestamp: 998599480205 = Thu Aug 23, 2001 at 03:44:40.205 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_ActiveState
+  Current Event:  com.nortel.ipc.ss.cs.call.ich.api.ReleaseEvent@1597cd2
+
+FSM Invokes Native Handler.
+  Sequence:  221.3
+  Timestamp: 998599480205 = Thu Aug 23, 2001 at 03:44:40.205 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallState$T_ActiveState
+  Current Event:  com.nortel.ipc.ss.cs.call.ich.api.ReleaseEvent@1597cd2
+  Native Handler: com.nortel.ipc.ss.cs.ss7.isup.ansi.basiccall.TermICHREL_AC
+
+FSM Processing Event in State
+  Sequence:  221.4
+  Timestamp: 998599480205 = Thu Aug 23, 2001 at 03:44:40.205 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallStates$ReleasePendingForwardState
+  Current Event:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermReleasedEvent@11e189
+
+FSM Invokes Native Handler.
+  Sequence:  221.5
+  Timestamp: 998599480205 = Thu Aug 23, 2001 at 03:44:40.205 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallStates$ReleasePendingForwardState
+  Current Event:  com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermReleasedEvent@11e189
+  Native Handler: com.nortel.ipc.ss.cs.ss7.isup.ansi.basiccall.TermReleased_RPF
+
+Listener Adaptation
+  Sequence:  221.6
+  Timestamp: 998599480206 = Thu Aug 23, 2001 at 03:44:40.206 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Host FSM       com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Adaptor:       com.nortel.ipc.ss.cs.billing.adaptors.TermGatherReleaseDataLTA@1b5fe03
+  Current Event: com.nortel.ipc.ss.cs.call.generic.GenericTermCallEvent$TermReleasedEvent@1b5fe03
+  Adapted Event: com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermGatherReleaseDataEvent@1b5fe03
+  Recipient :    com.nortel.ipc.ss.cs.billing.fw.BillingService@1b5fe03
+
+FSM Processing Event in State
+  Sequence:  221.6.1
+  Timestamp: 998599480206 = Thu Aug 23, 2001 at 03:44:40.206 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Current State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+  Current Event:  com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermGatherReleaseDataEvent@1edfdec
+
+FSM Invokes Native Handler.
+  Sequence:  221.6.2
+  Timestamp: 998599480206 = Thu Aug 23, 2001 at 03:44:40.206 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Current State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+  Current Event:  com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermGatherReleaseDataEvent@1edfdec
+  Native Handler: com.nortel.ipc.ss.cs.billing.fw.TermGatherReleaseDataEventHandler
+
+FSM Suspended.
+  Sequence:  221.6.3
+  Timestamp: 998599480206 = Thu Aug 23, 2001 at 03:44:40.206 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Suspended in State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+
+FSM Suspended.
+  Sequence:  221.7
+  Timestamp: 998599480206 = Thu Aug 23, 2001 at 03:44:40.206 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Suspended in State:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallStates$ReleasePendingForwardState
+
+
+Trace: 7
+=============
+
+Initial Trace Record
+  Sequence:  223
+  Timestamp: 998599480209 = Thu Aug 23, 2001 at 03:44:40.209 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+
+CallTraceEvent
+  Sequence:  223.1
+  Timestamp: 998599480209 = Thu Aug 23, 2001 at 03:44:40.209 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  com.nortel.ipc.ss.cs.conn.backbone.BBConnDeletedEvent[source=com.nortel.ipc.ss.cs.conn.backbone.BackBoneConnection@1318cd3]
+
+FSM Processing Event in State
+  Sequence:  223.2
+  Timestamp: 998599480209 = Thu Aug 23, 2001 at 03:44:40.209 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallStates$ReleasePendingForwardState
+  Current Event:  com.nortel.ipc.ss.cs.conn.backbone.BBConnDeletedEvent@1b9a882
+
+FSM Invokes Native Handler.
+  Sequence:  223.3
+  Timestamp: 998599480209 = Thu Aug 23, 2001 at 03:44:40.209 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallStates$ReleasePendingForwardState
+  Current Event:  com.nortel.ipc.ss.cs.conn.backbone.BBConnDeletedEvent@1b9a882
+  Native Handler: com.nortel.ipc.ss.cs.ss7.isup.ansi.basiccall.TermConnectionDisconnected_RPF
+
+Timer Started
+  Sequence:  223.4
+  Timestamp: 998599480209 = Thu Aug 23, 2001 at 03:44:40.209 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  Timer:          com.nortel.foundation.timer.Timer@1e621f4
+  Duration (sec): 60
+  Expiry Event:   com.nortel.ipc.ss.cs.ss7.isup.ansi.events.RELlTimerExpiryEvent@1bf33c3
+  Mailbox:        com.nortel.foundation.event.SimpleNonBlockingMailbox@53471b
+  Mailbox Owner:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+
+Timer Started
+  Sequence:  223.5
+  Timestamp: 998599480209 = Thu Aug 23, 2001 at 03:44:40.209 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  Timer:          com.nortel.foundation.timer.Timer@1df86ad
+  Duration (sec): 5
+  Expiry Event:   com.nortel.ipc.ss.cs.ss7.isup.ansi.events.RELTimerExpiryEvent@2ebb1
+  Mailbox:        com.nortel.foundation.event.SimpleNonBlockingMailbox@53471b
+  Mailbox Owner:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+
+CallTraceEvent
+  Sequence:  223.6
+  Timestamp: 998599480209 = Thu Aug 23, 2001 at 03:44:40.209 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  000c Message Type
+  0031 CIC
+  0012 Cause Indicators
+     ----0010  Location
+     -00-----  Coding Standard
+     -0010000  Cause Value
+     1-------  Cause Value Octet Ext Bit
+
+Listener Adaptation
+  Sequence:  223.7
+  Timestamp: 998599480210 = Thu Aug 23, 2001 at 03:44:40.210 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Host FSM       com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Adaptor:       com.nortel.ipc.ss.cs.billing.adaptors.TermGatherBearerDataLTA@1b5fe03
+  Current Event: com.nortel.ipc.ss.cs.conn.backbone.BBConnDeletedEvent@1b5fe03
+  Adapted Event: com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermGatherBearerDataEvent@1b5fe03
+  Recipient :    com.nortel.ipc.ss.cs.billing.fw.BillingService@1b5fe03
+
+FSM Processing Event in State
+  Sequence:  223.7.1
+  Timestamp: 998599480210 = Thu Aug 23, 2001 at 03:44:40.210 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Current State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+  Current Event:  com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermGatherBearerDataEvent@1bfdd94
+
+FSM Invokes Native Handler.
+  Sequence:  223.7.2
+  Timestamp: 998599480210 = Thu Aug 23, 2001 at 03:44:40.210 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Current State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+  Current Event:  com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermGatherBearerDataEvent@1bfdd94
+  Native Handler: com.nortel.ipc.ss.cs.billing.fw.TermGatherBearerDataEventHandler
+
+FSM Suspended.
+  Sequence:  223.7.3
+  Timestamp: 998599480210 = Thu Aug 23, 2001 at 03:44:40.210 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Suspended in State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+
+FSM Suspended.
+  Sequence:  223.8
+  Timestamp: 998599480210 = Thu Aug 23, 2001 at 03:44:40.210 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Suspended in State:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallStates$ReleaseCompletePendingState
+
+
+Trace: 8
+=============
+
+Initial Trace Record
+  Sequence:  224
+  Timestamp: 998599480233 = Thu Aug 23, 2001 at 03:44:40.233 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+
+CallTraceEvent
+  Sequence:  224.1
+  Timestamp: 998599480233 = Thu Aug 23, 2001 at 03:44:40.233 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  RAW_ISUP_EVENT
+      CIC: 49
+      SLS: 17
+      MSG: 0
+     com.nortel.foundation.util.codec.PayloadBuffer@d10aa5
+  Internal buffer size: 11
+  Begin index: 8
+  Current index (relative to begin index): 0
+  Internal buffer dump (includes bytes before beginIndex):
+  05 0D 0A 1B 0D 32 1B 11 31 00 10                   .....2..1..
+
+Tracing New Event
+  Sequence:  224.2
+  Timestamp: 998599480233 = Thu Aug 23, 2001 at 03:44:40.233 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  Prior Event: com.nortel.ipc.ss.cs.ss7.isup.events.RawISUPEvent@16c4d94
+  New Event:   com.nortel.ipc.ss.cs.ss7.isup.ansi.events.RLCEvent@1595220
+
+CallTraceEvent
+  Sequence:  224.2.1
+  Timestamp: 998599480233 = Thu Aug 23, 2001 at 03:44:40.233 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  ISUP_RLC
+
+FSM Processing Event in State
+  Sequence:  224.2.2
+  Timestamp: 998599480233 = Thu Aug 23, 2001 at 03:44:40.233 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallStates$ReleaseCompletePendingState
+  Current Event:  com.nortel.ipc.ss.cs.ss7.isup.ansi.events.RLCEvent@1595220
+
+FSM Invokes Native Handler.
+  Sequence:  224.2.3
+  Timestamp: 998599480233 = Thu Aug 23, 2001 at 03:44:40.233 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallStates$ReleaseCompletePendingState
+  Current Event:  com.nortel.ipc.ss.cs.ss7.isup.ansi.events.RLCEvent@1595220
+  Native Handler: com.nortel.ipc.ss.cs.ss7.isup.ansi.basiccall.TermRLC_RCP
+
+Timer Stopped
+  Sequence:  224.2.4
+  Timestamp: 998599480233 = Thu Aug 23, 2001 at 03:44:40.233 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  Timer:          com.nortel.foundation.timer.Timer@1df86ad
+
+Timer Stopped
+  Sequence:  224.2.5
+  Timestamp: 998599480233 = Thu Aug 23, 2001 at 03:44:40.233 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.resource.fw.ResourceTask@de30b1
+  Timer:          com.nortel.foundation.timer.Timer@1e621f4
+
+FSM Processing Event in State
+  Sequence:  224.2.6
+  Timestamp: 998599480233 = Thu Aug 23, 2001 at 03:44:40.233 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.fw.CallModel$CallCompleteState
+  Current Event:  com.nortel.ipc.ss.cs.ss7.isup.ansi.events.RLCEvent@1595220
+
+FSM Invokes Native Handler.
+  Sequence:  224.2.7
+  Timestamp: 998599480233 = Thu Aug 23, 2001 at 03:44:40.233 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.fw.CallModel$CallCompleteState
+  Current Event:  com.nortel.ipc.ss.cs.ss7.isup.ansi.events.RLCEvent@1595220
+  Native Handler: com.nortel.ipc.ss.cs.call.fw.CallCompleteEventHandler
+
+FSM Processing Event in State
+  Sequence:  224.2.8
+  Timestamp: 998599480233 = Thu Aug 23, 2001 at 03:44:40.233 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.fw.CallModel$CallCompleteState
+  Current Event:  com.nortel.ipc.ss.cs.call.fw.CallModel$CallCompletedEvent@11ef224
+
+FSM Invokes Native Handler.
+  Sequence:  224.2.9
+  Timestamp: 998599480233 = Thu Aug 23, 2001 at 03:44:40.233 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Current State:  com.nortel.ipc.ss.cs.call.fw.CallModel$CallCompleteState
+  Current Event:  com.nortel.ipc.ss.cs.call.fw.CallModel$CallCompletedEvent@11ef224
+  Native Handler: com.nortel.ipc.ss.cs.call.fw.CallCompleted_CC
+
+Listener Adaptation
+  Sequence:  224.2.10
+  Timestamp: 998599480233 = Thu Aug 23, 2001 at 03:44:40.233 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Host FSM       com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Adaptor:       com.nortel.ipc.ss.cs.billing.adaptors.TermCallCompleteLTA@1b5fe03
+  Current Event: com.nortel.ipc.ss.cs.call.fw.CallModel$CallCompletedEvent@1b5fe03
+  Adapted Event: com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermCallCompleteEvent@1b5fe03
+  Recipient :    com.nortel.ipc.ss.cs.billing.fw.BillingService@1b5fe03
+
+FSM Processing Event in State
+  Sequence:  224.2.10.1
+  Timestamp: 998599480233 = Thu Aug 23, 2001 at 03:44:40.233 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Current State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+  Current Event:  com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermCallCompleteEvent@ab2c86
+
+FSM Invokes Native Handler.
+  Sequence:  224.2.10.2
+  Timestamp: 998599480234 = Thu Aug 23, 2001 at 03:44:40.234 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Current State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$NullState
+  Current Event:  com.nortel.ipc.ss.cs.billing.fw.BillingServiceEvent$TermCallCompleteEvent@ab2c86
+  Native Handler: com.nortel.ipc.ss.cs.billing.fw.TermCallCompleteEventHandler
+
+FSM Suspended.
+  Sequence:  224.2.10.3
+  Timestamp: 998599480234 = Thu Aug 23, 2001 at 03:44:40.234 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.billing.fw.BillingService@6404f4
+  Suspended in State:  com.nortel.ipc.ss.cs.billing.fw.BillingService$CompleteState
+
+FSM Suspended.
+  Sequence:  224.2.11
+  Timestamp: 998599480234 = Thu Aug 23, 2001 at 03:44:40.234 PM CDT
+  Reporter:  com.nortel.ipc.ss.cs.ss7.isup.ansi.callbase.ANSITermCallModel@1b5fe03
+  Suspended in State:  com.nortel.ipc.ss.cs.call.fw.CallModel$CallCompleteState
+
+

@@ -1,0 +1,727 @@
+<!======================================================================>
+<!
+<! Application Name: Host
+<!						
+<! 1. "IP Address"
+<! 2. "Hostname"
+<!						
+<!======================================================================>
+  @APP "Host"
+  @OP add
+  @CTX null, null
+  
+  { <Host> "47.104.27.32" "mgt-cpves076" }
+
+<!======================================================================>
+<!
+<! Application Name: Software Load
+<!						
+<! 1. "Filename"				
+<! 2. "Software Load Name"			
+<! 3. "Version"				
+<!						
+<!======================================================================>
+  @APP "Software Load"
+  @OP add
+  @CTX null, null
+  
+  { <Software Load> "am.jar" "am_load" "am.jar" }
+
+<!======================================================================>
+<!
+<! Application Name: Site
+<!						
+<! 1. "Site Name"				
+<!						
+<!======================================================================>
+  @APP "Site"
+  @OP add
+  @CTX null, null
+  
+  { <Site>  "South"  }
+  
+<!======================================================================>
+<!
+<! Application Name: User Administration
+<!						
+<! 1. Allow Spaces (true/false)	
+<! 2. Max User ID/PWD Length			
+<! 3. Max User ID/PWD Length			
+<! 4. Min User ID/PWD Length			
+<! 5. Min User ID/PWD Length			
+<! 6. User ID/PWD Alpha Numeric	(true/false)	
+<! 7. User ID/PWD Alpha Numeric  (true/false)
+<!						
+<!======================================================================>
+  @APP "User Administration"
+  @OP update
+  @CTX null, null
+  
+  { <User Administration>
+    true
+    8
+    8
+    4
+    4
+    false
+    false
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: User Account
+<!						
+<! 1. Admin (true/false)		
+<! 2. <Password> "passwd"				
+<! 3. null (?)
+<! 4. "User Login"				
+<! 5. "User Name"				
+<!						
+<!======================================================================>
+  @APP "User Account"
+  @OP add
+  @CTX null, null
+  
+  { <User Account>
+    true
+    { <Password>
+      "admin"
+    }
+    null
+    "administrator"
+    "Global Administrator"
+  } 
+
+<!======================================================================>
+<!
+<! Application Name: Timer Profile Configuration
+<!						
+<! 1. "Protocol"				
+<! 2. "Profile Name | Default"			
+<!						
+<!======================================================================>
+  @APP "Timer Profile Configuration"
+  @OP add
+  @CTX null, null
+  
+  { <Timer Profile Configuration>
+    { <ANSI Timer Profile Data>
+      4
+      60
+      300
+      12
+      10
+      5
+      60
+      10
+      60
+      240
+      20
+      10
+      10
+      10
+      5
+      60
+      25
+      "ANSI ISUP"
+      5
+      60
+      10
+      60
+      13
+      "ANSI_ISUP_timer_prof"
+      32
+      4
+      60
+    }
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: Dial Plan Data
+<!						
+<! 1. "Dial Plan Name"				
+<! 2. <Dial Plan Schema Data> 
+<!    2a. "Dial Plan Parser"			
+<!						
+<!======================================================================>
+  @APP "Dial Plan Data"
+  @OP add
+  @CTX null, null
+  
+  { <Dial Plan Data>
+    "ANSI_ISUP_dp"
+    { <Dial Plan Schema Data>
+      "North_American"
+    }
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: Inter-Softswitch Configuration
+<!						
+<! 1. Bye to Final Timer (ms)			
+<! 2. Final to Ack Timer (ms)			
+<! 3. High Xaction Threshold			
+<! 4. Info to Final Timer (ms)			
+<! 5. Invite to Final Timer (ms)			
+<! 6. Invite to Provisional Timer (ms)		
+<! 7. <ISUP Version>
+<!   7a. 1?						
+<!   7b. "Version"			
+<! 8. Low Xaction Threshold [1...90000]		
+<! 9. <Overlap Profile>
+<!   9a. Active (true/false)			
+<!   9b. Timer (ms)					
+<!						
+<!======================================================================>
+  @APP "Inter-Softswitch Configuration"
+  @OP update
+  @CTX null, null
+  
+  { <Inter-Softswitch Configuration>
+    2000
+    4000
+    30000
+    1000
+    240000
+    1500
+    { <ISUP Version>
+      1
+      "GR394.1997"
+    }
+    20000
+    { <Overlap Profile>
+      false
+      0
+    }
+}
+  
+<!======================================================================>
+<!
+<! Application Name: Tone/Annc Profile Configuration
+<!				
+<! 1. "Description"  ?
+<! 2. "Profile type" ?
+<!		
+<!======================================================================>
+  @APP "Tone/Announcement Profile Configuration"
+  @OP add
+  @CTX null, null
+  
+  { <Tone/Announcement Profile Configuration>
+  null
+  "This is the default Tone/Annc profile. It may be edited, but not deleted."
+  "Default"
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: SS7 Network ID Configuration
+<!						
+<! 1. "Network Name"				
+<! 2. <SS7 Network Indicator>
+<!    2a. "Network Indicator" 			
+<! 3. <SS7Network ID Variant>
+<!    3a. "Variant"				
+<!						
+<!======================================================================>
+  @APP "SS7 Network ID Configuration"
+  @OP add
+  @CTX null, null
+  
+  { <SS7 Network ID Configuration>
+    "ANSI_NID_3"
+    { <SS7 Network ID IND>     "3"    }
+    { <SS7 Network ID Variant> "ANSI" }
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: SS7 Network Appearance
+<!						
+<! 1. Network Appearance				
+<! 2. <SS7 Network ID Name>
+<!    2a. "Network ID" [from SS7 Network ID Configuration]	
+<!							
+<!======================================================================>
+  @APP "SS7 Network Appearance"
+  @OP add
+  @CTX null, null
+  
+  { <SS7 Network Appearance>
+    0
+    { <SS7 Network ID Name> "ANSI_NID_3" }
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: SS7 Gateway Config
+<!						
+<! 1. <SS7 Gateway Data> 
+<!    1a. "Gateway Name"
+<! 2. null
+<!
+<!    OR...
+<!======================================================================>
+<! 
+<! 1. null
+<! 2. <SS7 Gateway Interface Data>
+<!    2a. "Gateway Name"				
+<!    2b. "Host Address"				
+<!    2c. Interface ID				
+<!    2d. Port Number				
+<!						
+<!======================================================================>
+  @APP "SS7 Gateway Config"
+  @OP add
+  @CTX null, null
+  
+  { <SS7 Gateway Config>
+    { <SS7 Gateway Data> "TST4_USP" }
+    null
+  }
+    
+  { <SS7 Gateway Config>
+    null
+  { <SS7 Gateway Interface Data>
+      "TST4_USP"
+      "47.104.27.16"
+      1
+      2905
+    }
+  }
+    
+<!======================================================================>
+<!
+<! Application Name: Local SSP
+<!						
+<! 1. "Name"						
+<! 2. <SS7 Network ID Name>
+<!    2a. "Network ID" [from SS7 Network ID Configuration]	
+<! 3. "Point Code"					
+<!							
+<!======================================================================>
+  @APP "Local SSP"
+  @OP add
+  @CTX null, null
+  
+  { <Local SSP>
+    "AUS_LSSP"
+    { <SS7 Network ID Name> "ANSI_NID_3" }
+    "27-10-11"
+  }
+   
+<!======================================================================>
+<!
+<! Application Name: Remote SSP
+<!						
+<! 1. "Name"						
+<! 2. <SS7 Network ID Name>
+<!    2a. "Network ID" [from SS7 Network ID Configuration]	
+<! 3. "Point Code"					
+<!							
+<!======================================================================>
+  @APP "Remote SSP"
+  @OP add
+  @CTX null, null
+  
+  { <Remote SSP>
+    "AUS_RSSP_TST4"
+    { <SS7 Network ID Name> "ANSI_NID_3" }
+    "27-50-11"
+  }
+  
+<!======================================================================>
+<!
+<! Application Name: Remote STP		
+<!
+<! 1. "Name"						
+<! 2. <SS7 Network ID Name>
+<!    2a. "Network ID" [from SS7 Network ID Configuration]
+<! 3. "Point Code"					
+<!							
+<!======================================================================>
+  @APP "Remote STP Configuration"
+  @OP add
+  @CTX null, null
+  
+  { <Remote STP Configuration>
+    "INET_SCP"
+    { <SS7 Network ID Name> "ANSI_NID_3" }
+    "27-30-21"
+  }
+
+<!======================================================================>
+<!
+<! Application Name: Language Configuration
+<!
+<! Depends On: nothing
+<!
+<! 1. "Description"    <String:50>
+<! 2. "Language Name"  <Varchar:32> 
+<!
+<!======================================================================>
+  @APP "Language Configuration"
+  @OP add
+  @CTX null, null
+    	       
+  { <Language Configuration>
+    "Language description for US English."
+    "E-English"
+  }
+
+<!======================================================================>
+<!
+<! Application Name: Accounting Manager
+<!						
+<! 1. null?					
+<! 2. Management Port Number			
+<! 3. "Managed Element Name"			
+<! 4. "Managed Element Short Name"		
+<! 5. Signalling Port Number			
+<! 6. <NETypes>
+<!    6a. "acctmgr" ?? - Managed Element Type
+<! 						
+<!======================================================================>
+  @APP "Accounting Manager"
+  @OP add
+  @CTX "South", null
+  
+  { <Managed Element>
+    null
+    31100
+    "AM_S"
+    "AM_S"
+    31125
+    { <NETypes>
+      "acctmgr"
+    }
+  }
+
+<!======================================================================>
+<!
+<! Application Name: Fault Performance Manager
+<!						
+<! 1. null?					
+<! 2. Management Port Number			
+<! 3. "Managed Element Name"			
+<! 4. "Managed Element Short Name"		
+<! 5. Signalling Port Number			
+<! 6. <NETypes>
+<!    6a. "flt-perfmgr" ?? - Managed Element Type
+<! 						
+<!======================================================================>
+  @APP "Fault Performance Manager"
+  @OP add
+  @CTX "South", null
+  
+  { <Managed Element>
+    null
+    21100
+    "FPM_S"
+    "FPM_S"
+    21125
+    { <NETypes>
+      "flt-perfmgr"
+    }
+  }
+
+<!======================================================================>
+<!
+<! Application Name: Softswitch
+<!						
+<! 1. null?	
+<! 2. <NEAcctMgr>
+<!    2a. "Account Manager name"				
+<! 3. Management Port Number			
+<! 4. "Managed Element Name"			
+<! 5. "Managed Element Short Name"		
+<! 6. Signalling Port Number			
+<! 7. <NETypes>
+<!    7a. "softswitch" ?? - Managed Element Type
+<! 						
+<!======================================================================>
+  @APP "Softswitch"
+  @OP add
+  @CTX "South", null
+  
+  { <Managed Element>
+    { <NEAcctMgr>
+      "AM_S"
+    }
+    41100
+    "Aus"
+    "Aus"
+    41125
+    { <NETypes>
+      "softswitch"
+    }
+  }
+
+<!======================================================================>
+<!
+<! Application Name: Office Parameter
+<!						
+<! 1. "Office Parameter Name"			
+<! 2. "Office Parameter Value"			
+<! 3. Specification				
+<! 						
+<!======================================================================>
+  @APP "Office Parameter"
+  @OP update
+  @CTX "North", "AM_N"
+  
+  { <Office Parameter>
+    "Log Rotation"
+    "EVERY 3600&SIZE 100"
+    2
+  }
+
+<!======================================================================>
+<!
+<! Application Name: Instance
+<!						
+<! 1. "DB Profile Configuration"		
+<! 2. <MEInstanceNo>
+<!    2a. Managed Element Instance Number		
+<! 3. <LicenseKey>
+<!    3a. "License Key"
+<! 4. "Load Name"				
+<! 5. "Management Host"			
+<! 6. "Signalling Host"			
+<! 						
+<!======================================================================>
+  @APP "Instance"
+  @OP add
+  @CTX "South", "AM_S"
+  
+  { <Instance>
+    "NOCProfile"
+    { <MEInstanceNo>
+      0
+    }
+    { <LicenseKey>
+      "-800000560080#r#W{x[E9.GhP6MK{ et cetera"
+    }
+    "am_load"
+    "mgt-cpves078"
+    "sig-cpves078"
+  }
+
+<!======================================================================>
+<!
+<! Application Name: DesiredConfiguration
+<!						
+<! 1. <WinnerGoesActiveDC>
+<!    1a. Warm standby?		
+<! 						
+<!======================================================================>
+  @APP "DesiredConfiguration"
+  @OP update
+  @CTX "South", "Hou"
+  
+  { <DesiredConfiguration>
+    { <WinnerGoesActiveDC>
+      4
+    }
+  }
+
+<!======================================================================>
+<!
+<! Application Name: Transport Configuration
+<!						
+<! 1.  Buffer Size				
+<! 2.  "Transport ID"				
+<! 3.  <TransportLayerType>
+<!    3a. "Transport Layer Type"			
+<!						
+<!======================================================================>
+  @APP "Transport Configuration"
+  @OP add
+  @CTX "South", "Aus"
+  
+  { <Transport Configuration>
+    10000
+    "TID_UDP_1"
+    { <TransportLayerType>
+      "UDP"
+    }
+  }
+
+<!======================================================================>
+<!
+<! Application Name: Protocol Configuration
+<!						
+<! 1. "Gateway Protocol"
+<! 2. Port Number	
+<! 3. [ MGCP or ASPEN Parameters ]
+<! 4. "Transport Configuration"
+<! 5. "Protocol Name"				
+<!
+<!
+<! old parm list:
+<!
+<! null?					
+<! 1.  "Parameter"				
+<! 2.  "Retry"					
+<! 3.  "Timer"					
+<! "Protocol ID (ASPENV2_1|ASPENV2_07|MGCP)"	
+<! MGCP or ASPEN Parameters	
+<! Port number		
+<! "Transport Configuration"			
+<!	[from MG Transport Configuration]	
+<! 
+<! ???
+<! 
+<! 
+<!						
+<!======================================================================>
+@APP "Protocol Configuration"
+@OP add
+@CTX "North", "Dal"
+
+{ <Protocol Configuration>
+  "SIMASPEN27"
+  5203
+  [ <9>
+    { <GatewayProtocolParameter> "beat" 2 5 }
+    { <GatewayProtocolParameter> "crcx" 2 5 }
+    { <GatewayProtocolParameter> "dlcx" 2 5 }
+    { <GatewayProtocolParameter> "mdcx" 2 5 }
+    { <GatewayProtocolParameter> "ninf" 2 5 }
+    { <GatewayProtocolParameter> "ntfy" 2 5 }
+    { <GatewayProtocolParameter> "rinf" 2 5 }
+    { <GatewayProtocolParameter> "rqnt" 2 5 }
+    { <GatewayProtocolParameter> "strt" null 5 }
+  ]
+  "TID_UDP_3"
+  "ASPEN v2.07"
+}
+
+<!======================================================================>
+<!
+<! Application Name: Gateway Configuration
+<!						
+<! 1. "Protocol Codec Preference"		
+<! 2. "Media Gateway Name"
+<! 3. "Gateway Protocol"			
+<! 4. "Remote Host" (simulators on cpves011)	
+<! 5. Remote Port				
+<! 6. "Tones and Announcements Profile"	
+<! 7. "Gateway Type"				
+<!					
+<!======================================================================>
+  @APP "Gateway Configuration"
+  @OP add
+  @CTX "South", "Aus"
+   
+  { <Gateway Configuration>
+    "G711a"
+    "AUS_MGSIM"
+    "SIMASPEN27"
+    "47.104.27.30"
+    5201
+    "Default"
+    "Trunk Gateway"
+  }
+
+<!======================================================================>
+<!
+<! Application Name: Endpoint Group Configuration
+<!						
+<! 1. "Gateway Name" (key) [from SS7 Gateway Configuration]	
+<! 2. Parent Endpoint Group?
+<! 3. "Endpoint Group Type" (DS3/DS1/E3/E1)		
+<!							
+<!======================================================================>
+ @APP "Endpoint Group Configuration"
+ @OP add
+ @CTX "South", "Aus"
+  
+ { <Endpoint Group Configuration> "AUS_MGSIM_A27" 1 "DS3" }
+
+<!======================================================================>
+<!
+<! Application Name: SS7 Pathset Configuration
+<!
+<! 1. null
+<! 2. <SS7 Pathset EDO Data>
+<!    2a. Local Port 				
+<!    2b. <SS7 Pathset ADO Data>
+<!       2b.1. "Gateway Name"
+<!    2c. "Protocol ID"				
+<!    2d. "Protocol Version"			
+<!    2e. "Transport" (SCTP)	
+<!
+<!    OR...		
+<!======================================================================>
+<! 1. <SS7 Path EDO Data>
+<!    1a. <SS7 Path Interface ID ADO Data>
+<!       1a.1. "Gateway Name"
+<!    1b. Path ID	
+<! 2. null
+<!
+<!======================================================================>
+ @APP "SS7 Pathset Configuration"
+ @OP add
+ @CTX "South", "Aus" 
+ 
+ { <SS7 Pathset Configuration>
+   null
+   { <SS7 Pathset EDO Data>
+     15042
+     { <SS7 Pathset ADO Data>
+       "TST4_USP"
+     }
+     "M3UA"
+     "Version1"
+     "SCTP"
+   }
+ }
+ 
+ { <SS7 Pathset Configuration>
+   { <SS7 Path EDO Data>
+     { <SS7 Path Interface ID ADO Data>
+       1
+       "TST4_USP"
+     }
+     0
+   }
+   null
+ }
+ 
+<!======================================================================>
+<!
+<! Application Name: SS7 Routeset Configuration
+<!
+<! 1. <Routeset LSSP>
+<!    1a. "Local SSP"  [from Local SSP]			
+<!    1b. null?						
+<! 2. <Routeset RSSP>
+<!    2a. "Remote SSP" [from Remote SSP]			
+<!    2b. null?						
+<! 3. "Routeset Name"  RS_TTFTEST(1/2)			
+<! 4. <SS7 Gateway>
+<!    4a. "Gateway Name" [from SS7 Gateway Configuration]	
+<!							
+<!======================================================================>
+ @APP "SS7 Routeset Configuration"
+ @OP add
+ @CTX "South", "Aus" 
+ 
+ { <SS7 Routeset Configuration>
+   { <Routeset LSSP>
+     "AUS_LSSP"
+     null
+   }
+   { <Routeset RSSP>
+     "AUS_RSSP_TST4"
+     null
+   }
+   "TTF_AUS_RS"
+   { <SS7 Gateway>
+     "TST4_USP"
+   }
+ }
+ 

@@ -1,0 +1,8 @@
+(app "SS7 Network Appearance" add null,null
+
+   (build <SS7 Network Appearance> 
+      ( 0
+         (build <SS7 Network ID Name> ($NIDname))
+      )
+   )
+)

@@ -1,0 +1,16 @@
+(define #NETWORK_PROVIDER (3rd (1st (select starsconfig 1 6 dart-spp-table))))
+
+(app "STARS Configuration" add null,null
+
+  (foreach $row (fetch starsconfig)
+  (
+      (build <STARS Configuration>
+      (
+       (build <Attribute>
+       (
+         "$row[0]"
+         (q (1st (1st (select dart-spp-table (6) $row[1]))))
+       ))
+      ))
+  ))
+)

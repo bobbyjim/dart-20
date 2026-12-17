@@ -1,0 +1,7 @@
+(app "Software Load" add null,null
+
+   (foreach $i (fetch def-loads)
+   (
+      (build <Software Load>( "$i[0]" "$i[1]" "$i[2]" ))
+   ))
+)

@@ -1,0 +1,13 @@
+(app "User Account" add null,null
+
+   (foreach $i (fetch useraccountdata)
+   (
+      (build <User Account> 
+      ( 
+         (if (equals $i[3] t) true false)
+         (join \s null null)
+         "$i[0]"
+         "$i[1]"
+      ))
+   ))
+)
