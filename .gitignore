@@ -1,0 +1,11 @@
+# macOS Finder metadata
+.DS_Store
+
+# Compiled classes (see "Building" in README.md)
+/build/
+
+# Temporary tables DART spills to disk while running
+*.dart
+
+# Log written next to the example script on each run
+/examples/*.log

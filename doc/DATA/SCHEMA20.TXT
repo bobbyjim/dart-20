@@ -85,7 +85,7 @@
   { <User Account>
     true
     { <Password>
-      "admin"
+      "REMOVED"
     }
     null
     "administrator"
@@ -502,7 +502,7 @@
       0
     }
     { <LicenseKey>
-      "-800000560080#r#W{x[E9.GhP6MK{ et cetera"
+      "REMOVED"
     }
     "am_load"
     "mgt-cpves078"

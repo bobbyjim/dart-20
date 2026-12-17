@@ -1,0 +1,10 @@
+TABLE useraccountdata
+operator|Night Shift Operator|LAB|t|
+guest|Read-only Guest|LAB|f|
+TABLE treatmentcode
+011-US Busy|Busy Tone for US.|
+013-US Vacant Treatment|Tone for vacant treatment.|
+TABLE timezone
+GMT+0:00|0|London - Greenwich Mean Time|
+GMT+5:30|330|India|
+GMT-6:00|-360|Central Time|

@@ -23,7 +23,7 @@
 ###########################################################################
 :BEGIN add * * NetworkLicenseData
 NETWORK
-b40a8secbu4pb7o2sffovmagb882m401y9fwb6qx1mrvwxk8b13t8snmqlflb3dfmavbne4bb89i92fq3dogb2bx0q4tv586azn5tifjymab4j9pyw7pmatau4j0amv9mvb4ua7a8t8vlj0
+REMOVED
 
 :END
 
@@ -191,13 +191,13 @@ UKC90
 #######################################################################
 :BEGIN add BARCELONA * MGCData
 BARC001
-b9y8hc470hejb7o2sffovmagb882m401y9fwb65nox3gvp0ob5trt3kvobt2b46lt2vyd2job9g1pfkyro6hajodplj1yc7b1hdfjhmzykyb6n0vft5wdfbb1pt08114s86at3b12o5qk10
+REMOVED
 
 :END
 
 :BEGIN add MADRID * MGCData
 MADR001
-b9y8hc470hejb7o2sffovmagb882m401y9fwb65nox3gvp0ob5trt3kvobt2b46lt2vyd2job9g1pfkyro6hajodplj1yc7b1hdfjhmzykyb6n0vft5wdfbb1pt08114s86at3b12o5qk10
+REMOVED
 
 :END
 

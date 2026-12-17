@@ -1,0 +1,13 @@
+#
+#  A minimal DART conversion script.  Run it from the repository root:
+#
+#     java -cp build dart20.Dart examples/mini_converter.txt
+#
+(createBulkImportFile  examples/mini_db_20.out
+
+   (read_dbexport examples/mini_db.txt)
+
+   (apply User_Account.jail)
+   (apply Treatment_Code_Configuration.jail)
+   (apply Time_Zone_Configuration.jail)
+)

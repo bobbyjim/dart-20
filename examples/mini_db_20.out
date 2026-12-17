@@ -1,0 +1,33 @@
+<! File created on Thu Dec 17 08:33:51 CST 2026 >
+
+ 
+
+@APP "User Account"
+@OP  add
+@CTX null,null
+
+{ <User Account> true null null "operator" "Night Shift Operator" }
+{ <User Account> false null null "guest" "Read-only Guest" }
+
+ 
+
+@APP "Treatment Code Configuration"
+@OP  add
+@CTX null,null
+
+{ <Treatment Code Configuration> "011-US Busy" "Busy Tone for US." }
+{ <Treatment Code Configuration> "013-US Vacant Treatment" "Tone for vacant treatment." }
+
+ 
+
+@APP "Time Zone Configuration"
+@OP  add
+@CTX null,null
+
+{ <Time Zone Configuration> "London - Greenwich Mean Time" 0 0
+   { <Time Zone Name> "GMT+0:00" } }
+{ <Time Zone Configuration> "India" 5 30
+   { <Time Zone Name> "GMT+5:30" } }
+{ <Time Zone Configuration> "Central Time" -6 0
+   { <Time Zone Name> "GMT-6:00" } }
+

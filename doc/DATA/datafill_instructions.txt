@@ -24,7 +24,7 @@ Don't forget to reload the datafill HP before downloading a file!
 2) Logon to server bpves100 as oracle
    Should be in directory: /opt/oracle
    Access sqlplus & import datafill by issuing commands:
-        $ORACLE_HOME/bin/sqlplus Tst1/n0rtel1@Tst1Db
+        $ORACLE_HOME/bin/sqlplus REMOVED
         SQL> @tish
         SQL> commit;
         Exit & Logout
